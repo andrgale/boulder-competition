@@ -54,6 +54,37 @@ jobs:
         if: ${{ github.event.inputs.target == 'athlete' }}
         run: flutter build web --release -t lib/main_smartphone.dart
 
+      # Controlla secret e progetto Cloudflare Pages prima del deploy:
+      # "pages deploy" non crea il progetto e, se account o token sono di un
+      # altro account Cloudflare, fallisce con un errore poco chiaro.
+      - name: Check Cloudflare Pages project
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PROJECT_NAME: ${{ github.event.inputs.target == 'administration' && 'boulder-administration' || 'boulder-athlete' }}
+        run: |
+          set -euo pipefail
+          : "${CLOUDFLARE_API_TOKEN:?Manca il secret CLOUDFLARE_API_TOKEN nel repository}"
+          : "${CLOUDFLARE_ACCOUNT_ID:?Manca il secret CLOUDFLARE_ACCOUNT_ID nel repository}"
+          api="https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects"
+          code="$(curl -sS -o resp.json -w '%{http_code}' -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" "${api}/${PROJECT_NAME}")"
+          if [ "$code" = "200" ]; then
+            echo "Progetto Pages ${PROJECT_NAME} presente."
+            rm -f resp.json
+            exit 0
+          fi
+          if [ "$code" = "404" ]; then
+            echo "::error::Il progetto Pages ${PROJECT_NAME} non esiste nell'account indicato da CLOUDFLARE_ACCOUNT_ID. Se nella dashboard il progetto c'è, i secret puntano a un altro account Cloudflare: correggi CLOUDFLARE_ACCOUNT_ID (e il token) con quelli dell'account del progetto. Se non c'è, crealo da Workers & Pages."
+            echo "Progetti visibili con questi secret:"
+            curl -sS -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" "$api" | jq -r '.result[]?.name' || true
+          else
+            echo "::error::Cloudflare ha risposto ${code}: controlla che CLOUDFLARE_API_TOKEN abbia il permesso 'Cloudflare Pages: Edit' sull'account indicato da CLOUDFLARE_ACCOUNT_ID."
+            cat resp.json
+          fi
+          rm -f resp.json
+          exit 1
+
       - name: Deploy Administration
         if: ${{ github.event.inputs.target == 'administration' }}
         uses: cloudflare/wrangler-action@v3
