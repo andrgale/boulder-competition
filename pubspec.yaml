@@ -68,6 +68,10 @@ dev_dependencies:
 
   flutter_launcher_icons: ^0.14.3
 
+# NOTA: le icone (web, Android, iOS, macOS, Windows) sono state generate a mano
+# da assets/app_icon/app_icon.png: bordo bianco rimosso, angoli trasparenti,
+# sotto i 100 px solo l'arrampicatore senza scritte. Rilanciare
+# flutter_launcher_icons le sovrascriverebbe con l'immagine intera (bordo bianco).
 flutter_launcher_icons:
   android: true
   ios: true
