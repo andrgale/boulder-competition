@@ -1,3 +1,5 @@
+import 'package:boulder_competition/shared/help/help_button.dart';
+import 'package:boulder_competition/shared/menu_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -9,6 +11,7 @@ import '../../models/role_model.dart';
 import '../../models/permission_model.dart';
 import '../../models/menu_model.dart';
 import 'package:boulder_competition/l10n/app_localizations.dart';
+import 'package:boulder_competition/core/ui/app_theme.dart';
 
 class RoleManagePage extends StatefulWidget {
   final RoleModel role;
@@ -67,16 +70,17 @@ class _RoleManagePageState extends State<RoleManagePage>
       setState(() {
         allPermissions = results[0] as List<PermissionModel>;
         allMenus = results[1] as List<MenuModel>;
-        selectedPermIds =
-            Set<String>.from(results[2] as List<String>);
-        selectedMenuIds =
-            Set<String>.from(results[3] as List<String>);
+        selectedPermIds = Set<String>.from(results[2] as List<String>);
+        selectedMenuIds = Set<String>.from(results[3] as List<String>);
         loading = false;
       });
     } catch (e) {
       if (!mounted) return;
       setState(() => loading = false);
-      AppSnackbar.error(context, l10n.administrationMessageCustom148(e.toString())); // 'Errore caricamento: {error}'
+      AppSnackbar.error(
+        context,
+        l10n.administrationMessageCustom148(e.toString()),
+      ); // 'Errore caricamento: {error}'
     }
   }
 
@@ -88,10 +92,16 @@ class _RoleManagePageState extends State<RoleManagePage>
         permissionIds: selectedPermIds.toList(),
       );
       if (!mounted) return;
-      AppSnackbar.success(context, l10n.administrationMessageCustom149); // 'Permessi salvati'
+      AppSnackbar.success(
+        context,
+        l10n.administrationMessageCustom149,
+      ); // 'Permessi salvati'
     } catch (e) {
       if (!mounted) return;
-      AppSnackbar.error(context, l10n.administrationMessageCustom150(e.toString())); // 'Errore salvataggio permessi: {error}'
+      AppSnackbar.error(
+        context,
+        l10n.administrationMessageCustom150(e.toString()),
+      ); // 'Errore salvataggio permessi: {error}'
     } finally {
       if (mounted) setState(() => saving = false);
     }
@@ -105,10 +115,16 @@ class _RoleManagePageState extends State<RoleManagePage>
         menuIds: selectedMenuIds.toList(),
       );
       if (!mounted) return;
-      AppSnackbar.success(context, l10n.administrationMessageCustom151); // 'Menu salvati'
+      AppSnackbar.success(
+        context,
+        l10n.administrationMessageCustom151,
+      ); // 'Menu salvati'
     } catch (e) {
       if (!mounted) return;
-      AppSnackbar.error(context, l10n.administrationMessageCustom152(e.toString())); // 'Errore salvataggio menu: {error}'
+      AppSnackbar.error(
+        context,
+        l10n.administrationMessageCustom152(e.toString()),
+      ); // 'Errore salvataggio menu: {error}'
     } finally {
       if (mounted) setState(() => saving = false);
     }
@@ -132,9 +148,11 @@ class _RoleManagePageState extends State<RoleManagePage>
                   tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                   onPressed: () {
                     if (context.canPop()) {
-                      context.pop();                 // aperta con push: torna indietro
+                      context.pop(); // aperta con push: torna indietro
                     } else {
-                      context.go('/security/roles'); // aperta con go: vai alla lista ruoli
+                      context.go(
+                        '/security/roles',
+                      ); // aperta con go: vai alla lista ruoli
                     }
                   },
                 ),
@@ -144,26 +162,36 @@ class _RoleManagePageState extends State<RoleManagePage>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        l10n.administrationMessageCustom144(widget.role.name), // 'Gestione ruolo: ${widget.role.name}'
+                        l10n.administrationMessageCustom144(
+                          widget.role.name,
+                        ), // 'Gestione ruolo: ${widget.role.name}'
                         style: const TextStyle(
-                            fontSize: 28, fontWeight: FontWeight.bold),
+                          fontSize: 28,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        l10n.administrationMessageCustom145(widget.role.code), // 'Codice: ${widget.role.code}'
+                        l10n.administrationMessageCustom145(
+                          widget.role.code,
+                        ), // 'Codice: ${widget.role.code}'
                         style: const TextStyle(
-                            fontFamily: 'monospace', color: Colors.grey),
+                          fontFamily: 'monospace',
+                          color: Colors.grey,
+                        ),
                       ),
                     ],
                   ),
                 ),
+                const HelpButton(),
                 if (saving)
                   const Padding(
                     padding: EdgeInsets.only(right: 16),
                     child: SizedBox(
-                        width: 24,
-                        height: 24,
-                        child: CircularProgressIndicator(strokeWidth: 2)),
+                      width: 24,
+                      height: 24,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
                   ),
               ],
             ),
@@ -174,8 +202,14 @@ class _RoleManagePageState extends State<RoleManagePage>
             controller: tabController,
             padding: const EdgeInsets.symmetric(horizontal: 32),
             tabs: [
-              Tab(icon: const Icon(Icons.lock_outline), text: l10n.administrationMessageCustom146), // 'Permessi'
-              Tab(icon: const Icon(Icons.menu_book_outlined), text: l10n.administrationMessageCustom147), // 'Menu'
+              Tab(
+                icon: const Icon(Icons.lock_outline),
+                text: l10n.administrationMessageCustom146,
+              ), // 'Permessi'
+              Tab(
+                icon: const Icon(Icons.menu_book_outlined),
+                text: l10n.administrationMessageCustom147,
+              ), // 'Menu'
             ],
           ),
           const Divider(height: 1),
@@ -238,7 +272,7 @@ class _PermissionsTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-        final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context)!;
     // raggruppa per prefisso (parte prima del '.')
     final Map<String, List<PermissionModel>> groups = {};
     for (final p in permissions) {
@@ -262,30 +296,33 @@ class _PermissionsTab extends StatelessWidget {
                     child: Text(
                       entry.key.toUpperCase(),
                       style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 12,
-                          color: Colors.grey,
-                          letterSpacing: 1.2),
+                        fontWeight: FontWeight.bold,
+                        fontSize: 12,
+                        color: Colors.grey,
+                        letterSpacing: 1.2,
+                      ),
                     ),
                   ),
                   Card(
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
-                      side: const BorderSide(color: Color(0xFFE5E7EB)),
+                      side: BorderSide(color: context.softBorder),
                     ),
                     child: Column(
                       children: entry.value.map((p) {
                         final isSelected = selected.contains(p.id);
                         return CheckboxListTile(
-                          title: Text(p.permissionCode,
-                              style: const TextStyle(
-                                  fontFamily: 'monospace',
-                                  fontWeight: FontWeight.w600)),
+                          title: Text(
+                            p.permissionCode,
+                            style: const TextStyle(
+                              fontFamily: 'monospace',
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
                           subtitle: Text(p.activity),
                           value: isSelected,
-                          onChanged: (val) =>
-                              onToggle(p.id, val ?? false),
+                          onChanged: (val) => onToggle(p.id, val ?? false),
                           controlAffinity: ListTileControlAffinity.leading,
                         );
                       }).toList(),
@@ -297,7 +334,10 @@ class _PermissionsTab extends StatelessWidget {
             }).toList(),
           ),
         ),
-        _SaveBar(onSave: onSave, label: l10n.administrationMessageCustom153), // 'Salva Permessi'
+        _SaveBar(
+          onSave: onSave,
+          label: l10n.administrationMessageCustom153,
+        ), // 'Salva Permessi'
       ],
     );
   }
@@ -333,32 +373,40 @@ class _MenusTab extends StatelessWidget {
           child: ListView(
             padding: const EdgeInsets.all(24),
             children: roots.map((root) {
-              final kids =
-                  children.where((c) => c.parentId == root.id).toList();
+              final kids = children
+                  .where((c) => c.parentId == root.id)
+                  .toList();
 
               return Card(
                 elevation: 0,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
-                  side: const BorderSide(color: Color(0xFFE5E7EB)),
+                  side: BorderSide(color: context.softBorder),
                 ),
                 child: Column(
                   children: [
                     CheckboxListTile(
                       title: Row(
                         children: [
-                          Icon(_iconFromName(root.icon),
-                              size: 20, color: Colors.blue.shade700),
+                          Icon(
+                            _iconFromName(root.icon),
+                            size: 20,
+                            color: Colors.blue.shade700,
+                          ),
                           const SizedBox(width: 12),
-                          Text(root.label,
-                              style: const TextStyle(
-                                  fontWeight: FontWeight.bold)),
+                          Text(
+                            root.label,
+                            style: const TextStyle(fontWeight: FontWeight.bold),
+                          ),
                           const SizedBox(width: 8),
-                          Text(root.route,
-                              style: const TextStyle(
-                                  fontSize: 12,
-                                  color: Colors.grey,
-                                  fontFamily: 'monospace')),
+                          Text(
+                            root.route,
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: Colors.grey,
+                              fontFamily: 'monospace',
+                            ),
+                          ),
                         ],
                       ),
                       value: selected.contains(root.id),
@@ -367,29 +415,37 @@ class _MenusTab extends StatelessWidget {
                     ),
                     if (kids.isNotEmpty) ...[
                       const Divider(height: 1, indent: 16, endIndent: 16),
-                      ...kids.map((kid) => CheckboxListTile(
-                            contentPadding:
-                                const EdgeInsets.only(left: 48, right: 16),
-                            title: Row(
-                              children: [
-                                Icon(_iconFromName(kid.icon),
-                                    size: 16, color: Colors.grey),
-                                const SizedBox(width: 8),
-                                Text(kid.label),
-                                const SizedBox(width: 8),
-                                Text(kid.route,
-                                    style: const TextStyle(
-                                        fontSize: 11,
-                                        color: Colors.grey,
-                                        fontFamily: 'monospace')),
-                              ],
-                            ),
-                            value: selected.contains(kid.id),
-                            onChanged: (val) =>
-                                onToggle(kid.id, val ?? false),
-                            controlAffinity:
-                                ListTileControlAffinity.leading,
-                          )),
+                      ...kids.map(
+                        (kid) => CheckboxListTile(
+                          contentPadding: const EdgeInsets.only(
+                            left: 48,
+                            right: 16,
+                          ),
+                          title: Row(
+                            children: [
+                              Icon(
+                                _iconFromName(kid.icon),
+                                size: 16,
+                                color: Colors.grey,
+                              ),
+                              const SizedBox(width: 8),
+                              Text(kid.label),
+                              const SizedBox(width: 8),
+                              Text(
+                                kid.route,
+                                style: const TextStyle(
+                                  fontSize: 11,
+                                  color: Colors.grey,
+                                  fontFamily: 'monospace',
+                                ),
+                              ),
+                            ],
+                          ),
+                          value: selected.contains(kid.id),
+                          onChanged: (val) => onToggle(kid.id, val ?? false),
+                          controlAffinity: ListTileControlAffinity.leading,
+                        ),
+                      ),
                     ],
                   ],
                 ),
@@ -397,36 +453,16 @@ class _MenusTab extends StatelessWidget {
             }).toList(),
           ),
         ),
-        _SaveBar(onSave: onSave, label: l10n.administrationMessageCustom154), // 'Salva Menu'
+        _SaveBar(
+          onSave: onSave,
+          label: l10n.administrationMessageCustom154,
+        ), // 'Salva Menu'
       ],
     );
   }
 
-  IconData _iconFromName(String? name) {
-    switch (name) {
-      case 'dashboard':
-        return Icons.dashboard;
-      case 'groups':
-        return Icons.groups;
-      case 'terrain':
-        return Icons.terrain;
-      case 'leaderboard':
-        return Icons.leaderboard;
-      case 'sports_score':
-        return Icons.sports_score;
-      case 'emoji_events':
-        return Icons.emoji_events;
-      case 'admin_panel_settings':
-        return Icons.admin_panel_settings;
-      case 'category':
-        return Icons.category;
-      case 'person':
-        return Icons.person;
-      default:
-        return Icons.circle_outlined;
-    }
-  }
-}
+IconData _iconFromName(String? name) =>
+    kMenuIcons[name] ?? Icons.circle_outlined;}
 
 // ──────────────────────────────────────────────────────────
 // SAVE BAR
@@ -442,9 +478,9 @@ class _SaveBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        border: Border(top: BorderSide(color: Color(0xFFE5E7EB))),
+      decoration: BoxDecoration(
+        color: context.cardBackground,
+        border: Border(top: BorderSide(color: context.softBorder)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.end,

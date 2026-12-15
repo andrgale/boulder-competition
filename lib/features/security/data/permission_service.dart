@@ -30,10 +30,13 @@ class PermissionService {
     required String permissionCode,
     required String activity,
   }) async {
-    await supabase.from('permissions').update({
-      'permission_code': permissionCode.trim().toLowerCase(),
-      'activity': activity.trim(),
-    }).eq('id', id);
+    await supabase
+        .from('permissions')
+        .update({
+          'permission_code': permissionCode.trim().toLowerCase(),
+          'activity': activity.trim(),
+        })
+        .eq('id', id);
   }
 
   Future<void> deletePermission(String id) async {

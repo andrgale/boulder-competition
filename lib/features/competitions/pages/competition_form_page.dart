@@ -17,12 +17,12 @@ import 'package:currency_text_input_formatter/currency_text_input_formatter.dart
 import '../../../core/services/permission_service.dart';
 
 import 'package:boulder_competition/l10n/app_localizations.dart';
-import 'dart:convert';
-import 'package:file_picker/file_picker.dart';
-import '../../liberatoria/data/liberatoria_service.dart';
+import 'package:go_router/go_router.dart';
 import '../../liberatoria/models/liberatoria_mode.dart';
-import '../../liberatoria/utils/liberatoria_placeholders.dart';
-import '../../liberatoria/models/liberatoria_logo_item.dart';
+import '../../template_doc/data/template_doc_service.dart';
+import '../../template_doc/models/template_doc_model.dart';
+import '../../template_doc/utils/template_doc_placeholders.dart';
+import '../../../shared/pdf/pdf_preview_dialog.dart';
 
 
 
@@ -64,9 +64,14 @@ class _CompetitionFormPageState
   final nrMaxRegistrationsController = TextEditingController();
   final nrMaxFirstTurnController = TextEditingController();
   final nrMaxSecondTurnController = TextEditingController();
-  final liberatoriaService = LiberatoriaService();
-  final testoLiberatoriaController = TextEditingController();
+  final templateDocService = TemplateDocService();
   LiberatoriaMode modalitaLiberatoria = LiberatoriaMode.nessuna;
+
+  /// Template della liberatoria (template_doc di tipo 'liberatoria', gestiti
+  /// in Amministrazione › Template documenti).
+  String? templateLiberatoriaId;
+  List<TemplateDocModel> liberatoriaTemplates = [];
+  bool loadingLiberatoriaTemplates = false;
 
   bool isTurn = false;
   bool createCategoriesFromTemplate = false;
@@ -103,15 +108,12 @@ class _CompetitionFormPageState
   bool get isEdit => widget.competition != null;
   bool _exportingCartellino = false; 
 
-  List<LiberatoriaLogoItem> logos = [];
-  static const int _maxLogos = 4;
-  static const int _maxLogoBytes = 1024 * 1024;
 
   @override
   void initState() {
     super.initState();
     loadData();
-    if (isEdit) loadLiberatoriaTemplate();
+    loadLiberatoriaTemplates();
 
     if (!isEdit) {
       loadCategoryTemplates();
@@ -131,7 +133,6 @@ class _CompetitionFormPageState
     nrMaxRegistrationsController.dispose();
     nrMaxFirstTurnController.dispose();
     nrMaxSecondTurnController.dispose();
-    testoLiberatoriaController.dispose();
     super.dispose();
   }
   // =======================================================
@@ -173,34 +174,33 @@ class _CompetitionFormPageState
     flGestionePagamenti = c.flGestionePagamenti;
     flGestioneOmaggi = c.flGestioneOmaggi;
     modalitaLiberatoria = c.modalitaLiberatoria;
+    templateLiberatoriaId = c.templateLiberatoriaId;
   }
 
   // =======================================================
   // LIBERATORIA
   // =======================================================
 
-  Future<void> loadLiberatoriaTemplate() async {
+  /// Template di tipo liberatoria attivi e con una versione pubblicata. Il
+  /// template già scelto dalla gara resta nell'elenco anche se nel frattempo
+  /// è stato disattivato, così si vede quale è collegato.
+  Future<void> loadLiberatoriaTemplates() async {
+    setState(() => loadingLiberatoriaTemplates = true);
     try {
-      final t = await liberatoriaService
-          .getLatestTemplate(widget.competition!.id);
-      if (!mounted || t == null) return;
-
-      setState(() => testoLiberatoriaController.text = t.testo);
-
-      final items = <LiberatoriaLogoItem>[];
-      for (final p in t.logoPaths) {
-        final bytes = await liberatoriaService.downloadLogo(p);
-        items.add(LiberatoriaLogoItem(
-          path: p,
-          bytes: bytes,
-          extension: p.toLowerCase().endsWith('.png') ? 'png' : 'jpg',
-        ));
+      final selectable = await templateDocService.listSelectable(
+        tipo: 'liberatoria',
+      );
+      final current = templateLiberatoriaId;
+      if (current != null && !selectable.any((t) => t.id == current)) {
+        final linked = await templateDocService.getById(current);
+        if (linked != null) selectable.add(linked);
       }
-
       if (!mounted) return;
-      setState(() => logos = items);
+      setState(() => liberatoriaTemplates = selectable);
     } catch (e) {
       if (mounted) showError(e.toString());
+    } finally {
+      if (mounted) setState(() => loadingLiberatoriaTemplates = false);
     }
   }
 
@@ -215,123 +215,38 @@ class _CompetitionFormPageState
     }
   }
 
-  void insertPlaceholder(String key) {
-    final c = testoLiberatoriaController;
-    final token = '{{$key}}';
-    final sel = c.selection;
-    final start = sel.isValid ? sel.start : c.text.length;
-    final end = sel.isValid ? sel.end : c.text.length;
-
-    c.value = c.value.copyWith(
-      text: c.text.replaceRange(start, end, token),
-      selection: TextSelection.collapsed(offset: start + token.length),
-    );
-  }
-
-  Future<void> importLiberatoriaTxt() async {
-    final result = await FilePicker.platform.pickFiles(
-      type: FileType.custom,
-      allowedExtensions: ['txt'],
-      withData: true,
-    );
-
-    final bytes = result?.files.single.bytes;
-    if (bytes == null) return;
-
-    setState(() {
-      testoLiberatoriaController.text = utf8.decode(bytes, allowMalformed: true);
-    });
-  }
-
-  Future<void> pickLogo() async {
-    if (logos.length >= _maxLogos) {
-      showError(l10n.liberatoriaLogoMax);
-      return;
-    }
-
-    final result = await FilePicker.platform.pickFiles(
-      type: FileType.custom,
-      allowedExtensions: ['png', 'jpg', 'jpeg'],
-      withData: true,
-    );
-
-    final file = result?.files.single;
-    final bytes = file?.bytes;
-    if (file == null || bytes == null) return;
-
-    if (bytes.length > _maxLogoBytes) {
-      showError(l10n.liberatoriaLogoTooBig);
-      return;
-    }
-
-    final ext = (file.extension ?? '').toLowerCase();
-    if (!['png', 'jpg', 'jpeg'].contains(ext)) {
-      showError(l10n.liberatoriaLogoInvalid);
-      return;
-    }
-
-    setState(() {
-      logos.add(LiberatoriaLogoItem(
+  /// Anteprima PDF della versione pubblicata del template scelto, con i dati
+  /// della gara e di un atleta di esempio.
+  Future<void> previewLiberatoria() async {
+    final templateId = templateLiberatoriaId;
+    if (templateId == null) return;
+    try {
+      final version =
+          await templateDocService.getPublishedByTemplateId(templateId);
+      if (version == null) {
+        showError(l10n.liberatoriaTemplateNotPublished);
+        return;
+      }
+      final values = {
+        ...TemplateDocPlaceholders.sampleValues,
+        'nome_gara': descrizioneController.text.trim(),
+        'data_gara': dtGara != null ? formatDate(dtGara!) : '--/--/----',
+      };
+      final bytes = await templateDocService.buildPdfFromVersion(
+        version: version,
+        values: values,
+        signerLabel: l10n.liberatoriaSignerAthlete,
+      );
+      if (!mounted) return;
+      await showPdfPreviewDialog(
+        context,
+        title: l10n.liberatoriaPreview,
         bytes: bytes,
-        extension: ext == 'png' ? 'png' : 'jpg',
-      ));
-    });
-  }
-
-  void removeLogo(int index) {
-    setState(() => logos.removeAt(index));
-  }
-
-  void previewLiberatoria() {
-    final sample = {
-      'cognome': 'ROSSI',
-      'nome': 'Mario',
-      'data_nascita': '01/01/2000',
-      'societa': 'ASD Esempio',
-      'nome_gara': descrizioneController.text.trim(),
-      'data_gara': dtGara != null ? formatDate(dtGara!) : '--/--/----',
-      'data': formatDate(DateTime.now()),
-      'tutore': 'Giuseppe Rossi',
-    };
-
-    final text = LiberatoriaPlaceholders.render(
-      testoLiberatoriaController.text,
-      sample,
-    );
-
-    showDialog(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(l10n.liberatoriaPreview),
-        content: SizedBox(
-          width: 600,
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (logos.isNotEmpty) ...[
-                  Wrap(
-                    spacing: 16,
-                    runSpacing: 8,
-                    children: logos
-                        .map((l) => Image.memory(l.bytes, height: 60))
-                        .toList(),
-                  ),
-                  const SizedBox(height: 16),
-                ],
-                SelectableText(text),
-              ],
-            ),
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(),
-            child: Text(l10n.commonClose),
-          ),
-        ],
-      ),
-    );
+        fileName: 'liberatoria_anteprima.pdf',
+      );
+    } catch (e) {
+      if (mounted) showError(e.toString());
+    }
   }
 
   Future<void> loadCategoryTemplates() async {
@@ -473,19 +388,10 @@ class _CompetitionFormPageState
       }
     }
 
-    if (modalitaLiberatoria != LiberatoriaMode.nessuna) {
-      final testo = testoLiberatoriaController.text.trim();
-
-      if (testo.isEmpty) {
-        showError(l10n.liberatoriaTextRequired);
-        return;
-      }
-
-      final unknown = LiberatoriaPlaceholders.unknownKeys(testo);
-      if (unknown.isNotEmpty) {
-        showError('${l10n.liberatoriaUnknownPlaceholders} ${unknown.join(', ')}');
-        return;
-      }
+    if (modalitaLiberatoria != LiberatoriaMode.nessuna &&
+        templateLiberatoriaId == null) {
+      showError(l10n.liberatoriaTemplateRequired);
+      return;
     }
 
     // ── NUOVO CONTROLLO: unicità gara aperta ────────────────────
@@ -525,14 +431,10 @@ class _CompetitionFormPageState
           nrMaxFirstTurn: nrMaxFirstTurn,
           nrMaxSecondTurn: nrMaxSecondTurn,
           modalitaLiberatoria: modalitaLiberatoria,
+          templateLiberatoriaId: modalitaLiberatoria == LiberatoriaMode.nessuna
+              ? null
+              : templateLiberatoriaId,
         );
-          if (modalitaLiberatoria != LiberatoriaMode.nessuna) {
-            await liberatoriaService.saveTemplateIfChanged(
-            competitionId: widget.competition!.id,
-            testo: testoLiberatoriaController.text,
-            logos: logos,
-            );
-        }
         } else {
           final createdCompetition = await service.createCompetition(
             descrizione: descrizioneController.text.trim(),
@@ -548,6 +450,10 @@ class _CompetitionFormPageState
             nrMaxSecondTurn: nrMaxSecondTurn,
             flGaraChiusa: flGaraChiusa,
             modalitaLiberatoria: modalitaLiberatoria,
+            templateLiberatoriaId:
+                modalitaLiberatoria == LiberatoriaMode.nessuna
+                    ? null
+                    : templateLiberatoriaId,
           );
 
           if (createCategoriesFromTemplate &&
@@ -555,13 +461,6 @@ class _CompetitionFormPageState
             await categoryService.createCategoriesFromTemplate(
               competitionId: createdCompetition.id,
               templateId: selectedCategoryTemplateId!,
-            );
-          }
-                    if (modalitaLiberatoria != LiberatoriaMode.nessuna) {
-            await liberatoriaService.saveTemplateIfChanged(
-              competitionId: createdCompetition.id,
-              testo: testoLiberatoriaController.text,
-              logos: logos,
             );
           }
         }
@@ -586,8 +485,7 @@ class _CompetitionFormPageState
         showError(e.toString());
       }
     } finally {
-      if (!mounted) return;
-      setState(() => saving = false);
+      if (mounted) setState(() => saving = false);
     }
   }
 
@@ -870,98 +768,57 @@ class _CompetitionFormPageState
 
                   if (modalitaLiberatoria != LiberatoriaMode.nessuna) ...[
                     const SizedBox(height: 16),
-
-                    Text(
-                      l10n.liberatoriaLogos,
-                      style: Theme.of(context).textTheme.titleSmall,
+                    DropdownButtonFormField<String>(
+                      // La key ricrea il campo quando arriva l'elenco.
+                      key: ValueKey(
+                        'lib-${liberatoriaTemplates.length}-$templateLiberatoriaId',
+                      ),
+                      initialValue: liberatoriaTemplates
+                              .any((t) => t.id == templateLiberatoriaId)
+                          ? templateLiberatoriaId
+                          : null,
+                      isExpanded: true,
+                      decoration: InputDecoration(
+                        labelText: l10n.liberatoriaTemplate,
+                        helperText: liberatoriaTemplates.isEmpty &&
+                                !loadingLiberatoriaTemplates
+                            ? l10n.liberatoriaTemplateNone
+                            : l10n.liberatoriaTemplateHelper,
+                        helperMaxLines: 3,
+                      ),
+                      items: liberatoriaTemplates
+                          .map(
+                            (t) => DropdownMenuItem(
+                              value: t.id,
+                              child: Text(
+                                '${t.descrizione} (${t.codice})',
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          )
+                          .toList(),
+                      onChanged: (value) =>
+                          setState(() => templateLiberatoriaId = value),
                     ),
-
                     const SizedBox(height: 8),
-
                     Wrap(
                       spacing: 12,
-                      runSpacing: 12,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        for (var i = 0; i < logos.length; i++)
-                          Stack(
-                            clipBehavior: Clip.none,
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.all(6),
-                                decoration: BoxDecoration(
-                                  border: Border.all(color: Colors.grey.shade400),
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                                child: Image.memory(
-                                  logos[i].bytes,
-                                  height: 64,
-                                ),
-                              ),
-                              Positioned(
-                                top: -10,
-                                right: -10,
-                                child: IconButton.filledTonal(
-                                  iconSize: 14,
-                                  visualDensity: VisualDensity.compact,
-                                  icon: const Icon(Icons.close),
-                                  onPressed: () => removeLogo(i),
-                                ),
-                              ),
-                            ],
-                          ),
-                        if (logos.length < _maxLogos)
-                          OutlinedButton.icon(
-                            onPressed: pickLogo,
-                            icon: const Icon(Icons.add_photo_alternate),
-                            label: Text(l10n.liberatoriaAddLogo),
-                          ),
-                      ],
-                    ),
-                   
-                    const SizedBox(height: 16),
-
-                    TextFormField(
-                      controller: testoLiberatoriaController,
-                      onChanged: (_) => setState(() {}),
-                      minLines: 10,
-                      maxLines: 20,
-                      decoration: InputDecoration(
-                        labelText: l10n.liberatoriaText,
-                        alignLabelWithHint: true,
-                        border: const OutlineInputBorder(),
-                      ),
-                    ),
-
-                    const SizedBox(height: 8),
-
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 4,
-                      children: LiberatoriaPlaceholders.keys
-                          .map((k) => ActionChip(
-                                label: Text('{{$k}}'),
-                                onPressed: () => insertPlaceholder(k),
-                              ))
-                          .toList(),
-                    ),
-
-                    const SizedBox(height: 8),
-
-                    Row(
+                      runSpacing: 8,
                       children: [
                         OutlinedButton.icon(
-                          onPressed: importLiberatoriaTxt,
-                          icon: const Icon(Icons.upload_file),
-                          label: Text(l10n.liberatoriaImportTxt),
-                        ),
-                        const SizedBox(width: 12),
-                        OutlinedButton.icon(
-                          onPressed: testoLiberatoriaController.text.trim().isEmpty
+                          onPressed: templateLiberatoriaId == null
                               ? null
                               : previewLiberatoria,
                           icon: const Icon(Icons.visibility),
                           label: Text(l10n.liberatoriaPreview),
+                        ),
+                        TextButton.icon(
+                          onPressed: () async {
+                            await context.push('/security/doc');
+                            if (mounted) await loadLiberatoriaTemplates();
+                          },
+                          icon: const Icon(Icons.description_outlined),
+                          label: Text(l10n.liberatoriaManageTemplates),
                         ),
                       ],
                     ),

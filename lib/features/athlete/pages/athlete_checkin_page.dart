@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:boulder_competition/shared/widgets/member_back_button.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:boulder_competition/l10n/app_localizations.dart';
@@ -96,13 +97,7 @@ class _AthleteCheckinPageState extends State<AthleteCheckinPage> {
         appBar: AppBar(
           title: Text(l10n.athleteMessageCustom79), // 'Check-in Gara'
           centerTitle: true,
-          actions: [
-            IconButton(
-              tooltip: l10n.athleteMessageCustom59, // 'Torna alla home'
-              icon: const Icon(Icons.home_outlined),
-              onPressed: () => context.go('/athlete-home'),
-            ),
-          ],
+          leading: const MemberBackButton(),
         ),
         body: const Center(child: CircularProgressIndicator()),
       );
@@ -123,6 +118,7 @@ class _AthleteCheckinPageState extends State<AthleteCheckinPage> {
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(fontSize: 16, height: 1.2),
           ),
+          leading: const MemberBackButton(),
         ),
         body: Center(
           child: Padding(
@@ -137,9 +133,9 @@ class _AthleteCheckinPageState extends State<AthleteCheckinPage> {
                 ),
                 const SizedBox(height: 24),
                 ElevatedButton.icon(
-                  icon: const Icon(Icons.home_outlined),
+                  icon: const Icon(Icons.arrow_back),
                   label: Text(l10n.athleteMessageCustom59),
-                  onPressed: () => context.go('/athlete-home'),
+                  onPressed: () => memberGoBack(context),
                 ),
               ],
             ),
@@ -160,16 +156,12 @@ class _AthleteCheckinPageState extends State<AthleteCheckinPage> {
             height: 1.2,
           ),
         ),
-        leading: IconButton(
-          tooltip: l10n.athleteMessageCustom79, // use same label as page title
-          icon: const Icon(Icons.qr_code_scanner),
-          onPressed: () => openScanner(context),
-        ),
+        leading: const MemberBackButton(),
         actions: [
           IconButton(
-            tooltip: l10n.athleteMessageCustom59,
-            icon: const Icon(Icons.home_outlined),
-            onPressed: () => context.go('/athlete-home'),
+            tooltip: l10n.athleteMessageCustom79, // use same label as page title
+            icon: const Icon(Icons.qr_code_scanner),
+            onPressed: () => openScanner(context),
           ),
         ],
       ),

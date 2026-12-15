@@ -36,10 +36,10 @@ class MenuTranslationServiceAdmin {
     required String locale,
     required String label,
   }) async {
-    await supabase.from('menu_translations').update({
-      'locale': locale.trim(),
-      'label': label.trim(),
-    }).eq('id', id);
+    await supabase
+        .from('menu_translations')
+        .update({'locale': locale.trim(), 'label': label.trim()})
+        .eq('id', id);
   }
 
   Future<void> deleteTranslation(String id) async {

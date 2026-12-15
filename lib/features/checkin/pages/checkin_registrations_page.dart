@@ -13,6 +13,7 @@ import '../../liberatoria/models/liberatoria_atleta_model.dart';
 import '../../liberatoria/models/liberatoria_mode.dart';
 import '../../liberatoria/models/liberatoria_template_model.dart';
 import '../../liberatoria/utils/liberatoria_checkin_actions.dart';
+import '../../../shared/help/help_button.dart';
 
 class CheckinRegistrationsPage extends StatefulWidget {
   final String competitionId;
@@ -283,6 +284,8 @@ class _CheckinRegistrationsPageState extends State<CheckinRegistrationsPage> {
       appBar: AppBar(
         title: Text('Check-in — ${widget.competitionName}'),
         actions: [
+          const HelpButton(),
+
           if (!loading)
             _exporting
                 ? const Padding(

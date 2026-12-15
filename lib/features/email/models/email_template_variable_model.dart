@@ -35,9 +35,7 @@ class EmailTemplateVariableModel {
       dataType: map['data_type'] as String,
       required: map['required'] as bool? ?? false,
       defaultValue: map['default_value'] as String?,
-      validation: Map<String, dynamic>.from(
-        map['validation'] as Map? ?? {},
-      ),
+      validation: Map<String, dynamic>.from(map['validation'] as Map? ?? {}),
       exampleValue: map['example_value'] as String?,
       createdAt: DateTime.parse(map['created_at'] as String),
     );

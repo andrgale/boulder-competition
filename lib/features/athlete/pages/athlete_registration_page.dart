@@ -6,13 +6,13 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../shared/app_snackbar.dart';
 import '../data/athlete_registration_service.dart';
 import 'package:boulder_competition/l10n/app_localizations.dart';
+import 'package:boulder_competition/core/ui/app_theme.dart';
 
 class AthleteRegistrationPage extends StatefulWidget {
   const AthleteRegistrationPage({super.key});
 
   @override
-  State<AthleteRegistrationPage> createState() =>
-      _AthleteRegistrationPageState();
+  State<AthleteRegistrationPage> createState() => _AthleteRegistrationPageState();
 }
 
 class _AthleteRegistrationPageState extends State<AthleteRegistrationPage> {
@@ -55,7 +55,10 @@ class _AthleteRegistrationPageState extends State<AthleteRegistrationPage> {
 
       if (exists) {
         if (!mounted) return;
-        AppSnackbar.error(context, l10n.athleteMessageCustom20); // 'Utente già registrato'
+        AppSnackbar.error(
+          context,
+          l10n.athleteMessageCustom20,
+        ); // 'Utente già registrato'
         return;
       }
 
@@ -85,13 +88,13 @@ class _AthleteRegistrationPageState extends State<AthleteRegistrationPage> {
       );
 
       if (!mounted) return;
-      context.go(
-        '/athlete-login',
-        extra: {'email': email},
-      );
+      context.go('/athlete-login', extra: {'email': email});
     } catch (e) {
       if (!mounted) return;
-      AppSnackbar.error(context, l10n.athleteMessageCustom26(e.toString())); // 'Errore registrazione: {error}'
+      AppSnackbar.error(
+        context,
+        l10n.athleteMessageCustom26(e.toString()),
+      ); // 'Errore registrazione: {error}'
     } finally {
       if (mounted) setState(() => loading = false);
     }
@@ -104,7 +107,7 @@ class _AthleteRegistrationPageState extends State<AthleteRegistrationPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF6F8FB),
+      backgroundColor: context.pageBackground(const Color(0xFFF6F8FB)),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -151,7 +154,8 @@ class _AthleteRegistrationPageState extends State<AthleteRegistrationPage> {
                             prefixIcon: const Icon(Icons.badge),
                           ),
                           validator: (v) => v == null || v.trim().isEmpty
-                              ? l10n.athleteMessageCustom17 // 'Obbligatorio'
+                              ? l10n
+                                    .athleteMessageCustom17 // 'Obbligatorio'
                               : null,
                         ),
                         const SizedBox(height: 16),
@@ -162,7 +166,8 @@ class _AthleteRegistrationPageState extends State<AthleteRegistrationPage> {
                             prefixIcon: const Icon(Icons.person),
                           ),
                           validator: (v) => v == null || v.trim().isEmpty
-                              ? l10n.athleteMessageCustom17 // 'Obbligatorio'
+                              ? l10n
+                                    .athleteMessageCustom17 // 'Obbligatorio'
                               : null,
                         ),
                         const SizedBox(height: 16),
@@ -177,7 +182,8 @@ class _AthleteRegistrationPageState extends State<AthleteRegistrationPage> {
                             final email = value?.trim() ?? '';
 
                             if (email.isEmpty) {
-                              return l10n.athleteMessageCustom18; // 'Email obbligatoria'
+                              return l10n
+                                  .athleteMessageCustom18; // 'Email obbligatoria'
                             }
 
                             final emailRegex = RegExp(
@@ -185,7 +191,8 @@ class _AthleteRegistrationPageState extends State<AthleteRegistrationPage> {
                             );
 
                             if (!emailRegex.hasMatch(email)) {
-                              return l10n.athleteMessageCustom19; // 'Formato email non valido'
+                              return l10n
+                                  .athleteMessageCustom19; // 'Formato email non valido'
                             }
 
                             return null;
@@ -205,7 +212,9 @@ class _AthleteRegistrationPageState extends State<AthleteRegistrationPage> {
                                       strokeWidth: 2,
                                     ),
                                   )
-                                : Text(l10n.athleteMessageCustom24), // 'REGISTRATI'
+                                : Text(
+                                    l10n.athleteMessageCustom24,
+                                  ), // 'REGISTRATI'
                           ),
                         ),
                         const SizedBox(height: 12),
@@ -213,7 +222,9 @@ class _AthleteRegistrationPageState extends State<AthleteRegistrationPage> {
                           onPressed: loading
                               ? null
                               : () => context.go('/athlete-login'),
-                          child: Text(l10n.athleteMessageCustom25), // 'Hai già un account? Accedi'
+                          child: Text(
+                            l10n.athleteMessageCustom25,
+                          ), // 'Hai già un account? Accedi'
                         ),
                       ],
                     ),

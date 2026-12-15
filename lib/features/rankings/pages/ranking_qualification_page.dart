@@ -6,6 +6,7 @@ import '../models/ranking_qualification_model.dart';
 import 'ranking_qualification_export_pdf.dart';
 import 'package:boulder_competition/l10n/app_localizations.dart';
 import '../models/ranking_category_model.dart';
+import '../../../shared/help/help_button.dart';
 
 enum _RankingFilter { maschile, femminile, generale }
 
@@ -203,6 +204,7 @@ class _RankingQualificazionePageState
     if (loading) {
       return Scaffold(
         appBar: AppBar(
+        actions: const [HelpButton()],
           title: Text(l10n.rankingMessageCustom31(widget.competitionName)),
         ),
         body: const Center(child: CircularProgressIndicator()),
@@ -219,6 +221,8 @@ class _RankingQualificazionePageState
             l10n.rankingMessageCustom31(widget.competitionName), // 'Classifica qualificazioni - {competition}'
           ),
           actions: [
+          const HelpButton(),
+
             if (_autoRefreshActive)
               _LiveBadge(
                 animation: _liveBlinkController,

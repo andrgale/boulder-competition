@@ -1,6 +1,6 @@
 name: boulder_competition
 
-description: "A new Flutter project."
+description: "Gestione gare boulder: gestionale (desktop/web) e app atleti (smartphone/web)."
 
 publish_to: 'none'
 
@@ -16,45 +16,49 @@ dependencies:
   flutter_localizations:
     sdk: flutter
 
-  currency_text_input_formatter: ^2.3.0   
-
   cupertino_icons: ^1.0.8
 
+  # Base comune con cycling_administration (stesse versioni)
   supabase_flutter: ^2.12.4
-
   firebase_core: ^4.2.0
-  
   firebase_messaging: ^16.0.3
-
+  flutter_local_notifications: ^22.3.3
   go_router: ^17.2.3
-
   intl: ^0.20.2
-
   file_picker: ^10.3.2
-
-  pdf: ^3.11.0
-
-  printing: ^5.13.0
-
-  path_provider: ^2.1.0
-
-  qr_flutter: ^4.1.0
-
-  mobile_scanner: ^7.2.0
-
+  image_picker: ^1.2.4
+  # Controllo viso della foto profilo, solo Android e iOS (vedi
+  # lib/shared/photo_check).
+  google_mlkit_face_detection: ^1.0.3
+  # Scelta della zona della foto profilo mostrata negli avatar.
+  crop_your_image: ^2.0.1
   shared_preferences: ^2.5.5
-
+  local_auth: ^3.0.2
   flutter_quill: 11.5.1
-
   flutter_quill_extensions: 11.0.0
-
   flutter_quill_delta_from_html: 1.5.3
-  
   vsc_quill_delta_to_html: 1.0.5
-
   html: ^0.15.6
-  signature: ^6.4.0
+  pdf: ^3.12.0
+  printing: ^5.13.0
+  # Export Excel del log / trace (Sicurezza › Log)
+  syncfusion_flutter_xlsio: ^31.2.3
+  http: ^1.6.0
   crypto: ^3.0.7
+  url_launcher: ^6.3.2
+  package_info_plus: ^9.0.1
+
+  # Specifiche di Boulder Competition
+  currency_text_input_formatter: ^2.3.0
+  path_provider: ^2.1.0
+  qr_flutter: ^4.1.0
+  mobile_scanner: ^7.2.0
+  signature: ^6.4.0
+
+dependency_overrides:
+  path_provider_foundation: 2.4.1
+  # image 4.11 uses archive.decodeLazy, unavailable in the pdf-compatible archive range.
+  image: 4.8.0
 
 dev_dependencies:
   flutter_test:
@@ -86,9 +90,10 @@ flutter:
   generate: true
 
   assets:
+    - assets/app_icon/app_icon.png
     - assets/fonts/NotoSans-Regular.ttf
     - assets/fonts/NotoSans-Bold.ttf
-    - assets/app_icon/app_icon.png
-
-dependency_overrides:
-  path_provider_foundation: 2.4.1
+    - assets/fonts/NotoSerif-Regular.ttf
+    - assets/fonts/NotoSerif-Bold.ttf
+    - assets/fonts/NotoSansMono-Regular.ttf
+    - assets/fonts/NotoSansMono-Bold.ttf

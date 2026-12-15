@@ -7,6 +7,7 @@ import 'ranking_top_zone_export_pdf.dart';
 import '../models/ranking_category_top_zone_model.dart';
 
 import 'package:boulder_competition/l10n/app_localizations.dart';
+import '../../../shared/help/help_button.dart';
 
 enum _RankingFilter { maschile, femminile, generale }
 
@@ -147,6 +148,8 @@ class _RankingTopZonePageState extends State<RankingTopZonePage> {
             l10n.rankingMessageCustom34(widget.competitionName), // 'Classifica Top e Zone - {competition}'
           ),
           actions: [
+          const HelpButton(),
+
             if (!loading)
               _exporting
                   ? const Padding(

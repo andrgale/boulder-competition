@@ -1,0 +1,94 @@
+name: Deploy Flutter Web
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Applicazione da pubblicare"
+        required: true
+        type: choice
+        options:
+          - administration
+          - athlete
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Stessa versione di Flutter dello sviluppo: letta da .fvmrc (FVM),
+      # così aggiornando Flutter in locale si aggiorna anche la build.
+      - name: Read Flutter version (.fvmrc)
+        id: fvm
+        run: echo "flutter_version=$(jq -r '.flutter' .fvmrc)" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ steps.fvm.outputs.flutter_version }}
+          cache: true
+
+      - name: Flutter version
+        run: flutter --version
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      # Gestionale: versione da version_desktop.txt (es. 1.0.5+5); l'app atleti
+      # usa la version di pubspec.yaml.
+      - name: Build Administration
+        if: ${{ github.event.inputs.target == 'administration' }}
+        run: |
+          DESKTOP_VERSION="$(tr -d '[:space:]' < version_desktop.txt)"
+          BUILD_NAME="${DESKTOP_VERSION%%+*}"
+          BUILD_NUMBER="${DESKTOP_VERSION#*+}"
+          if [ "$BUILD_NUMBER" = "$DESKTOP_VERSION" ]; then BUILD_NUMBER=1; fi
+          flutter build web --release -t lib/main.dart \
+            --build-name="$BUILD_NAME" --build-number="$BUILD_NUMBER"
+
+      - name: Build Athlete
+        if: ${{ github.event.inputs.target == 'athlete' }}
+        run: flutter build web --release -t lib/main_smartphone.dart
+
+      - name: Deploy Administration
+        if: ${{ github.event.inputs.target == 'administration' }}
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy build/web --project-name=boulder-administration
+
+      - name: Deploy Athlete
+        if: ${{ github.event.inputs.target == 'athlete' }}
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy build/web --project-name=boulder-athlete
+
+      # ---------------------------------------------------------------------
+      # Notifica ntfy di esecuzione completata con successo
+      # ---------------------------------------------------------------------
+      - name: Notifica ntfy (successo)
+        if: success()
+        shell: bash
+        env:
+          NTFY_TOPIC: boulder-competition-gh-wf
+          WF_NAME: ${{ github.workflow }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          MSG=$(printf '🧗 %s completato con successo!\n\n📦 Repo: %s\n🌿 Branch: %s\n👤 Avviato da: %s (%s)\n🔢 Run #%s' \
+            "$WF_NAME" "${{ github.repository }}" "${{ github.ref_name }}" \
+            "${{ github.actor }}" "${{ github.event_name }}" "${{ github.run_number }}")
+          curl -fsS -m 15 --retry 3 \
+            -H "Title: Workflow completato" \
+            -H "Tags: rocket,globe_with_meridians" \
+            -H "Priority: default" \
+            -H "Click: $RUN_URL" \
+            -H "Actions: view, Apri run, $RUN_URL" \
+            --data-binary "$MSG" \
+            "https://ntfy.sh/$NTFY_TOPIC" > /dev/null || echo "::warning::Notifica ntfy non inviata"

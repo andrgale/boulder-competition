@@ -13,6 +13,11 @@ for dir in supabase/functions/*; do
 
         function_name=$(basename "$dir")
 
+        # cartelle condivise (es. _shared): non sono funzioni
+        if [[ "$function_name" == _* ]]; then
+            continue
+        fi
+
         echo ""
         echo "Deploying: $function_name"
 

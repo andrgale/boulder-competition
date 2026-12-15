@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:boulder_competition/l10n/app_localizations.dart';
 import 'package:boulder_competition/features/categories/models/category_template_item_model.dart';
 import '../../../core/services/permission_service.dart';
+import '../../../shared/help/help_button.dart';
 
 class CategoryTemplateItemsFormPage extends StatefulWidget {
   final String templateId;
@@ -168,6 +169,7 @@ class _CategoryTemplateItemsFormPageState
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        actions: const [HelpButton()],
         title: Text(
           isEdit
               ? l10n.categoryTemplateMessageCustom56 // 'Modifica categoria'

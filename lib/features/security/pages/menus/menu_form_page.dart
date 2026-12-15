@@ -1,3 +1,4 @@
+import 'package:boulder_competition/shared/menu_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../shared/widgets/base_page.dart';
@@ -5,6 +6,7 @@ import '../../../../shared/app_snackbar.dart';
 import '../../data/menu_service_admin.dart';
 import '../../models/menu_model.dart';
 import 'package:boulder_competition/l10n/app_localizations.dart';
+
 class MenuFormPage extends StatefulWidget {
   final MenuModel? menu;
   final String? parentId; // per creare un figlio direttamente
@@ -29,6 +31,7 @@ class _MenuFormPageState extends State<MenuFormPage> {
   bool visible = true;
   bool mobile = true;
   bool desktop = true;
+  bool mobileAmm = false;
   String? parentId;
 
   List<MenuModel> allMenus = [];
@@ -37,13 +40,6 @@ class _MenuFormPageState extends State<MenuFormPage> {
 
   bool get isEdit => widget.menu != null;
 
-  // icone disponibili (stessa lista di AppShell)
-  static const _iconOptions = [
-    'dashboard', 'groups', 'terrain', 'leaderboard',
-    'sports_score', 'emoji_events', 'admin_panel_settings',
-    'category', 'person', 'lock', 'menu_book', 'security',
-    'upload_file',
-  ];
 
   @override
   void initState() {
@@ -58,10 +54,15 @@ class _MenuFormPageState extends State<MenuFormPage> {
       visible = widget.menu!.visible;
       mobile = widget.menu!.mobile;
       desktop = widget.menu!.desktop;
+      mobileAmm = widget.menu!.mobileAmm;
     }
 
     loadParentOptions();
   }
+
+  /// Icone in ordine alfabetico, per trovarle più facilmente nel menu.
+  static final List<MapEntry<String, IconData>> _sortedIcons =
+      kMenuIcons.entries.toList()..sort((a, b) => a.key.compareTo(b.key));
 
   @override
   void dispose() {
@@ -111,6 +112,7 @@ class _MenuFormPageState extends State<MenuFormPage> {
           visible: visible,
           mobile: mobile,
           desktop: desktop,
+          mobileAmm: mobileAmm,
         );
       } else {
         await service.createMenu(
@@ -122,16 +124,26 @@ class _MenuFormPageState extends State<MenuFormPage> {
           visible: visible,
           mobile: mobile,
           desktop: desktop,
+          mobileAmm: mobileAmm,
         );
       }
 
       if (!mounted) return;
       AppSnackbar.success(
-          context, isEdit ? l10n.administrationMessaggeCustom56 : l10n.administrationMessaggeCustom57); // 'Voce aggiornata' / 'Voce creata'
+        context,
+        isEdit
+            ? l10n.administrationMessaggeCustom56
+            : l10n.administrationMessaggeCustom57,
+      ); // 'Voce aggiornata' / 'Voce creata'
       Navigator.pop(context, true);
     } catch (e) {
       if (!mounted) return;
-      AppSnackbar.error(context, AppLocalizations.of(context)!.administrationMessaggeCustom27(e.toString())); // 'Errore: $e' (riutilizzata)
+      AppSnackbar.error(
+        context,
+        AppLocalizations.of(
+          context,
+        )!.administrationMessaggeCustom27(e.toString()),
+      ); // 'Errore: $e' (riutilizzata)
     } finally {
       if (mounted) setState(() => saving = false);
     }
@@ -141,17 +153,26 @@ class _MenuFormPageState extends State<MenuFormPage> {
   Widget build(BuildContext context) {
     return BasePage(
       showBackButton: true,
-      title: isEdit ? l10n.administrationMessaggeCustom37 : l10n.administrationMessaggeCustom38, // 'Modifica Voce Menu' / 'Nuova Voce Menu'
-      subtitle: l10n.administrationMessaggeCustom39, // 'Configurazione voce di navigazione'
+      title: isEdit
+          ? l10n.administrationMessaggeCustom37
+          : l10n.administrationMessaggeCustom38, // 'Modifica Voce Menu' / 'Nuova Voce Menu'
+      subtitle: l10n
+          .administrationMessaggeCustom39, // 'Configurazione voce di navigazione'
       actions: [
         FilledButton.icon(
           onPressed: saving ? null : save,
           icon: saving
               ? const SizedBox(
-                  width: 18, height: 18,
-                  child: CircularProgressIndicator(strokeWidth: 2))
+                  width: 18,
+                  height: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
               : const Icon(Icons.save),
-          label: Text(saving ? l10n.administrationMessaggeCustom40 : l10n.administrationMessaggeCustom41), // 'Salvataggio...' / 'Salva'
+          label: Text(
+            saving
+                ? l10n.administrationMessaggeCustom40
+                : l10n.administrationMessaggeCustom41,
+          ), // 'Salvataggio...' / 'Salva'
         ),
       ],
       child: SizedBox(
@@ -166,9 +187,12 @@ class _MenuFormPageState extends State<MenuFormPage> {
                   // ── Label ──────────────────────────────
                   TextFormField(
                     controller: labelController,
-                    decoration: InputDecoration(labelText: l10n.administrationMessaggeCustom42), // 'Etichetta'
+                    decoration: InputDecoration(
+                      labelText: l10n.administrationMessaggeCustom42,
+                    ), // 'Etichetta'
                     validator: (v) => (v == null || v.trim().isEmpty)
-                        ? l10n.administrationMessaggeCustom43 // 'Campo obbligatorio'
+                        ? l10n
+                              .administrationMessaggeCustom43 // 'Campo obbligatorio'
                         : null,
                   ),
                   const SizedBox(height: 24),
@@ -178,14 +202,17 @@ class _MenuFormPageState extends State<MenuFormPage> {
                     controller: routeController,
                     decoration: InputDecoration(
                       labelText: l10n.administrationMessaggeCustom44, // 'Route'
-                      hintText: l10n.administrationMessaggeCustom45, // '/dashboard'
+                      hintText:
+                          l10n.administrationMessaggeCustom45, // '/dashboard'
                     ),
                     validator: (v) {
                       if (v == null || v.trim().isEmpty) {
-                        return l10n.administrationMessaggeCustom43; // 'Campo obbligatorio'
+                        return l10n
+                            .administrationMessaggeCustom43; // 'Campo obbligatorio'
                       }
                       if (!v.trim().startsWith('/')) {
-                        return l10n.administrationMessaggeCustom46; // 'Deve iniziare con /'
+                        return l10n
+                            .administrationMessaggeCustom46; // 'Deve iniziare con /'
                       }
                       return null;
                     },
@@ -197,29 +224,63 @@ class _MenuFormPageState extends State<MenuFormPage> {
                     children: [
                       Expanded(
                         flex: 3,
-                        child: DropdownButtonFormField<String>(
-                          initialValue: iconController.text.isEmpty
-                              ? null
-                              : iconController.text,
-                          decoration: InputDecoration(labelText: l10n.administrationMessaggeCustom47), // 'Icona'
-                          items: [
-                            DropdownMenuItem(value: null, child: Text(l10n.administrationMessaggeCustom48)), // '— nessuna —'
-                            ..._iconOptions.map((name) => DropdownMenuItem(
-                                  value: name,
-                                  child: Text(name),
-                                )),
-                            // fallback: se il valore a DB non è tra le opzioni note,
-                            // aggiungilo comunque per evitare il crash del DropdownButtonFormField
+                        child: 
+                        DropdownButtonFormField<String>(
+                          initialValue: iconController.text.isEmpty ? null : iconController.text,
+                          isExpanded: true,
+                          decoration: InputDecoration(
+                            labelText: l10n.administrationMessaggeCustom47,
+                          ), // 'Icona'
+                          // cosa si vede nel campo una volta selezionato
+                          selectedItemBuilder: (context) => [
+                            // voce "nessuna"
+                            Text(l10n.administrationMessaggeCustom48),
+                            ..._sortedIcons.map(
+                              (e) => Row(
+                                children: [
+                                  Icon(e.value, size: 20),
+                                  const SizedBox(width: 12),
+                                  Expanded(child: Text(e.key, overflow: TextOverflow.ellipsis)),
+                                ],
+                              ),
+                            ),
+                            // fallback non standard
                             if (iconController.text.isNotEmpty &&
-                                !_iconOptions.contains(iconController.text))
+                                !kMenuIcons.containsKey(iconController.text))
+                              Text(l10n.administrationMessaggeCustom49(iconController.text)),
+                          ],
+                          items: [
+                            DropdownMenuItem(
+                              value: null,
+                              child: Text(l10n.administrationMessaggeCustom48),
+                            ), // '— nessuna —'
+                            ..._sortedIcons.map(
+                              (e) => DropdownMenuItem(
+                                value: e.key,
+                                child: Row(
+                                  children: [
+                                    Icon(e.value),
+                                    const SizedBox(width: 12),
+                                    Text(e.key),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            // fallback: valore a DB non presente nelle opzioni note
+                            if (iconController.text.isNotEmpty &&
+                                !kMenuIcons.containsKey(iconController.text))
                               DropdownMenuItem(
                                 value: iconController.text,
-                                child: Text(l10n.administrationMessaggeCustom49(iconController.text)), // '{icon} (non standard)'
+                                child: Row(
+                                  children: [
+                                    const Icon(Icons.help_outline),
+                                    const SizedBox(width: 12),
+                                    Text(l10n.administrationMessaggeCustom49(iconController.text)),
+                                  ],
+                                ),
                               ),
                           ],
-                          onChanged: (val) {
-                            iconController.text = val ?? '';
-                          },
+                          onChanged: (val) => setState(() => iconController.text = val ?? ''),
                         ),
                       ),
                       const SizedBox(width: 16),
@@ -227,8 +288,9 @@ class _MenuFormPageState extends State<MenuFormPage> {
                         child: TextFormField(
                           controller: orderController,
                           keyboardType: TextInputType.number,
-                          decoration:
-                              InputDecoration(labelText: l10n.administrationMessaggeCustom50), // 'Ordine'
+                          decoration: InputDecoration(
+                            labelText: l10n.administrationMessaggeCustom50,
+                          ), // 'Ordine'
                         ),
                       ),
                     ],
@@ -240,15 +302,22 @@ class _MenuFormPageState extends State<MenuFormPage> {
                     DropdownButtonFormField<String?>(
                       initialValue: parentId,
                       decoration: InputDecoration(
-                        labelText: l10n.administrationMessaggeCustom51, // 'Voce parent'
-                        helperText: l10n.administrationMessaggeCustom52, // 'Lascia vuoto per voce di primo livello'
+                        labelText: l10n
+                            .administrationMessaggeCustom51, // 'Voce parent'
+                        helperText: l10n
+                            .administrationMessaggeCustom52, // 'Lascia vuoto per voce di primo livello'
                       ),
                       items: [
-                        DropdownMenuItem(value: null, child: Text(l10n.administrationMessaggeCustom53)), // '— Primo livello —'
-                        ...allMenus.map((m) => DropdownMenuItem(
-                              value: m.id,
-                              child: Text(m.label),
-                            )),
+                        DropdownMenuItem(
+                          value: null,
+                          child: Text(l10n.administrationMessaggeCustom53),
+                        ), // '— Primo livello —'
+                        ...allMenus.map(
+                          (m) => DropdownMenuItem(
+                            value: m.id,
+                            child: Text(m.label),
+                          ),
+                        ),
                       ],
                       onChanged: (val) => setState(() => parentId = val),
                     ),
@@ -256,19 +325,35 @@ class _MenuFormPageState extends State<MenuFormPage> {
 
                   // ── Flags ──────────────────────────────
                   SwitchListTile(
-                    title: Text(l10n.administrationMessaggeCustom54), // 'Visibile'
+                    title: Text(
+                      l10n.administrationMessaggeCustom54,
+                    ), // 'Visibile'
                     value: visible,
                     onChanged: (v) => setState(() => visible = v),
                   ),
                   SwitchListTile(
-                    title: Text(l10n.administrationMessaggeCustom55), // 'Mostra su Mobile'
+                    title: Text(
+                      l10n.administrationMessaggeCustom55,
+                    ), // 'Mostra su Mobile'
                     value: mobile,
                     onChanged: (v) => setState(() => mobile = v),
                   ),
                   SwitchListTile(
-                    title: Text(l10n.administrationMessaggeCustom56), // 'Mostra su Desktop'
+                    title: Text(
+                      l10n.administrationMessaggeCustom56,
+                    ), // 'Mostra su Desktop'
                     value: desktop,
                     onChanged: (v) => setState(() => desktop = v),
+                  ),
+                  SwitchListTile(
+                    title: Text(
+                      l10n.administrationMessaggeCustom85,
+                    ), // 'Menu amministrazione (smartphone)'
+                    subtitle: Text(
+                      l10n.administrationMessaggeCustom86,
+                    ), // spiegazione
+                    value: mobileAmm,
+                    onChanged: (v) => setState(() => mobileAmm = v),
                   ),
                 ],
               ),

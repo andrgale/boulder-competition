@@ -1,5 +1,12 @@
+import 'dart:async';
+
+import 'package:boulder_competition/core/services/email_service.dart';
+import 'package:boulder_competition/features/notifiche/data/admin_alert_service.dart';
+import 'package:boulder_competition/features/parametri_team/data/parametri_doc_functions.dart';
+import 'package:boulder_competition/features/parametri_team/data/parametri_mail_service.dart';
 import 'package:boulder_competition/features/registrations/data/registration_service.dart';
 import 'package:flutter/material.dart';
+import 'package:boulder_competition/shared/widgets/member_back_button.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:boulder_competition/l10n/app_localizations.dart';
@@ -352,7 +359,7 @@ class _AthleteCompetitionRegistrationPageState
     setState(() => saving = true);
 
     try {
-      await service.createRegistration(
+      final registrationId = await service.createRegistration(
         competitionId: competitionId!,
         profileId: profileId,
         cognome: cognome,
@@ -371,37 +378,57 @@ class _AthleteCompetitionRegistrationPageState
         ownerRegistration: 'athlete',
       );
 
-      // invio mail di conferma (edge function)
+      // Campanella del gestionale: iscrizione fatta dall'app.
+      unawaited(
+        AdminAlertService.notifyFromAthleteApp(
+          type: AdminAlertType.competitionRegistration,
+          action: AdminAlertAction.insert,
+          recordId: registrationId,
+        ),
+      );
+
+      // Mail di conferma: i template da inviare sono quelli configurati in
+      // Parametri › Mail per la funzionalità "Iscrizione a una gara
+      // dall'app" (prima era fisso REG_GARA). Le variabili della gara sono
+      // calcolate da send-template-email dall'iscrizione; qui si passano
+      // anche quelle già note, per i template non ancora aggiornati.
       try {
+        if (!mounted) return;
+        final l10nMail = AppLocalizations.of(context)!;
+        final language = Localizations.localeOf(context).languageCode;
         final turno = _turnoText?.trim();
 
         final riepilogoParts = <String>[
           if ((competition?['descrizione'] as String?)?.trim().isNotEmpty ?? false)
-            '${AppLocalizations.of(context)!.athleteMessageCustom76}: ${(competition!['descrizione'] as String).trim()}', // Gara
+            '${l10nMail.athleteMessageCustom76}: ${(competition!['descrizione'] as String).trim()}', // Gara
           if (_formatDate(competition?['dt_gara']).trim().isNotEmpty)
-            '${AppLocalizations.of(context)!.athleteMessageCustom77}: ${_formatDate(competition?['dt_gara']).trim()}', // Data
+            '${l10nMail.athleteMessageCustom77}: ${_formatDate(competition?['dt_gara']).trim()}', // Data
           if (turno?.isNotEmpty ?? false)
-            '${AppLocalizations.of(context)!.athleteMessageCustom78}: $turno', // Turno
+            '${l10nMail.athleteMessageCustom78}: $turno', // Turno
         ];
 
-        await supabase.functions.invoke(
-          'send-template-email',
-          body: {
-            'email': email,
-            'toName': '$nome $cognome'.trim(),
-            'templateCode': 'REG_GARA',
-            'language': 'it',
-            'variables': buildEmailVariables({
+        final mailCodes = await ParametriMailService().getTemplateCodesToSend(
+          ParametriDocFunctions.athleteCompetitionRegistration,
+        );
+        for (final code in mailCodes) {
+          await EmailService(supabase).sendTemplateEmail(
+            email: email,
+            toName: '$nome $cognome'.trim(),
+            templateCode: code,
+            language: language,
+            context: {'registration_id': registrationId},
+            variables: buildEmailVariables({
               'NOME_ATLETA': '$nome $cognome',
               'DESC_GARA': competition?['descrizione'] as String?,
               'DT_GARA': _formatDate(competition?['dt_gara']),
               'TURNO': _turnoText,
               'RIEPILOGO_GARA': riepilogoParts.isNotEmpty ? riepilogoParts.join(' — ') : null,
             }),
-          },
-        );
-      } catch (_) {
+          );
+        }
+      } catch (e) {
         // non bloccare l'iscrizione se l'invio mail fallisce
+        debugPrint('Mail di conferma iscrizione non inviata: $e');
       }
 
       if (mounted) _showSuccessAndGoHome();
@@ -471,11 +498,7 @@ class _AthleteCompetitionRegistrationPageState
       return Scaffold(
         appBar: AppBar(
           title: Text(l10n.athleteMessageCustom61), // Iscrizione Gara
-          leading: IconButton(
-            tooltip: l10n.athleteMessageCustom59, // Torna alla home
-            icon: const Icon(Icons.home_outlined),
-            onPressed: () => context.go('/athlete-home'),
-          ),
+          leading: const MemberBackButton(),
         ),
         body: const Center(child: CircularProgressIndicator()),
       );
@@ -497,11 +520,7 @@ class _AthleteCompetitionRegistrationPageState
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(fontSize: 16, height: 1.2),
           ),
-          leading: IconButton(
-            tooltip: l10n.athleteMessageCustom59, // Torna alla home
-            icon: const Icon(Icons.home_outlined),
-            onPressed: () => context.go('/athlete-home'),
-          ),
+          leading: const MemberBackButton(),
         ),
         body: Center(
           child: Padding(
@@ -516,9 +535,9 @@ class _AthleteCompetitionRegistrationPageState
                 ),
                 const SizedBox(height: 24),
                 ElevatedButton.icon(
-                  icon: const Icon(Icons.home_outlined),
+                  icon: const Icon(Icons.arrow_back),
                   label: Text(l10n.athleteMessageCustom59), // Torna alla home
-                  onPressed: () => context.go('/athlete-home'),
+                  onPressed: () => memberGoBack(context),
                 ),
               ],
             ),
@@ -536,11 +555,7 @@ class _AthleteCompetitionRegistrationPageState
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(fontSize: 16, height: 1.2),
         ),
-        leading: IconButton(
-          tooltip: l10n.athleteMessageCustom59, // Torna alla home
-          icon: const Icon(Icons.home_outlined),
-          onPressed: () => context.go('/athlete-home'),
-        ),
+        leading: const MemberBackButton(),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),

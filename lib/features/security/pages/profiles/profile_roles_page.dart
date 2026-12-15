@@ -1,5 +1,7 @@
+import 'package:boulder_competition/shared/help/help_button.dart';
 import 'package:boulder_competition/core/services/email_service.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../../shared/app_snackbar.dart';
@@ -7,6 +9,7 @@ import '../../data/security_profile_service.dart';
 import '../../models/security_profile_model.dart';
 import '../../models/role_model.dart';
 import 'package:boulder_competition/l10n/app_localizations.dart';
+import 'package:boulder_competition/core/ui/app_theme.dart';
 
 class ProfileRolesPage extends StatefulWidget {
   final SecurityProfileModel profile;
@@ -29,7 +32,7 @@ class _ProfileRolesPageState extends State<ProfileRolesPage> {
   );
 
   AppLocalizations get l10n => AppLocalizations.of(context)!;
-  
+
   Set<String> selectedRoleIds = {};
   bool loading = true;
   bool saving = false;
@@ -51,7 +54,10 @@ class _ProfileRolesPageState extends State<ProfileRolesPage> {
     } catch (e) {
       if (!mounted) return;
       setState(() => loading = false);
-      AppSnackbar.error(context, l10n.administrationMessageCustom27(e.toString())); // 'Errore: $e'
+      AppSnackbar.error(
+        context,
+        l10n.administrationMessageCustom27(e.toString()),
+      ); // 'Errore: $e'
     }
   }
 
@@ -63,12 +69,16 @@ class _ProfileRolesPageState extends State<ProfileRolesPage> {
         roleIds: selectedRoleIds.toList(),
       );
       if (!mounted) return;
-      AppSnackbar.success(context, l10n.administrationMessageCustom120); // 'Ruoli aggiornati'
-          Navigator.pop(context, true);
+      AppSnackbar.success(
+        context,
+        l10n.administrationMessageCustom120,
+      ); // 'Ruoli aggiornati'
+      Navigator.pop(context, true);
     } catch (e) {
       if (!mounted) return;
       final msg = e.toString().contains('almeno un amministratore')
-          ? l10n.administrationMessageLastAdminBlocked // nuova chiave da aggiungere
+          ? l10n
+                .administrationMessageLastAdminBlocked // nuova chiave da aggiungere
           : l10n.administrationMessageCustom27(e.toString());
       AppSnackbar.error(context, msg);
     } finally {
@@ -88,6 +98,21 @@ class _ProfileRolesPageState extends State<ProfileRolesPage> {
             padding: const EdgeInsets.fromLTRB(32, 32, 32, 16),
             child: Row(
               children: [
+                // ── pulsante indietro: esce senza salvare modifiche ──
+                IconButton(
+                  icon: const Icon(Icons.arrow_back),
+                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                  onPressed: saving
+                      ? null
+                      : () {
+                          if (context.canPop()) {
+                            context.pop();
+                          } else {
+                            context.go('/security/profiles');
+                          }
+                        },
+                ),
+                const SizedBox(width: 8),
                 CircleAvatar(
                   radius: 28,
                   child: Text(
@@ -104,20 +129,26 @@ class _ProfileRolesPageState extends State<ProfileRolesPage> {
                       Text(
                         widget.profile.fullName,
                         style: const TextStyle(
-                            fontSize: 24, fontWeight: FontWeight.bold),
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
-                      Text(widget.profile.email,
-                          style: const TextStyle(color: Colors.grey)),
+                      Text(
+                        widget.profile.email,
+                        style: const TextStyle(color: Colors.grey),
+                      ),
                     ],
                   ),
                 ),
+                const HelpButton(),
                 if (saving)
                   const Padding(
                     padding: EdgeInsets.only(right: 16),
                     child: SizedBox(
-                        width: 24,
-                        height: 24,
-                        child: CircularProgressIndicator(strokeWidth: 2)),
+                      width: 24,
+                      height: 24,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
                   ),
               ],
             ),
@@ -145,18 +176,24 @@ class _ProfileRolesPageState extends State<ProfileRolesPage> {
                         elevation: 0,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16),
-                          side: const BorderSide(color: Color(0xFFE5E7EB)),
+                          side: BorderSide(color: context.softBorder),
                         ),
                         child: Column(
                           children: widget.roles.map((role) {
-                            final isSelected = selectedRoleIds.contains(role.id);
+                            final isSelected = selectedRoleIds.contains(
+                              role.id,
+                            );
                             return CheckboxListTile(
-                              title: Text(role.name,
-                                  style: const TextStyle(
-                                      fontWeight: FontWeight.w600)),
-                              subtitle: Text(role.code,
-                                  style: const TextStyle(
-                                      fontFamily: 'monospace')),
+                              title: Text(
+                                role.name,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              subtitle: Text(
+                                role.code,
+                                style: const TextStyle(fontFamily: 'monospace'),
+                              ),
                               value: isSelected,
                               onChanged: (val) {
                                 setState(() {
@@ -165,8 +202,7 @@ class _ProfileRolesPageState extends State<ProfileRolesPage> {
                                       : selectedRoleIds.remove(role.id);
                                 });
                               },
-                              controlAffinity:
-                                  ListTileControlAffinity.leading,
+                              controlAffinity: ListTileControlAffinity.leading,
                             );
                           }).toList(),
                         ),
@@ -177,11 +213,10 @@ class _ProfileRolesPageState extends State<ProfileRolesPage> {
 
           // save bar
           Container(
-            padding:
-                const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-            decoration: const BoxDecoration(
-              color: Colors.white,
-              border: Border(top: BorderSide(color: Color(0xFFE5E7EB))),
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            decoration: BoxDecoration(
+              color: context.cardBackground,
+              border: Border(top: BorderSide(color: context.softBorder)),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.end,
@@ -189,7 +224,9 @@ class _ProfileRolesPageState extends State<ProfileRolesPage> {
                 FilledButton.icon(
                   onPressed: saving ? null : save,
                   icon: const Icon(Icons.save),
-                  label: Text(l10n.administrationMessageCustom122), // 'Salva Ruoli'
+                  label: Text(
+                    l10n.administrationMessageCustom122,
+                  ), // 'Salva Ruoli'
                 ),
               ],
             ),

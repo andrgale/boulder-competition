@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../shared/widgets/base_page.dart';
+import '../../shared/widgets/base_page.dart';
 import '../dashboard/models/dashboard_model.dart';
 import '../dashboard/data/dashboard_service.dart';
 import 'package:boulder_competition/l10n/app_localizations.dart';

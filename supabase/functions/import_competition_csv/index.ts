@@ -45,6 +45,22 @@ serve(async (req) => {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     );
 
+    // Mail di benvenuto: template configurati in Parametri › Mail.
+    let mailCodes: string[] = [];
+    if (sendWelcomeEmails) {
+      const { data: codeRows, error: codesError } = await supabase.rpc(
+        "parametri_mail_codes",
+        { p_pagina_function: "import_competition_csv" },
+      );
+      if (codesError) {
+        console.error("parametri_mail_codes:", codesError.message);
+      } else {
+        mailCodes = ((codeRows ?? []) as { template_code: string | null }[])
+          .map((row) => row.template_code?.trim() ?? "")
+          .filter((code) => code.length > 0);
+      }
+    }
+
     // =====================================================
     // CHECK COMPETITION
     // =====================================================
@@ -534,6 +550,9 @@ serve(async (req) => {
         // PROFILE CHECK
         let profileId: string;
         let createdNewUser = false;
+        // Password provvisoria casuale (prima era fissa): va nella mail di
+        // benvenuto (variabile PASSWORD) e in profiles.psw_first_time.
+        let tempPassword: string | null = null;
 
         const { data: existingProfile } = await supabase
           .from("profiles")
@@ -544,10 +563,11 @@ serve(async (req) => {
         if (existingProfile) {
           profileId = existingProfile.id;
         } else {
+          tempPassword = generateTempPassword();
           const { data: authUser, error: authErr } =
             await supabase.auth.admin.createUser({
               email,
-              password: "12345678",
+              password: tempPassword,
               email_confirm: true,
             });
 
@@ -562,6 +582,7 @@ serve(async (req) => {
               email,
               nome,
               cognome,
+              psw_first_time: tempPassword,
             })
             .select("id")
             .single();
@@ -605,7 +626,7 @@ serve(async (req) => {
         const nextPettorale = lastPettorale;
 
 // INSERT REGISTRATION
-        await supabase.from("registrations").insert({
+        const { data: insertedRegistration } = await supabase.from("registrations").insert({
           competition_id,
           profile_id: profileId,
           cognome,
@@ -619,7 +640,7 @@ serve(async (req) => {
           is_first_turn: isFirstTurn,
           is_second_turn: isSecondTurn,
           owner_registration: "import",
-        });
+        }).select("id").single();
 
         inserted++;
         totalRegistered++;
@@ -638,63 +659,65 @@ serve(async (req) => {
         // INVIO MAIL DI CONFERMA
         // =====================================================
         //
-        // Solo per i nuovi utenti (createdNewUser = true): la mail
-        // comunica la password provvisoria "12345678", quindi non ha
-        // senso inviarla a un profilo già esistente che ha già la
-        // propria password. Isolato in un try/catch separato: se
-        // l'invio fallisce, la registrazione resta comunque valida
-        // (già inserita) e la riga non viene marcata come scartata.
- //       if (createdNewUser) {
-      if (sendWelcomeEmails) {
-          try {
+        // Template configurati in Parametri › Mail per la funzionalità
+        // "import_competition_csv" (prima era fisso REG_GARA_CSV). Le
+        // variabili della gara e dell'atleta sono calcolate da
+        // send-template-email dall'iscrizione; la password provvisoria c'è
+        // solo per gli utenti appena creati. Un errore di invio non scarta
+        // la riga: l'iscrizione resta valida.
+        if (sendWelcomeEmails && insertedRegistration?.id) {
+          for (const templateCode of mailCodes) {
+            try {
               const turnoText = isTurn
-              ? (isFirstTurn ? "Primo Turno" : "Secondo Turno")
-              : null;
-
+                ? (isFirstTurn ? "Primo Turno" : "Secondo Turno")
+                : null;
               const riepilogoParts = [
-              competition.descrizione,
-              turnoText,
+                competition.descrizione,
+                turnoText,
               ].filter(Boolean);
-            const response = await fetch(
-              `${Deno.env.get("SUPABASE_URL")}/functions/v1/send-template-email`,
-              {
-                method: "POST",
-                headers: {
-                  Authorization: `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}`,
-                  apikey: Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
-                  "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                  email,
-                  toName: `${nome} ${cognome}`.trim(),
-                  templateCode: "REG_GARA_CSV",
-                  language: "it",
-                  variables: buildEmailVariables({
-                    'NOME_ATLETA': `${nome} ${cognome}`.trim(),
-                    'DESC_GARA': competition.descrizione,
-                    'DT_GARA': formatDate(competition.dt_gara),
-                    'TURNO': turnoText,
-                    'RIEPILOGO_GARA':
-                      riepilogoParts.length > 0
-                        ? riepilogoParts.join(' — ')
-                        : null,
+              const response = await fetch(
+                `${Deno.env.get("SUPABASE_URL")}/functions/v1/send-template-email`,
+                {
+                  method: "POST",
+                  headers: {
+                    Authorization: `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}`,
+                    apikey: Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+                    "Content-Type": "application/json",
+                  },
+                  body: JSON.stringify({
+                    email,
+                    toName: `${nome} ${cognome}`.trim(),
+                    templateCode,
+                    language: "it",
+                    context: { registration_id: insertedRegistration.id },
+                    variables: buildEmailVariables({
+                      'NOME_ATLETA': `${nome} ${cognome}`.trim(),
+                      'DESC_GARA': competition.descrizione,
+                      'DT_GARA': formatDate(competition.dt_gara),
+                      'TURNO': turnoText,
+                      'RIEPILOGO_GARA':
+                        riepilogoParts.length > 0
+                          ? riepilogoParts.join(' — ')
+                          : null,
+                      'PASSWORD': createdNewUser ? tempPassword : null,
+                    }),
                   }),
-                }),
-              },
-            );
-
-            if (!response.ok) {
-              const detail = await response.text();
-              throw new Error(
-                `send-template-email (${response.status}): ${detail}`,
+                },
               );
-            }
+
+              if (!response.ok) {
+                const detail = await response.text();
+                throw new Error(
+                  `send-template-email (${response.status}): ${detail}`,
+                );
+              }
             } catch (mailErr: any) {
               console.error(
-                `Errore invio mail iscrizione (riga ${i + 1}, ${email}):`,
+                `Errore invio mail ${templateCode} (riga ${i + 1}, ${email}):`,
                 mailErr.message,
               );
             }
+          }
         }
           } catch (err: any) {
         discarded++;
@@ -749,4 +772,12 @@ function buildEmailVariables(raw: Record<string, unknown>,): Record<string, unkn
   return Object.fromEntries(
     Object.entries(raw).filter(([, value]) => value !== null),
   );
+}
+
+
+function generateTempPassword(length = 12): string {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+  const bytes = new Uint8Array(length);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, (b) => chars[b % chars.length]).join("");
 }

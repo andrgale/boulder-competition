@@ -90,6 +90,28 @@ class EmailTemplateRepository {
     return EmailTemplateModel.fromMap(row);
   }
 
+  /// Crea una bozza copiando oggetto, corpo e variabili dal template attivo
+  /// [sourceTemplateId] (function SQL duplicate_email_template). Codice,
+  /// lingua e descrizione sono quelli indicati dall'utente; la versione e' la
+  /// successiva disponibile per (codice, lingua).
+  Future<EmailTemplateModel> duplicateTemplate({
+    required String sourceTemplateId,
+    required String templateCode,
+    required String language,
+    String? description,
+  }) async {
+    final row = await _client.rpc(
+      'duplicate_email_template',
+      params: {
+        'p_source_template_id': sourceTemplateId,
+        'p_template_code': templateCode,
+        'p_language': language,
+        'p_description': description,
+      },
+    );
+    return EmailTemplateModel.fromMap(Map<String, dynamic>.from(row as Map));
+  }
+
   Future<EmailTemplateModel> updateDraft({
     required String id,
     required String subject,
@@ -144,10 +166,65 @@ class EmailTemplateRepository {
     return EmailTemplateModel.fromMap(row);
   }
 
+  /// Controlla se la bozza [templateId] si puo' eliminare (function SQL
+  /// email_template_eliminabile): solo bozze mai pubblicate, senza altre
+  /// versioni per (codice, lingua) e non usate in parametri mail, notifiche
+  /// eventi o privacy.
+  Future<EmailTemplateDeletability> deletability(String templateId) async {
+    final result = await _client.rpc(
+      'email_template_eliminabile',
+      params: {'p_template_id': templateId},
+    );
+    return EmailTemplateDeletability.fromMap(
+      Map<String, dynamic>.from(result as Map),
+    );
+  }
+
+  /// Elimina la bozza [templateId]. Il controllo e' ripetuto lato database
+  /// (function delete_email_template_draft) che solleva un errore se il
+  /// template non e' piu' eliminabile.
+  Future<void> deleteDraft(String templateId) async {
+    await _client.rpc(
+      'delete_email_template_draft',
+      params: {'p_template_id': templateId},
+    );
+  }
+
   Future<void> publish(String templateId, {required bool isDefault}) {
     return _client.rpc(
       'publish_email_template_version',
       params: {'p_template_id': templateId, 'p_is_default': isDefault},
     );
   }
+}
+
+/// Esito di email_template_eliminabile.
+class EmailTemplateDeletability {
+  const EmailTemplateDeletability({
+    required this.deletable,
+    this.reason,
+    this.references,
+  });
+
+  /// Stato iniziale / errore: bottone disattivo.
+  const EmailTemplateDeletability.unknown()
+    : deletable = false,
+      reason = null,
+      references = null;
+
+  factory EmailTemplateDeletability.fromMap(Map<String, dynamic> map) {
+    return EmailTemplateDeletability(
+      deletable: map['eliminabile'] as bool? ?? false,
+      reason: map['motivo'] as String?,
+      references: map['riferimenti'] as String?,
+    );
+  }
+
+  final bool deletable;
+
+  /// not_found | not_draft | versions | references
+  final String? reason;
+
+  /// Elenco leggibile dei riferimenti ("parametri mail (1), ...").
+  final String? references;
 }

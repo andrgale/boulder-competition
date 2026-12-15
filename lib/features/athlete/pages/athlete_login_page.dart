@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:boulder_competition/shared/widgets/brand_text.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:boulder_competition/l10n/app_localizations.dart';
 import '../../../core/services/auth_service.dart';
+import 'package:boulder_competition/core/ui/app_theme.dart';
+import 'package:boulder_competition/shared/widgets/biometric_offer_dialog.dart';
 
 class AthleteLoginPage extends StatefulWidget {
   /// Email pre-valorizzata (es. dopo registrazione o cambio password)
@@ -19,10 +22,13 @@ class _AthleteLoginPageState extends State<AthleteLoginPage> {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
   final authService = AuthService();
-    AppLocalizations get l10n => AppLocalizations.of(context)!;
+  AppLocalizations get l10n => AppLocalizations.of(context)!;
 
   bool loading = false;
+  bool resetting = false;
   bool obscurePassword = true;
+
+  static final _emailPattern = RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$');
 
   @override
   void initState() {
@@ -41,10 +47,7 @@ class _AthleteLoginPageState extends State<AthleteLoginPage> {
       final email = emailController.text.trim();
       final password = passwordController.text.trim();
 
-      await authService.signIn(
-        email: email,
-        password: password,
-      );
+      await authService.signIn(email: email, password: password);
 
       final user = Supabase.instance.client.auth.currentUser!;
 
@@ -59,28 +62,113 @@ class _AthleteLoginPageState extends State<AthleteLoginPage> {
       if (profile['password_changed'] == false) {
         context.go(
           '/athlete-change-password',
-          extra: {
-            'email': email,
-            'password': password,
-          },
+          extra: {'email': email, 'password': password},
         );
       } else {
+        // Una sola volta: proposta di sblocco con biometria
+        await offerBiometricUnlock(context);
+        if (!mounted) return;
         context.go('/athlete-home');
       }
     } catch (e) {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(l10n.athleteMessageCustom34(e.toString())),
-        ),
+        SnackBar(content: Text(l10n.athleteMessageCustom34(e.toString()))),
       );
     } finally {
-      if (!mounted) return;
+      if (mounted) setState(() => loading = false);
+    }
+  }
 
-      setState(() {
-        loading = false;
-      });
+  /// Password dimenticata: popup di conferma (con l'email, precompilata da
+  /// quella del login); la Edge Function reset-athlete-password imposta una
+  /// password provvisoria, la salva in profiles.psw_first_time con
+  /// password_changed = false e manda la mail RESET_PASSWORD. Al login con la
+  /// password provvisoria viene chiesto di cambiarla (/athlete-change-password).
+  Future<void> forgotPassword() async {
+    final dialogEmailController = TextEditingController(
+      text: emailController.text.trim(),
+    );
+    final formKey = GlobalKey<FormState>();
+
+    final email = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.memberForgotPasswordTitle),
+        content: Form(
+          key: formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l10n.memberForgotPasswordMessage),
+              const SizedBox(height: 16),
+              TextFormField(
+                controller: dialogEmailController,
+                keyboardType: TextInputType.emailAddress,
+                autofocus: dialogEmailController.text.isEmpty,
+                decoration: InputDecoration(
+                  labelText: l10n.athleteMessageCustom29, // 'Email'
+                  prefixIcon: const Icon(Icons.email),
+                ),
+                validator: (value) =>
+                    _emailPattern.hasMatch(value?.trim() ?? '')
+                    ? null
+                    : l10n.memberForgotPasswordInvalidEmail,
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(l10n.commonCancel),
+          ),
+          FilledButton(
+            onPressed: () {
+              if (formKey.currentState!.validate()) {
+                Navigator.pop(
+                  dialogContext,
+                  dialogEmailController.text.trim().toLowerCase(),
+                );
+              }
+            },
+            child: Text(l10n.memberForgotPasswordConfirm),
+          ),
+        ],
+      ),
+    );
+    dialogEmailController.dispose();
+    if (email == null || !mounted) return;
+
+    setState(() => resetting = true);
+    try {
+      await Supabase.instance.client.functions.invoke(
+        'reset-athlete-password',
+        body: {
+          'email': email,
+          'language': Localizations.localeOf(context).languageCode,
+        },
+      );
+      if (!mounted) return;
+      // si resta sul login con l'email pronta per la password provvisoria
+      emailController.text = email;
+      passwordController.clear();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(l10n.memberForgotPasswordSent),
+          duration: const Duration(seconds: 6),
+        ),
+      );
+    } catch (e) {
+      debugPrint('reset-athlete-password: $e');
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.memberForgotPasswordError)),
+      );
+    } finally {
+      if (mounted) setState(() => resetting = false);
     }
   }
 
@@ -94,7 +182,7 @@ class _AthleteLoginPageState extends State<AthleteLoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF6F8FB),
+      backgroundColor: context.pageBackground(const Color(0xFFF6F8FB)),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -117,8 +205,8 @@ class _AthleteLoginPageState extends State<AthleteLoginPage> {
                         color: Colors.blue,
                       ),
                       const SizedBox(height: 16),
-                      Text(
-                        l10n.athleteMessageCustom27, // 'Boulder Competition'
+                      BrandText(
+                        l10n.athleteMessageCustom27,
                         textAlign: TextAlign.center,
                         style: const TextStyle(
                           fontSize: 26,
@@ -127,7 +215,7 @@ class _AthleteLoginPageState extends State<AthleteLoginPage> {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        l10n.athleteMessageCustom28, // 'Accesso Atleti'
+                        l10n.athleteMessageCustom28,
                         textAlign: TextAlign.center,
                         style: const TextStyle(color: Colors.grey),
                       ),
@@ -175,7 +263,25 @@ class _AthleteLoginPageState extends State<AthleteLoginPage> {
                                     strokeWidth: 2,
                                   ),
                                 )
-                              : Text(l10n.athleteMessageCustom31), // 'LOGIN'
+                              : Text(l10n.athleteMessageCustom31),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Align(
+                        alignment: Alignment.center,
+                        child: TextButton(
+                          onPressed: loading || resetting
+                              ? null
+                              : forgotPassword,
+                          child: resetting
+                              ? const SizedBox(
+                                  width: 18,
+                                  height: 18,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
+                                )
+                              : Text(l10n.memberForgotPasswordButton),
                         ),
                       ),
                       const SizedBox(height: 12),
@@ -189,23 +295,20 @@ class _AthleteLoginPageState extends State<AthleteLoginPage> {
                             },
                           );
                         },
-                        child: Text(l10n.athleteMessageCustom32), // 'Cambia password'
+                        child: Text(l10n.athleteMessageCustom32),
                       ),
                       const SizedBox(height: 4),
                       TextButton(
                         onPressed: () {
                           context.go('/athlete-registration');
                         },
-                        child: Text(l10n.athleteMessageCustom33), // 'Non hai un account? Registrati'
+                        child: Text(l10n.athleteMessageCustom33),
                       ),
                       const SizedBox(height: 8),
                       const Text(
                         '',
                         textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: Colors.grey,
-                        ),
+                        style: TextStyle(fontSize: 12, color: Colors.grey),
                       ),
                     ],
                   ),

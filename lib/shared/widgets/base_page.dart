@@ -1,3 +1,4 @@
+import 'package:boulder_competition/shared/help/help_button.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -17,6 +18,7 @@ class BasePage extends StatelessWidget {
   final String emptyMessage;
 
   final Widget? floatingActionButton;
+  final FloatingActionButtonLocation? floatingActionButtonLocation;
 
   final bool showBackButton;
 
@@ -30,9 +32,9 @@ class BasePage extends StatelessWidget {
     this.actions,
     this.loading = false,
     this.empty = false,
-    this.emptyMessage =
-        'Nessun dato disponibile',
+    this.emptyMessage = 'Nessun dato disponibile',
     this.floatingActionButton,
+    this.floatingActionButtonLocation,
     this.showBackButton = false,
     this.backRoute,
   });
@@ -40,23 +42,18 @@ class BasePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      floatingActionButton:
-          floatingActionButton,
+      floatingActionButton: floatingActionButton,
+      floatingActionButtonLocation: floatingActionButtonLocation,
 
-      backgroundColor:
-          Theme.of(context)
-              .colorScheme
-              .surface,
+      backgroundColor: Theme.of(context).colorScheme.surface,
 
       body: Column(
-        crossAxisAlignment:
-            CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
 
         children: [
           // =================================================
           // HEADER
           // =================================================
-
           _PageHeader(
             title: title,
             subtitle: subtitle,
@@ -68,7 +65,6 @@ class BasePage extends StatelessWidget {
           // =================================================
           // CONTENT
           // =================================================
-
           Expanded(
             child: Builder(
               builder: (_) {
@@ -77,10 +73,7 @@ class BasePage extends StatelessWidget {
                 // ===========================================
 
                 if (loading) {
-                  return const Center(
-                    child:
-                        CircularProgressIndicator(),
-                  );
+                  return const Center(child: CircularProgressIndicator());
                 }
 
                 // ===========================================
@@ -88,9 +81,7 @@ class BasePage extends StatelessWidget {
                 // ===========================================
 
                 if (empty) {
-                  return _EmptyState(
-                    message: emptyMessage,
-                  );
+                  return _EmptyState(message: emptyMessage);
                 }
 
                 // ===========================================
@@ -133,13 +124,10 @@ class _PageHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.only(
-        bottom: 24,
-      ),
+      padding: const EdgeInsets.only(bottom: 24),
 
       child: Row(
-        crossAxisAlignment:
-            CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
 
         children: [
           // ── pulsante indietro ──
@@ -151,9 +139,11 @@ class _PageHeader extends StatelessWidget {
                 tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                 onPressed: () {
                   if (context.canPop()) {
-                    context.pop();              // pagina aperta con push: torna indietro
+                    context.pop(); // pagina aperta con push: torna indietro
                   } else if (backRoute != null) {
-                    context.go(backRoute!);     // pagina aperta con go: vai alla destinazione
+                    context.go(
+                      backRoute!,
+                    ); // pagina aperta con go: vai alla destinazione
                   }
                 },
               ),
@@ -164,11 +154,9 @@ class _PageHeader extends StatelessWidget {
           // ===============================================
           // TITLES
           // ===============================================
-
           Expanded(
             child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
 
               children: [
                 Text(
@@ -176,8 +164,7 @@ class _PageHeader extends StatelessWidget {
 
                   style: const TextStyle(
                     fontSize: 32,
-                    fontWeight:
-                        FontWeight.bold,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
 
@@ -190,10 +177,7 @@ class _PageHeader extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 16,
 
-                      color:
-                          Theme.of(context)
-                              .colorScheme
-                              .onSurfaceVariant,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
                 ],
@@ -204,12 +188,10 @@ class _PageHeader extends StatelessWidget {
           // ===============================================
           // ACTIONS
           // ===============================================
+          if (actions != null) Wrap(spacing: 12, children: actions!),
 
-          if (actions != null)
-            Wrap(
-              spacing: 12,
-              children: actions!,
-            ),
+          // ── guida della pagina (nascosta se non prevista) ──
+          const HelpButton(),
         ],
       ),
     );
@@ -223,16 +205,13 @@ class _PageHeader extends StatelessWidget {
 class _EmptyState extends StatelessWidget {
   final String message;
 
-  const _EmptyState({
-    required this.message,
-  });
+  const _EmptyState({required this.message});
 
   @override
   Widget build(BuildContext context) {
     return Center(
       child: Column(
-        mainAxisAlignment:
-            MainAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.center,
 
         children: [
           Icon(
@@ -240,10 +219,7 @@ class _EmptyState extends StatelessWidget {
 
             size: 72,
 
-            color:
-                Theme.of(context)
-                    .colorScheme
-                    .outline,
+            color: Theme.of(context).colorScheme.outline,
           ),
 
           const SizedBox(height: 24),
@@ -254,10 +230,7 @@ class _EmptyState extends StatelessWidget {
             style: TextStyle(
               fontSize: 18,
 
-              color:
-                  Theme.of(context)
-                      .colorScheme
-                      .onSurfaceVariant,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
         ],

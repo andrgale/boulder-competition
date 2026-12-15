@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:boulder_competition/shared/widgets/brand_text.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/models/app_menu.dart';
@@ -7,16 +8,11 @@ class MainLayout extends StatelessWidget {
   final Widget child;
   final List<AppMenu> menus;
 
-  const MainLayout({
-    super.key,
-    required this.child,
-    required this.menus,
-  });
+  const MainLayout({super.key, required this.child, required this.menus});
 
   @override
   Widget build(BuildContext context) {
-    final isDesktop =
-        MediaQuery.of(context).size.width >= 900;
+    final isDesktop = MediaQuery.of(context).size.width >= 900;
 
     return Scaffold(
       body: Row(
@@ -43,12 +39,10 @@ class MainLayout extends StatelessWidget {
               children: [
                 Container(
                   height: 64,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 24,
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
                   child: Row(
                     children: [
-                      const Text(
+                      const BrandText(
                         'Boulder Competition',
                         style: TextStyle(
                           fontSize: 24,

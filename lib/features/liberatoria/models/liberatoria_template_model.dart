@@ -1,6 +1,14 @@
+import '../../template_doc/models/template_doc_model.dart';
+
+/// Liberatoria della gara: versione pubblicata del template_doc (tipo
+/// 'liberatoria') scelto in competitions.template_liberatoria_id.
+///
+/// [id] è l'id della versione (template_doc_version.id), salvato in
+/// liberatorie_atleti.template_version_id: dice quale testo ha firmato
+/// l'atleta anche se il template viene poi modificato.
 class LiberatoriaTemplateModel {
   final String id;
-  final String competitionId;
+  final String templateId;
   final int versione;
   final String testo;
   final List<String> logoPaths;
@@ -8,23 +16,20 @@ class LiberatoriaTemplateModel {
 
   LiberatoriaTemplateModel({
     required this.id,
-    required this.competitionId,
+    required this.templateId,
     required this.versione,
     required this.testo,
     this.logoPaths = const [],
     required this.createdAt,
   });
 
-  factory LiberatoriaTemplateModel.fromMap(Map<String, dynamic> map) {
-    return LiberatoriaTemplateModel(
-      id: map['id'] as String,
-      competitionId: map['competition_id'] as String,
-      versione: map['versione'] as int,
-      testo: map['testo'] as String,
-      logoPaths: ((map['logo_paths'] as List?) ?? const [])
-          .map((e) => e as String)
-          .toList(),
-      createdAt: DateTime.parse(map['created_at'] as String),
-    );
-  }
+  factory LiberatoriaTemplateModel.fromVersion(TemplateDocVersionModel v) =>
+      LiberatoriaTemplateModel(
+        id: v.id,
+        templateId: v.templateId,
+        versione: v.versione,
+        testo: v.testo,
+        logoPaths: v.logoPaths,
+        createdAt: v.createdAt,
+      );
 }

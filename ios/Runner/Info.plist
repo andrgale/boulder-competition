@@ -26,10 +26,12 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Face ID serve per sbloccare l'app dopo un periodo di inattività, senza reinserire la password.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Necessaria per scansionare il QR code del boulder</string>
+	<string>La fotocamera serve per inquadrare i QR code della gara (check-in e boulder) e, se lo scegli, per scattare la foto profilo.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Accesso alle foto per la fotocamera</string>
+	<string>La libreria foto serve per scegliere la foto profilo.</string>
 	<key>NSPrintingUsageDescription</key>
 	<string>Esportazione PDF lista check-in atleti</string>
 	<key>UIApplicationSceneManifest</key>

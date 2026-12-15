@@ -1,10 +1,13 @@
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter/material.dart';
+import '../../config/app_mode.dart';
 import '../services/permission_service.dart';
 
 class RouteGuard {
-  static final supabase = Supabase.instance.client;
+  // Getter (non `static final`): dopo un reset configurazione cliente deve
+  // usare il client del nuovo progetto Supabase.
+  static SupabaseClient get supabase => Supabase.instance.client;
 
   // =======================================================
   // ROUTE → REQUIRED PERMISSION
@@ -16,7 +19,6 @@ class RouteGuard {
     // =====================================================
 
     '/dashboard': 'menu.read',
-    '/change-password': 'menu.read',
 
     // =====================================================
     // COMPETITIONS
@@ -115,7 +117,29 @@ class RouteGuard {
     '/security/categorytemplates':  'security.admin',
     '/security/categorytemplates/items': 'security.admin',
     '/security/categorytemplates/items/form': 'security.admin',
-    '/push-notification':      'security.admin',  // Aggiunta per test notifiche push
+    '/security/notifiche':                 'security.admin',
+    '/security/notifiche/new':             'security.admin',
+    '/security/notifiche/edit':            'security.admin',
+    '/security/notifiche-translation':     'security.admin',
+    '/security/notifiche-translation/new': 'security.admin',
+    '/security/notifiche-translation/edit':'security.admin',
+    '/security/cancellazioni':      'security.admin',
+    '/security/log':                'security.log.read',
+    '/security/doc':                'security.admin',
+    '/security/doc/new':            'security.admin',
+    '/security/doc/edit':           'security.admin',
+
+    // =====================================================
+    // PARAMETRI E NOTIFICHE
+    // =====================================================
+    '/parametri':                   'parametri.write',
+    '/parametri-doc/new':           'parametri.write',
+    '/parametri-doc/edit':          'parametri.write',
+    '/parametri-mail/new':          'parametri.write',
+    '/parametri-mail/edit':         'parametri.write',
+    '/notifiche-atleti':            'notifiche.atleti.write',
+    // Notifiche gara (iscritti della gara aperta, turni, finalisti)
+    '/push-notification':           'notifiche.atleti.write',
 
 
     '/check-in': 'checkin.read',
@@ -139,6 +163,14 @@ class RouteGuard {
     final logged = isLogged();
 
     final location = state.uri.path;
+
+    if (location == '/forbidden') return null;
+    if (location == '/') {
+      if (!logged) {
+        return AppConfig.isAthlete ? '/athlete-login' : '/login';
+      }
+      return AppConfig.isAthlete ? '/athlete-home' : '/dashboard';
+    }
 
     final isAthleteRoute =
     location == '/athlete-login' ||
@@ -236,6 +268,12 @@ class RouteGuard {
 
     if (isAthlete) {
       return '/athlete-home';   // era '/athlete-boulders'
+    }
+
+    // Cambio password (primo accesso) e pagina "accesso negato": basta
+    // essere collegati.
+    if (location == '/change-password') {
+      return null;
     }
 
     // final baseRoute =
@@ -357,10 +395,16 @@ class RouteGuard {
       return '/security/categorytemplates/items';
     }
 
-    // Security routes con segmenti dinamici (attualmente nessuno,
-    // ma pronti per future estensioni)
-    if (route.startsWith('/security/')) {
-      return route; // già normalizzata, nessun id dinamico
+    if (route.startsWith('/security/doc/edit/')) {
+      return '/security/doc/edit';
+    }
+
+    if (route.startsWith('/parametri-doc/edit/')) {
+      return '/parametri-doc/edit';
+    }
+
+    if (route.startsWith('/parametri-mail/edit/')) {
+      return '/parametri-mail/edit';
     }
 
     return route;

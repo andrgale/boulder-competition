@@ -11,20 +11,12 @@ class RoleService {
   // =========================================================
 
   Future<List<RoleModel>> getRoles() async {
-    final response = await supabase
-        .from('roles')
-        .select()
-        .order('name');
+    final response = await supabase.from('roles').select().order('name');
 
-    return response
-        .map<RoleModel>((row) => RoleModel.fromMap(row))
-        .toList();
+    return response.map<RoleModel>((row) => RoleModel.fromMap(row)).toList();
   }
 
-  Future<void> createRole({
-    required String code,
-    required String name,
-  }) async {
+  Future<void> createRole({required String code, required String name}) async {
     await supabase.from('roles').insert({
       'code': code.trim().toLowerCase(),
       'name': name.trim(),
@@ -36,10 +28,10 @@ class RoleService {
     required String code,
     required String name,
   }) async {
-    await supabase.from('roles').update({
-      'code': code.trim().toLowerCase(),
-      'name': name.trim(),
-    }).eq('id', id);
+    await supabase
+        .from('roles')
+        .update({'code': code.trim().toLowerCase(), 'name': name.trim()})
+        .eq('id', id);
   }
 
   Future<void> deleteRole(String id) async {
@@ -64,18 +56,17 @@ class RoleService {
     required List<String> permissionIds,
   }) async {
     // delete existing
-    await supabase
-        .from('role_permissions')
-        .delete()
-        .eq('role_id', roleId);
+    await supabase.from('role_permissions').delete().eq('role_id', roleId);
 
     if (permissionIds.isEmpty) return;
 
-    await supabase.from('role_permissions').insert(
-      permissionIds
-          .map((pid) => {'role_id': roleId, 'permission_id': pid})
-          .toList(),
-    );
+    await supabase
+        .from('role_permissions')
+        .insert(
+          permissionIds
+              .map((pid) => {'role_id': roleId, 'permission_id': pid})
+              .toList(),
+        );
   }
 
   // =========================================================
@@ -95,17 +86,14 @@ class RoleService {
     required String roleId,
     required List<String> menuIds,
   }) async {
-    await supabase
-        .from('role_menus')
-        .delete()
-        .eq('role_id', roleId);
+    await supabase.from('role_menus').delete().eq('role_id', roleId);
 
     if (menuIds.isEmpty) return;
 
-    await supabase.from('role_menus').insert(
-      menuIds
-          .map((mid) => {'role_id': roleId, 'menu_id': mid})
-          .toList(),
-    );
+    await supabase
+        .from('role_menus')
+        .insert(
+          menuIds.map((mid) => {'role_id': roleId, 'menu_id': mid}).toList(),
+        );
   }
 }

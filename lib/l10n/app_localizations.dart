@@ -2885,7 +2885,7 @@ abstract class AppLocalizations {
   /// Paragraph explaining variables
   ///
   /// In en, this message translates to:
-  /// **'Text variables are inserted as {token}. For a dynamic link, create a URL variable and use {token} in the link URL field.'**
+  /// **'Variables are inserted in the text as {token}. To use one, first add it to the template from the Variables panel by choosing it from the catalog.'**
   String emailMessageCustom35(Object token);
 
   /// Save success message
@@ -4665,7 +4665,7 @@ abstract class AppLocalizations {
   /// Title of the administrative notifications page.
   ///
   /// In en, this message translates to:
-  /// **'Athlete notifications'**
+  /// **'Competition notifications'**
   String get notificationMessageCustom20;
 
   /// Number of athletes registered for the competition.
@@ -5145,6 +5145,2901 @@ abstract class AppLocalizations {
     String esistenti,
     String disponibili,
   );
+
+  /// Gestionale, campanella: segnalazioni dei soci dall'app
+  ///
+  /// In en, this message translates to:
+  /// **'Athlete alerts from the app'**
+  String get adminAlertMessageCustom1;
+
+  /// Gestionale, campanella: segnalazioni dei soci dall'app
+  ///
+  /// In en, this message translates to:
+  /// **'No new alerts'**
+  String get adminAlertMessageCustom2;
+
+  /// Gestionale, campanella: segnalazioni dei soci dall'app
+  ///
+  /// In en, this message translates to:
+  /// **'{socio} made a change from the app.'**
+  String adminAlertMessageCustom24(Object socio);
+
+  /// Gestionale, campanella: segnalazioni dei soci dall'app
+  ///
+  /// In en, this message translates to:
+  /// **'Alert'**
+  String get adminAlertMessageCustom26;
+
+  /// Gestionale, campanella: segnalazioni dei soci dall'app
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as read'**
+  String get adminAlertMessageCustom3;
+
+  /// Gestionale, campanella: segnalazioni dei soci dall'app
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading alerts: {error}'**
+  String adminAlertMessageCustom4(Object error);
+
+  /// Gestionale, campanella: segnalazioni dei soci dall'app
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to open the page: {error}'**
+  String adminAlertMessageCustom5(Object error);
+
+  /// Switch label: show in the smartphone admin side menu
+  ///
+  /// In en, this message translates to:
+  /// **'Admin menu (smartphone)'**
+  String get administrationMessaggeCustom85;
+
+  /// Switch description: smartphone admin side menu
+  ///
+  /// In en, this message translates to:
+  /// **'On the smartphone home the item goes in the side menu instead of the grid. Assign it only to non-member roles.'**
+  String get administrationMessaggeCustom86;
+
+  /// App soci: blocco per inattività
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock the app'**
+  String get appLockBiometricReason;
+
+  /// App soci: blocco per inattività
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get appLockLogout;
+
+  /// App soci: blocco per inattività
+  ///
+  /// In en, this message translates to:
+  /// **'For your security the app was locked after {minutes} minutes of inactivity.'**
+  String appLockMessage(int minutes);
+
+  /// App soci: blocco per inattività
+  ///
+  /// In en, this message translates to:
+  /// **'or enter your password'**
+  String get appLockOrPassword;
+
+  /// App soci: blocco per inattività
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get appLockPasswordLabel;
+
+  /// App soci: blocco per inattività
+  ///
+  /// In en, this message translates to:
+  /// **'App locked'**
+  String get appLockTitle;
+
+  /// App soci: blocco per inattività
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get appLockUnlock;
+
+  /// App soci: blocco per inattività
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock with biometrics'**
+  String get appLockUnlockBiometric;
+
+  /// App soci: blocco per inattività
+  ///
+  /// In en, this message translates to:
+  /// **'No activity: the app will lock in {seconds} seconds'**
+  String appLockWarning(int seconds);
+
+  /// App soci: blocco per inattività
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong password'**
+  String get appLockWrongPassword;
+
+  /// App soci: sblocco con biometria
+  ///
+  /// In en, this message translates to:
+  /// **'Verification failed: biometric unlock was not enabled'**
+  String get biometricEnableFailed;
+
+  /// App soci: sblocco con biometria
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm to enable biometric unlock'**
+  String get biometricEnableReason;
+
+  /// App soci: sblocco con biometria
+  ///
+  /// In en, this message translates to:
+  /// **'Biometric unlock enabled'**
+  String get biometricEnabledMessage;
+
+  /// App soci: sblocco con biometria
+  ///
+  /// In en, this message translates to:
+  /// **'Enable'**
+  String get biometricOfferEnable;
+
+  /// App soci: sblocco con biometria
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get biometricOfferLater;
+
+  /// App soci: sblocco con biometria
+  ///
+  /// In en, this message translates to:
+  /// **'After {minutes} minutes of inactivity the app locks. Do you want to unlock it with your face or fingerprint (Face ID, Touch ID, Windows Hello) instead of typing your password?\n\nYou can change this at any time from the Account page.'**
+  String biometricOfferMessage(int minutes);
+
+  /// App soci: sblocco con biometria
+  ///
+  /// In en, this message translates to:
+  /// **'Faster unlock'**
+  String get biometricOfferTitle;
+
+  /// App soci: sblocco con biometria
+  ///
+  /// In en, this message translates to:
+  /// **'Face ID, Touch ID, Windows Hello or fingerprint'**
+  String get biometricSettingSubtitle;
+
+  /// App soci: sblocco con biometria
+  ///
+  /// In en, this message translates to:
+  /// **'Biometric unlock'**
+  String get biometricSettingTitle;
+
+  /// Tooltip del pulsante che svuota il campo di ricerca
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get commonClearSearch;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccountMessageCustom1;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Your request is sent to the organisers, who delete the account within 30 days. After sending it you will be signed out of the app.'**
+  String get deleteAccountMessageCustom10;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (optional)'**
+  String get deleteAccountMessageCustom11;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get deleteAccountMessageCustom12;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password to confirm'**
+  String get deleteAccountMessageCustom13;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Send deletion request'**
+  String get deleteAccountMessageCustom14;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect password'**
+  String get deleteAccountMessageCustom15;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get deleteAccountMessageCustom16;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to send the request: {error}'**
+  String deleteAccountMessageCustom17(Object error);
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent'**
+  String get deleteAccountMessageCustom18;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Your deletion request has been sent to the organizers. Your account will be deleted within 30 days. You will now be signed out.'**
+  String get deleteAccountMessageCustom19;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'You can ask for your account and personal data to be deleted, as provided by Art. 17 of EU Regulation 2016/679 (GDPR, right to erasure).'**
+  String get deleteAccountMessageCustom2;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Deletion requests'**
+  String get deleteAccountMessageCustom21;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Athletes\' requests to delete their account and data.'**
+  String get deleteAccountMessageCustom22;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get deleteAccountMessageCustom23;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get deleteAccountMessageCustom24;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get deleteAccountMessageCustom25;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'No requests'**
+  String get deleteAccountMessageCustom26;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Requested on {date}'**
+  String deleteAccountMessageCustom27(Object date);
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Completed on {date}'**
+  String deleteAccountMessageCustom28(Object date);
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String deleteAccountMessageCustom29(Object reason);
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'What will be deleted'**
+  String get deleteAccountMessageCustom3;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Delete user'**
+  String get deleteAccountMessageCustom30;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Users'**
+  String get deleteAccountMessageCustom31;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as completed'**
+  String get deleteAccountMessageCustom32;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Mark this request as completed? Do it after deleting the user and the athlete\'s data: the request will disappear from the bell.'**
+  String get deleteAccountMessageCustom33;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get deleteAccountMessageCustom34;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Request marked as completed'**
+  String get deleteAccountMessageCustom36;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Error: {error}'**
+  String deleteAccountMessageCustom37(Object error);
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Account deletion request'**
+  String get deleteAccountMessageCustom38;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'{socio} asked to delete their account'**
+  String deleteAccountMessageCustom39(Object socio);
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Your app account and email/password sign-in'**
+  String get deleteAccountMessageCustom4;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'User already deleted'**
+  String get deleteAccountMessageCustom40;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Your personal and contact details and profile photo'**
+  String get deleteAccountMessageCustom5;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Competition registrations, boulder results and signed release forms'**
+  String get deleteAccountMessageCustom6;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'What we keep'**
+  String get deleteAccountMessageCustom7;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Rankings already published for past competitions may be kept in anonymous form.'**
+  String get deleteAccountMessageCustom8;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'How it works'**
+  String get deleteAccountMessageCustom9;
+
+  /// Sicurezza › Utenti: cancellazione con tutti i dati
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all data'**
+  String get deleteAllDataMessageCustom1;
+
+  /// Sicurezza › Utenti: cancellazione con tutti i dati
+  ///
+  /// In en, this message translates to:
+  /// **'Also delete all the athlete\'s data: competition registrations, results, signed release forms and photo.'**
+  String get deleteAllDataMessageCustom2;
+
+  /// Sicurezza › Utenti: cancellazione con tutti i dati
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all data?'**
+  String get deleteAllDataMessageCustom3;
+
+  /// Sicurezza › Utenti: cancellazione con tutti i dati
+  ///
+  /// In en, this message translates to:
+  /// **'The user and all the athlete\'s data, including registrations, results, release forms and photo, will be permanently deleted. This cannot be undone.'**
+  String get deleteAllDataMessageCustom4;
+
+  /// Sicurezza › Utenti: cancellazione con tutti i dati
+  ///
+  /// In en, this message translates to:
+  /// **'User and data deleted ({files} files removed)'**
+  String deleteAllDataMessageCustom5(Object files);
+
+  /// Sicurezza › Utenti: cancellazione con tutti i dati
+  ///
+  /// In en, this message translates to:
+  /// **'User and data deleted, but some files were not removed: {errors}'**
+  String deleteAllDataMessageCustom6(Object errors);
+
+  /// Email variable catalogue 65
+  ///
+  /// In en, this message translates to:
+  /// **'Variable'**
+  String get emailMessageCustom65;
+
+  /// Email variable catalogue 66
+  ///
+  /// In en, this message translates to:
+  /// **'Select a variable from the catalogue'**
+  String get emailMessageCustom66;
+
+  /// Email variable catalogue 67
+  ///
+  /// In en, this message translates to:
+  /// **'All catalogue variables are already in the template'**
+  String get emailMessageCustom67;
+
+  /// Email variable catalogue 68
+  ///
+  /// In en, this message translates to:
+  /// **'Variable not in the catalogue: it is not filled in automatically'**
+  String get emailMessageCustom68;
+
+  /// Email variable catalogue 69
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading the variable catalogue: {error}'**
+  String emailMessageCustom69(String error);
+
+  /// Email variable catalogue 70
+  ///
+  /// In en, this message translates to:
+  /// **'The value is provided by the feature that sends the email'**
+  String get emailMessageCustom70;
+
+  /// Email buttons 71
+  ///
+  /// In en, this message translates to:
+  /// **'Insert button'**
+  String get emailMessageCustom71;
+
+  /// Email buttons 72
+  ///
+  /// In en, this message translates to:
+  /// **'New button'**
+  String get emailMessageCustom72;
+
+  /// Email buttons 73
+  ///
+  /// In en, this message translates to:
+  /// **'Edit button'**
+  String get emailMessageCustom73;
+
+  /// Email buttons 74
+  ///
+  /// In en, this message translates to:
+  /// **'Button text'**
+  String get emailMessageCustom74;
+
+  /// Email buttons 75
+  ///
+  /// In en, this message translates to:
+  /// **'Link opened on click'**
+  String get emailMessageCustom75;
+
+  /// Email buttons 76
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a full address starting with https://'**
+  String get emailMessageCustom76;
+
+  /// Email buttons 77
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get emailMessageCustom77;
+
+  /// Email buttons 78
+  ///
+  /// In en, this message translates to:
+  /// **'Delete button'**
+  String get emailMessageCustom78;
+
+  /// Email buttons 79
+  ///
+  /// In en, this message translates to:
+  /// **'Links not allowed: use https:// addresses (or mailto: for emails). To fix: {links}'**
+  String emailMessageCustom79(String links);
+
+  /// Email buttons 80
+  ///
+  /// In en, this message translates to:
+  /// **'Required field'**
+  String get emailMessageCustom80;
+
+  /// Email buttons 81
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate from'**
+  String get emailMessageCustom81;
+
+  /// Email buttons 82
+  ///
+  /// In en, this message translates to:
+  /// **'Template to duplicate'**
+  String get emailMessageCustom82;
+
+  /// Email buttons 83
+  ///
+  /// In en, this message translates to:
+  /// **'Select an active template'**
+  String get emailMessageCustom83;
+
+  /// Email buttons 84
+  ///
+  /// In en, this message translates to:
+  /// **'No active templates available'**
+  String get emailMessageCustom84;
+
+  /// Email buttons 85
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get emailMessageCustom85;
+
+  /// Email buttons 86
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get emailMessageCustom86;
+
+  /// Email buttons 87
+  ///
+  /// In en, this message translates to:
+  /// **'Delete draft'**
+  String get emailMessageCustom87;
+
+  /// Email buttons 88
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently delete the draft {code} · {language} · v{version}? This cannot be undone.'**
+  String emailMessageCustom88(String code, String language, String version);
+
+  /// Email buttons 89
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, delete'**
+  String get emailMessageCustom89;
+
+  /// Email buttons 90
+  ///
+  /// In en, this message translates to:
+  /// **'Draft deleted.'**
+  String get emailMessageCustom90;
+
+  /// Email buttons 91
+  ///
+  /// In en, this message translates to:
+  /// **'Only drafts that have never been published can be deleted'**
+  String get emailMessageCustom91;
+
+  /// Email buttons 92
+  ///
+  /// In en, this message translates to:
+  /// **'This template has other versions: it cannot be deleted'**
+  String get emailMessageCustom92;
+
+  /// Email buttons 93
+  ///
+  /// In en, this message translates to:
+  /// **'Template in use, it cannot be deleted: {references}'**
+  String emailMessageCustom93(String references);
+
+  /// Errore quando la guida della pagina non si apre
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to open the guide'**
+  String get helpGuideOpenError;
+
+  /// Tooltip del pulsante ? che apre la guida della pagina
+  ///
+  /// In en, this message translates to:
+  /// **'Guide'**
+  String get helpGuideTooltip;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get memberAccountMessageCustom1;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get memberAccountMessageCustom2;
+
+  /// Cancellazione account
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get memberAccountMessageCustom3;
+
+  /// App soci, pagina Account: informazioni sull'app
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get memberAccountMessageCustom4;
+
+  /// App soci, pagina Account: informazioni sull'app
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String memberAccountMessageCustom5(Object version);
+
+  /// App soci, pagina Account: informazioni sull'app
+  ///
+  /// In en, this message translates to:
+  /// **'Developers'**
+  String get memberAccountMessageCustom6;
+
+  /// App soci, pagina Account: informazioni sull'app
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get memberAccountMessageCustom7;
+
+  /// Campo testo inglese
+  ///
+  /// In en, this message translates to:
+  /// **'Notification text in English (optional)'**
+  String get memberAdmNotifMessageCustom10;
+
+  /// Spiegazione testo inglese facoltativo
+  ///
+  /// In en, this message translates to:
+  /// **'If the English text is empty, devices in English will receive the Italian text.'**
+  String get memberAdmNotifMessageCustom11;
+
+  /// Pulsante invio notifica
+  ///
+  /// In en, this message translates to:
+  /// **'Send notification'**
+  String get memberAdmNotifMessageCustom13;
+
+  /// Esito invio
+  ///
+  /// In en, this message translates to:
+  /// **'Notification sent to {sent} devices'**
+  String memberAdmNotifMessageCustom15(Object sent);
+
+  /// Campo testo italiano
+  ///
+  /// In en, this message translates to:
+  /// **'Notification text in Italian'**
+  String get memberAdmNotifMessageCustom9;
+
+  /// Versione web: pulsante che ricarica l'app con l'ultima versione
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get memberAppUpdateAction;
+
+  /// Versione web: avviso di nuova versione pubblicata con l'app aperta
+  ///
+  /// In en, this message translates to:
+  /// **'A new version of the app is available'**
+  String get memberAppUpdateAvailable;
+
+  /// Pulsante Password dimenticata della pagina di login soci
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get memberForgotPasswordButton;
+
+  /// Conferma del popup Password dimenticata
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get memberForgotPasswordConfirm;
+
+  /// Errore della richiesta di password provvisoria
+  ///
+  /// In en, this message translates to:
+  /// **'The request could not be completed, please try again later'**
+  String get memberForgotPasswordError;
+
+  /// Email non valida nel popup Password dimenticata
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address'**
+  String get memberForgotPasswordInvalidEmail;
+
+  /// Messaggio del popup Password dimenticata
+  ///
+  /// In en, this message translates to:
+  /// **'You will receive an email with a temporary password'**
+  String get memberForgotPasswordMessage;
+
+  /// Esito della richiesta di password provvisoria
+  ///
+  /// In en, this message translates to:
+  /// **'If the address is registered you will shortly receive an email with a temporary password: you will be asked to change it at the first sign in.'**
+  String get memberForgotPasswordSent;
+
+  /// Titolo del popup Password dimenticata
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password'**
+  String get memberForgotPasswordTitle;
+
+  /// App soci web: invito a installare l'app nella schermata Home
+  ///
+  /// In en, this message translates to:
+  /// **'Install Boulder Competition on your phone: it opens like an app and you can receive competition notifications.'**
+  String get memberInstallBannerText;
+
+  /// App soci web: invito a installare l'app nella schermata Home
+  ///
+  /// In en, this message translates to:
+  /// **'Install'**
+  String get memberInstallButton;
+
+  /// App soci web: invito a installare l'app nella schermata Home
+  ///
+  /// In en, this message translates to:
+  /// **'How to'**
+  String get memberInstallHowTo;
+
+  /// App soci web: invito a installare l'app nella schermata Home
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get memberInstallIosOk;
+
+  /// App soci web: invito a installare l'app nella schermata Home
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the browser\'s Share button (the square with the arrow pointing up).'**
+  String get memberInstallIosStep1;
+
+  /// App soci web: invito a installare l'app nella schermata Home
+  ///
+  /// In en, this message translates to:
+  /// **'Scroll down, choose \"Add to Home Screen\", then confirm with \"Add\".'**
+  String get memberInstallIosStep2;
+
+  /// App soci web: invito a installare l'app nella schermata Home
+  ///
+  /// In en, this message translates to:
+  /// **'Open Boulder Competition from the Home Screen icon and sign in: from there you can enable notifications.'**
+  String get memberInstallIosStep3;
+
+  /// App soci web: invito a installare l'app nella schermata Home
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Home Screen'**
+  String get memberInstallIosTitle;
+
+  /// App soci web: invito a installare l'app nella schermata Home
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get memberInstallLater;
+
+  /// No description provided for @memberMessageCustom10.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get memberMessageCustom10;
+
+  /// No description provided for @memberMessageCustom11.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get memberMessageCustom11;
+
+  /// No description provided for @memberMessageCustom3.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get memberMessageCustom3;
+
+  /// No description provided for @memberMessageCustom4.
+  ///
+  /// In en, this message translates to:
+  /// **'No menu items are available for your profile. Contact the organisers.'**
+  String get memberMessageCustom4;
+
+  /// Error while initializing push notifications
+  ///
+  /// In en, this message translates to:
+  /// **'Push notifications are unavailable: {error}'**
+  String memberMessageCustom49(Object error);
+
+  /// No description provided for @memberMessageCustom50.
+  ///
+  /// In en, this message translates to:
+  /// **'Change profile photo'**
+  String get memberMessageCustom50;
+
+  /// No description provided for @memberMessageCustom51.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get memberMessageCustom51;
+
+  /// No description provided for @memberMessageCustom52.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get memberMessageCustom52;
+
+  /// No description provided for @memberMessageCustom53.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a JPEG file'**
+  String get memberMessageCustom53;
+
+  /// No description provided for @memberMessageCustom54.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile photo updated'**
+  String get memberMessageCustom54;
+
+  /// No description provided for @memberMessageCustom55.
+  ///
+  /// In en, this message translates to:
+  /// **'Error updating profile photo: {error}'**
+  String memberMessageCustom55(Object error);
+
+  /// No description provided for @memberMessageCustom56.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid or unsupported image format'**
+  String get memberMessageCustom56;
+
+  /// Title of the admin side menu on the member home
+  ///
+  /// In en, this message translates to:
+  /// **'Administration'**
+  String get memberMessageCustom57;
+
+  /// No description provided for @memberMessageCustom9.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get memberMessageCustom9;
+
+  /// ID photo check warning title
+  ///
+  /// In en, this message translates to:
+  /// **'Photo to be checked'**
+  String get memberPhotoCheckMessageCustom1;
+
+  /// ID photo check warning intro
+  ///
+  /// In en, this message translates to:
+  /// **'The photo will be uploaded, but it may not be suitable as a profile photo:'**
+  String get memberPhotoCheckMessageCustom2;
+
+  /// ID photo: no face
+  ///
+  /// In en, this message translates to:
+  /// **'no face was detected'**
+  String get memberPhotoCheckMessageCustom3;
+
+  /// ID photo: multiple faces
+  ///
+  /// In en, this message translates to:
+  /// **'there is more than one person in the photo'**
+  String get memberPhotoCheckMessageCustom4;
+
+  /// ID photo: face too small
+  ///
+  /// In en, this message translates to:
+  /// **'the face is too small: move closer or crop the photo'**
+  String get memberPhotoCheckMessageCustom5;
+
+  /// ID photo: face not frontal
+  ///
+  /// In en, this message translates to:
+  /// **'the face is not looking straight at the camera'**
+  String get memberPhotoCheckMessageCustom6;
+
+  /// ID photo: eyes closed
+  ///
+  /// In en, this message translates to:
+  /// **'the eyes seem to be closed'**
+  String get memberPhotoCheckMessageCustom7;
+
+  /// ID photo check warning closing
+  ///
+  /// In en, this message translates to:
+  /// **'You can replace it at any time from the Account menu.'**
+  String get memberPhotoCheckMessageCustom8;
+
+  /// Pulsante che attiva le notifiche push sulla versione web
+  ///
+  /// In en, this message translates to:
+  /// **'Enable'**
+  String get memberPushWebEnableAction;
+
+  /// Invito ad attivare le notifiche push sulla versione web
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to receive club notifications in this browser?'**
+  String get memberPushWebEnablePrompt;
+
+  /// Sicurezza › Menu: filtro dell'elenco
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get menuFilterMessageCustom1;
+
+  /// Sicurezza › Menu: filtro dell'elenco
+  ///
+  /// In en, this message translates to:
+  /// **'Desktop'**
+  String get menuFilterMessageCustom2;
+
+  /// Sicurezza › Menu: filtro dell'elenco
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile'**
+  String get menuFilterMessageCustom3;
+
+  /// Sicurezza › Menu: filtro dell'elenco
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile Admin'**
+  String get menuFilterMessageCustom4;
+
+  /// Sicurezza › Menu: filtro dell'elenco
+  ///
+  /// In en, this message translates to:
+  /// **'No items for this filter'**
+  String get menuFilterMessageCustom5;
+
+  /// Gestionale, menu Notifiche: invio ai soci selezionati
+  ///
+  /// In en, this message translates to:
+  /// **'Athlete notifications'**
+  String get notifSendMessageCustom1;
+
+  /// Gestionale, menu Notifiche: invio ai soci selezionati
+  ///
+  /// In en, this message translates to:
+  /// **'The notification title will be the club name. Only the selected athletes who installed the app and enabled notifications will receive it.'**
+  String get notifSendMessageCustom2;
+
+  /// Gestionale, menu Notifiche: invio ai soci selezionati
+  ///
+  /// In en, this message translates to:
+  /// **'Write at least {min} characters'**
+  String notifSendMessageCustom3(Object min);
+
+  /// Gestionale, menu Notifiche: invio ai soci selezionati
+  ///
+  /// In en, this message translates to:
+  /// **'Select at least one athlete'**
+  String get notifSendMessageCustom4;
+
+  /// Gestionale, menu Notifiche: invio ai soci selezionati
+  ///
+  /// In en, this message translates to:
+  /// **'The notification will be sent to {count} selected athletes.'**
+  String notifSendMessageCustom5(Object count);
+
+  /// Gestionale, menu Notifiche: invio ai soci selezionati
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of them don\'t have the app or haven\'t enabled notifications and won\'t receive it:'**
+  String notifSendMessageCustom6(Object count);
+
+  /// Gestionale, menu Notifiche: invio ai soci selezionati
+  ///
+  /// In en, this message translates to:
+  /// **'None of the selected athletes has the app with notifications enabled: the notification cannot be delivered.'**
+  String get notifSendMessageCustom7;
+
+  /// Gestionale, menu Notifiche: invio ai soci selezionati
+  ///
+  /// In en, this message translates to:
+  /// **'No athletes'**
+  String get notifSendMessageCustom8;
+
+  /// Gestionale, menu Notifiche: invio ai soci selezionati
+  ///
+  /// In en, this message translates to:
+  /// **'Notification sent to {sent} devices. {count} athletes without the app did not receive it.'**
+  String notifSendMessageCustom9(Object sent, Object count);
+
+  /// Titolo pagina/card notifiche
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificheMessageCustom1;
+
+  /// Etichetta campo codice notifica
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get notificheMessageCustom10;
+
+  /// Hint campo codice notifica
+  ///
+  /// In en, this message translates to:
+  /// **'E.g. NEW_EVENT'**
+  String get notificheMessageCustom11;
+
+  /// Validazione codice notifica
+  ///
+  /// In en, this message translates to:
+  /// **'The code cannot contain spaces'**
+  String get notificheMessageCustom12;
+
+  /// Etichetta campo testo notifica
+  ///
+  /// In en, this message translates to:
+  /// **'Notification text'**
+  String get notificheMessageCustom13;
+
+  /// Successo aggiornamento notifica
+  ///
+  /// In en, this message translates to:
+  /// **'Notification updated'**
+  String get notificheMessageCustom14;
+
+  /// Successo creazione notifica
+  ///
+  /// In en, this message translates to:
+  /// **'Notification created'**
+  String get notificheMessageCustom15;
+
+  /// Titolo lista traduzioni notifica
+  ///
+  /// In en, this message translates to:
+  /// **'Notification translations'**
+  String get notificheMessageCustom16;
+
+  /// Lista traduzioni notifica vuota
+  ///
+  /// In en, this message translates to:
+  /// **'No translations configured (the default text is used)'**
+  String get notificheMessageCustom17;
+
+  /// Riga informativa testo predefinito
+  ///
+  /// In en, this message translates to:
+  /// **'Default text (fallback): \"{notifica}\"'**
+  String notificheMessageCustom18(Object notifica);
+
+  /// Etichetta campo testo tradotto
+  ///
+  /// In en, this message translates to:
+  /// **'Translated text'**
+  String get notificheMessageCustom19;
+
+  /// Sottotitolo/descrizione gestione notifiche
+  ///
+  /// In en, this message translates to:
+  /// **'Parameterized notification texts'**
+  String get notificheMessageCustom2;
+
+  /// Nota nel form traduzione notifica
+  ///
+  /// In en, this message translates to:
+  /// **'If no translation is entered for this language, the default text will be used: \"{notifica}\"'**
+  String notificheMessageCustom20(Object notifica);
+
+  /// Lista notifiche vuota
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications configured'**
+  String get notificheMessageCustom3;
+
+  /// Pulsante/titolo nuova notifica
+  ///
+  /// In en, this message translates to:
+  /// **'New Notification'**
+  String get notificheMessageCustom4;
+
+  /// Titolo dialog eliminazione notifica
+  ///
+  /// In en, this message translates to:
+  /// **'Delete notification'**
+  String get notificheMessageCustom5;
+
+  /// Conferma eliminazione notifica
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to delete \"{codice}\"?\nIts translations will be deleted as well.'**
+  String notificheMessageCustom6(Object codice);
+
+  /// Successo eliminazione notifica
+  ///
+  /// In en, this message translates to:
+  /// **'Notification deleted'**
+  String get notificheMessageCustom7;
+
+  /// Titolo form modifica notifica
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Notification'**
+  String get notificheMessageCustom8;
+
+  /// Sottotitolo form notifica
+  ///
+  /// In en, this message translates to:
+  /// **'Notification text configuration'**
+  String get notificheMessageCustom9;
+
+  /// Feature documents management 1
+  ///
+  /// In en, this message translates to:
+  /// **'New document'**
+  String get parametriDocMessageCustom1;
+
+  /// Feature documents management 10
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get parametriDocMessageCustom10;
+
+  /// Feature documents management 11
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get parametriDocMessageCustom11;
+
+  /// Feature documents management 12
+  ///
+  /// In en, this message translates to:
+  /// **'Delete configuration'**
+  String get parametriDocMessageCustom12;
+
+  /// Feature documents management 13
+  ///
+  /// In en, this message translates to:
+  /// **'Remove document {template} from feature {funzione}?'**
+  String parametriDocMessageCustom13(String template, String funzione);
+
+  /// Feature documents management 14
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading configured documents: {error}'**
+  String parametriDocMessageCustom14(String error);
+
+  /// Feature documents management 15
+  ///
+  /// In en, this message translates to:
+  /// **'Error while deleting: {error}'**
+  String parametriDocMessageCustom15(String error);
+
+  /// Feature documents management 16
+  ///
+  /// In en, this message translates to:
+  /// **'New feature document'**
+  String get parametriDocMessageCustom16;
+
+  /// Feature documents management 17
+  ///
+  /// In en, this message translates to:
+  /// **'Edit feature document'**
+  String get parametriDocMessageCustom17;
+
+  /// Feature documents management 18
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get parametriDocMessageCustom18;
+
+  /// Feature documents management 19
+  ///
+  /// In en, this message translates to:
+  /// **'Saving...'**
+  String get parametriDocMessageCustom19;
+
+  /// Feature documents management 2
+  ///
+  /// In en, this message translates to:
+  /// **'No documents configured'**
+  String get parametriDocMessageCustom2;
+
+  /// Feature documents management 20
+  ///
+  /// In en, this message translates to:
+  /// **'Required field'**
+  String get parametriDocMessageCustom20;
+
+  /// Feature documents management 21
+  ///
+  /// In en, this message translates to:
+  /// **'Dart page or Supabase function name (e.g. registration_form.new)'**
+  String get parametriDocMessageCustom21;
+
+  /// Feature documents management 22
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid format: use lowercase letters, digits, \'_\', \'.\' or \'-\''**
+  String get parametriDocMessageCustom22;
+
+  /// Feature documents management 23
+  ///
+  /// In en, this message translates to:
+  /// **'Select the template'**
+  String get parametriDocMessageCustom23;
+
+  /// Feature documents management 24
+  ///
+  /// In en, this message translates to:
+  /// **'No active template with a published version'**
+  String get parametriDocMessageCustom24;
+
+  /// Feature documents management 25
+  ///
+  /// In en, this message translates to:
+  /// **'Generate the PDF from the published template'**
+  String get parametriDocMessageCustom25;
+
+  /// Feature documents management 26
+  ///
+  /// In en, this message translates to:
+  /// **'Attach the PDF to the email sent by the feature'**
+  String get parametriDocMessageCustom26;
+
+  /// Feature documents management 27
+  ///
+  /// In en, this message translates to:
+  /// **'Upload the PDF to the feature\'s document archive'**
+  String get parametriDocMessageCustom27;
+
+  /// Feature documents management 28
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get parametriDocMessageCustom28;
+
+  /// Feature documents management 29
+  ///
+  /// In en, this message translates to:
+  /// **'Configuration saved'**
+  String get parametriDocMessageCustom29;
+
+  /// Feature documents management 3
+  ///
+  /// In en, this message translates to:
+  /// **'Feature'**
+  String get parametriDocMessageCustom3;
+
+  /// Feature documents management 30
+  ///
+  /// In en, this message translates to:
+  /// **'Error while saving: {error}'**
+  String parametriDocMessageCustom30(String error);
+
+  /// Feature documents management 31
+  ///
+  /// In en, this message translates to:
+  /// **'This template is already configured for this feature'**
+  String get parametriDocMessageCustom31;
+
+  /// Feature documents management 32
+  ///
+  /// In en, this message translates to:
+  /// **'Configuration not found'**
+  String get parametriDocMessageCustom32;
+
+  /// Feature documents management 38
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a non-negative whole number'**
+  String get parametriDocMessageCustom38;
+
+  /// Feature documents management 39
+  ///
+  /// In en, this message translates to:
+  /// **'When disabled the document is not produced'**
+  String get parametriDocMessageCustom39;
+
+  /// Feature documents management 4
+  ///
+  /// In en, this message translates to:
+  /// **'Document template'**
+  String get parametriDocMessageCustom4;
+
+  /// Feature documents management 40
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading templates: {error}'**
+  String parametriDocMessageCustom40(String error);
+
+  /// Feature documents management 43
+  ///
+  /// In en, this message translates to:
+  /// **'This feature does not upload documents to the archive'**
+  String get parametriDocMessageCustom43;
+
+  /// Feature documents management 44
+  ///
+  /// In en, this message translates to:
+  /// **'New user (security)'**
+  String get parametriDocMessageCustom44;
+
+  /// Gestione documenti per funzionalità 49
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password (athlete app)'**
+  String get parametriDocMessageCustom49;
+
+  /// Feature documents management 5
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get parametriDocMessageCustom5;
+
+  /// Feature documents management 6
+  ///
+  /// In en, this message translates to:
+  /// **'Attach to email'**
+  String get parametriDocMessageCustom6;
+
+  /// Feature documents management 7
+  ///
+  /// In en, this message translates to:
+  /// **'Upload to archive'**
+  String get parametriDocMessageCustom7;
+
+  /// Feature documents management 8
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get parametriDocMessageCustom8;
+
+  /// Feature documents management 9
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get parametriDocMessageCustom9;
+
+  /// Feature emails management 1
+  ///
+  /// In en, this message translates to:
+  /// **'New email'**
+  String get parametriMailMessageCustom1;
+
+  /// Feature emails management 10
+  ///
+  /// In en, this message translates to:
+  /// **'Delete configuration'**
+  String get parametriMailMessageCustom10;
+
+  /// Feature emails management 11
+  ///
+  /// In en, this message translates to:
+  /// **'Remove email {template} from feature {funzione}?'**
+  String parametriMailMessageCustom11(String template, String funzione);
+
+  /// Feature emails management 12
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading configured emails: {error}'**
+  String parametriMailMessageCustom12(String error);
+
+  /// Feature emails management 13
+  ///
+  /// In en, this message translates to:
+  /// **'Error while deleting: {error}'**
+  String parametriMailMessageCustom13(String error);
+
+  /// Feature emails management 14
+  ///
+  /// In en, this message translates to:
+  /// **'New feature email'**
+  String get parametriMailMessageCustom14;
+
+  /// Feature emails management 15
+  ///
+  /// In en, this message translates to:
+  /// **'Edit feature email'**
+  String get parametriMailMessageCustom15;
+
+  /// Feature emails management 16
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get parametriMailMessageCustom16;
+
+  /// Feature emails management 17
+  ///
+  /// In en, this message translates to:
+  /// **'Saving...'**
+  String get parametriMailMessageCustom17;
+
+  /// Feature emails management 18
+  ///
+  /// In en, this message translates to:
+  /// **'Required field'**
+  String get parametriMailMessageCustom18;
+
+  /// Feature emails management 19
+  ///
+  /// In en, this message translates to:
+  /// **'Select the email template'**
+  String get parametriMailMessageCustom19;
+
+  /// Feature emails management 2
+  ///
+  /// In en, this message translates to:
+  /// **'No emails configured'**
+  String get parametriMailMessageCustom2;
+
+  /// Feature emails management 20
+  ///
+  /// In en, this message translates to:
+  /// **'No email template available'**
+  String get parametriMailMessageCustom20;
+
+  /// Feature emails management 21
+  ///
+  /// In en, this message translates to:
+  /// **'The email is sent automatically by the feature, attaching the documents configured with \"Attach to email\"'**
+  String get parametriMailMessageCustom21;
+
+  /// Feature emails management 22
+  ///
+  /// In en, this message translates to:
+  /// **'When disabled the email is ignored'**
+  String get parametriMailMessageCustom22;
+
+  /// Feature emails management 23
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get parametriMailMessageCustom23;
+
+  /// Feature emails management 24
+  ///
+  /// In en, this message translates to:
+  /// **'Configuration saved'**
+  String get parametriMailMessageCustom24;
+
+  /// Feature emails management 25
+  ///
+  /// In en, this message translates to:
+  /// **'Error while saving: {error}'**
+  String parametriMailMessageCustom25(String error);
+
+  /// Feature emails management 26
+  ///
+  /// In en, this message translates to:
+  /// **'This email template is already configured for this feature'**
+  String get parametriMailMessageCustom26;
+
+  /// Feature emails management 27
+  ///
+  /// In en, this message translates to:
+  /// **'Configuration not found'**
+  String get parametriMailMessageCustom27;
+
+  /// Feature emails management 28
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a non-negative whole number'**
+  String get parametriMailMessageCustom28;
+
+  /// Feature emails management 29
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading email templates: {error}'**
+  String parametriMailMessageCustom29(String error);
+
+  /// Feature emails management 3
+  ///
+  /// In en, this message translates to:
+  /// **'Feature'**
+  String get parametriMailMessageCustom3;
+
+  /// Feature emails management 32
+  ///
+  /// In en, this message translates to:
+  /// **'not active'**
+  String get parametriMailMessageCustom32;
+
+  /// Feature emails management 4
+  ///
+  /// In en, this message translates to:
+  /// **'Email template'**
+  String get parametriMailMessageCustom4;
+
+  /// Feature emails management 5
+  ///
+  /// In en, this message translates to:
+  /// **'Send email'**
+  String get parametriMailMessageCustom5;
+
+  /// Feature emails management 6
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get parametriMailMessageCustom6;
+
+  /// Feature emails management 7
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get parametriMailMessageCustom7;
+
+  /// Feature emails management 8
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get parametriMailMessageCustom8;
+
+  /// Feature emails management 9
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get parametriMailMessageCustom9;
+
+  /// Title of the team parameters page
+  ///
+  /// In en, this message translates to:
+  /// **'Team parameters'**
+  String get parametriMessageCustom1;
+
+  /// Validation error for required field
+  ///
+  /// In en, this message translates to:
+  /// **'Required field'**
+  String get parametriMessageCustom10;
+
+  /// Confirmation message after saving
+  ///
+  /// In en, this message translates to:
+  /// **'Parameters saved successfully'**
+  String get parametriMessageCustom12;
+
+  /// Error message while saving
+  ///
+  /// In en, this message translates to:
+  /// **'Error while saving parameters'**
+  String get parametriMessageCustom13;
+
+  /// Error message while loading
+  ///
+  /// In en, this message translates to:
+  /// **'Error while loading parameters'**
+  String get parametriMessageCustom14;
+
+  /// Message shown when the parameters row does not exist
+  ///
+  /// In en, this message translates to:
+  /// **'Team parameters not found'**
+  String get parametriMessageCustom15;
+
+  /// Tab label: General
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get parametriMessageCustom19;
+
+  /// Label of the name field
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get parametriMessageCustom2;
+
+  /// Tab label: Documents
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get parametriMessageCustom20;
+
+  /// Tab label: Mail
+  ///
+  /// In en, this message translates to:
+  /// **'Mail'**
+  String get parametriMessageCustom21;
+
+  /// Team parameters 23
+  ///
+  /// In en, this message translates to:
+  /// **'Email sender'**
+  String get parametriMessageCustom23;
+
+  /// Team parameters 25
+  ///
+  /// In en, this message translates to:
+  /// **'Team logo'**
+  String get parametriMessageCustom25;
+
+  /// Team parameters 26
+  ///
+  /// In en, this message translates to:
+  /// **'Upload image'**
+  String get parametriMessageCustom26;
+
+  /// Team parameters 27
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid format: use JPEG, GIF, PNG or WEBP'**
+  String get parametriMessageCustom27;
+
+  /// Team parameters 28
+  ///
+  /// In en, this message translates to:
+  /// **'Image too large (maximum {mb} MB)'**
+  String parametriMessageCustom28(String mb);
+
+  /// Team parameters 29
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading the logo: {error}'**
+  String parametriMessageCustom29(String error);
+
+  /// Team parameters 30
+  ///
+  /// In en, this message translates to:
+  /// **'No logo uploaded'**
+  String get parametriMessageCustom30;
+
+  /// Team parameters 31
+  ///
+  /// In en, this message translates to:
+  /// **'Default theme'**
+  String get parametriMessageCustom31;
+
+  /// Team parameters 32
+  ///
+  /// In en, this message translates to:
+  /// **'Applies to all users; everyone can change it from the Theme menu'**
+  String get parametriMessageCustom32;
+
+  /// Team parameters 33
+  ///
+  /// In en, this message translates to:
+  /// **'Remove logo'**
+  String get parametriMessageCustom33;
+
+  /// Switch invio notifiche push ai soci
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications enabled'**
+  String get parametriMessageCustom34;
+
+  /// Lookup notifica inviata all'attivazione
+  ///
+  /// In en, this message translates to:
+  /// **'Activation notification code'**
+  String get parametriMessageCustom35;
+
+  /// Lookup notifica inviata alla disattivazione
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivation notification code'**
+  String get parametriMessageCustom36;
+
+  /// Titolo popup conferma invio notifica
+  ///
+  /// In en, this message translates to:
+  /// **'Send notification'**
+  String get parametriMessageCustom37;
+
+  /// Pulsante popup: non inviare la notifica
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t send'**
+  String get parametriMessageCustom39;
+
+  /// Pulsante popup: conferma invio notifica
+  ///
+  /// In en, this message translates to:
+  /// **'Send notification'**
+  String get parametriMessageCustom40;
+
+  /// Esito invio notifica
+  ///
+  /// In en, this message translates to:
+  /// **'Notification \"{codice}\" sent to {sent} devices'**
+  String parametriMessageCustom41(Object codice, Object sent);
+
+  /// Errore invio notifica
+  ///
+  /// In en, this message translates to:
+  /// **'Error while sending the notification: {error}'**
+  String parametriMessageCustom42(Object error);
+
+  /// Errore conteggio soci attivi per il popup notifica
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to count the athletes: {error}'**
+  String parametriMessageCustom43(Object error);
+
+  /// Text of the save button
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get parametriMessageCustom9;
+
+  /// Tooltip for hiding a password field
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get passwordVisibilityHide;
+
+  /// Tooltip for showing a password field
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get passwordVisibilityShow;
+
+  /// Shared list PDF: tooltip of the PDF icon in the page header
+  ///
+  /// In en, this message translates to:
+  /// **'Generate PDF'**
+  String get pdfMessageCustom1;
+
+  /// Shared list PDF: empty list message
+  ///
+  /// In en, this message translates to:
+  /// **'No data'**
+  String get pdfMessageCustom10;
+
+  /// Shared list PDF: page still loading or in error
+  ///
+  /// In en, this message translates to:
+  /// **'Data not available yet, please try again shortly'**
+  String get pdfMessageCustom11;
+
+  /// Shared PDF preview: download button tooltip
+  ///
+  /// In en, this message translates to:
+  /// **'Download PDF'**
+  String get pdfMessageCustom2;
+
+  /// Shared PDF preview: title of the save file dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Save the PDF'**
+  String get pdfMessageCustom3;
+
+  /// Shared PDF preview: confirmation after saving
+  ///
+  /// In en, this message translates to:
+  /// **'PDF saved'**
+  String get pdfMessageCustom4;
+
+  /// Shared PDF preview: save error
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to save the PDF: {error}'**
+  String pdfMessageCustom5(Object error);
+
+  /// Shared list PDF: generation error
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to create the PDF: {error}'**
+  String pdfMessageCustom6(Object error);
+
+  /// Shared list PDF: page number in the footer
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {pages}'**
+  String pdfMessageCustom7(Object page, Object pages);
+
+  /// Shared list PDF: generation date in the footer
+  ///
+  /// In en, this message translates to:
+  /// **'Generated on {date}'**
+  String pdfMessageCustom8(Object date);
+
+  /// Shared list PDF: active filters of the page
+  ///
+  /// In en, this message translates to:
+  /// **'Filter: {filter}'**
+  String pdfMessageCustom9(Object filter);
+
+  /// Profile photo crop page title
+  ///
+  /// In en, this message translates to:
+  /// **'Center your face'**
+  String get photoCropMessageCustom1;
+
+  /// Profile photo crop page instructions
+  ///
+  /// In en, this message translates to:
+  /// **'Move and resize the circle so that it contains your face: this is the part of the photo shown in the app. The full photo is kept.'**
+  String get photoCropMessageCustom2;
+
+  /// Profile photo crop confirm button
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get photoCropMessageCustom3;
+
+  /// Parametri team: informativa privacy in PDF
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy (PDF)'**
+  String get privacyPdfMessageCustom1;
+
+  /// Parametri team: informativa privacy in PDF
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy removed'**
+  String get privacyPdfMessageCustom10;
+
+  /// Parametri team: informativa privacy in PDF
+  ///
+  /// In en, this message translates to:
+  /// **'Error: {error}'**
+  String privacyPdfMessageCustom11(Object error);
+
+  /// Parametri team: informativa privacy in PDF
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the privacy policy? The athletes\' app will go back to showing the generic one.'**
+  String get privacyPdfMessageCustom12;
+
+  /// Parametri team: informativa privacy in PDF
+  ///
+  /// In en, this message translates to:
+  /// **'The PDF is saved immediately, without pressing Save.'**
+  String get privacyPdfMessageCustom13;
+
+  /// Parametri team: informativa privacy in PDF
+  ///
+  /// In en, this message translates to:
+  /// **'No PDF uploaded: the athletes\' app opens the generic policy.'**
+  String get privacyPdfMessageCustom2;
+
+  /// Parametri team: informativa privacy in PDF
+  ///
+  /// In en, this message translates to:
+  /// **'PDF uploaded: the athletes\' app opens this document.'**
+  String get privacyPdfMessageCustom3;
+
+  /// Parametri team: informativa privacy in PDF
+  ///
+  /// In en, this message translates to:
+  /// **'Upload PDF'**
+  String get privacyPdfMessageCustom4;
+
+  /// Parametri team: informativa privacy in PDF
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get privacyPdfMessageCustom5;
+
+  /// Parametri team: informativa privacy in PDF
+  ///
+  /// In en, this message translates to:
+  /// **'Remove PDF'**
+  String get privacyPdfMessageCustom6;
+
+  /// Parametri team: informativa privacy in PDF
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid file: choose a PDF document.'**
+  String get privacyPdfMessageCustom7;
+
+  /// Parametri team: informativa privacy in PDF
+  ///
+  /// In en, this message translates to:
+  /// **'The PDF exceeds the maximum size of {max} MB.'**
+  String privacyPdfMessageCustom8(Object max);
+
+  /// Parametri team: informativa privacy in PDF
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy uploaded'**
+  String get privacyPdfMessageCustom9;
+
+  /// Tooltip pulsante download foto profilo
+  ///
+  /// In en, this message translates to:
+  /// **'Download photo'**
+  String get profilePhotoMessageCustom1;
+
+  /// Conferma salvataggio foto profilo
+  ///
+  /// In en, this message translates to:
+  /// **'Photo saved'**
+  String get profilePhotoMessageCustom2;
+
+  /// Errore salvataggio foto profilo
+  ///
+  /// In en, this message translates to:
+  /// **'Error saving the photo: {error}'**
+  String profilePhotoMessageCustom3(Object error);
+
+  /// Titolo finestra salvataggio foto profilo
+  ///
+  /// In en, this message translates to:
+  /// **'Save the photo'**
+  String get profilePhotoMessageCustom4;
+
+  /// Notifiche push: apertura del giro / evento dalla notifica
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get pushLinkMessageCustom1;
+
+  /// Button to reload the member list after a loading error
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get registrationBatchMessageCustom23;
+
+  /// Placeholder text of the search field in the bulk registration page
+  ///
+  /// In en, this message translates to:
+  /// **'Search by surname or first name'**
+  String get registrationBatchMessageCustom3;
+
+  /// Counter of selected members compared to the total number of candidates
+  ///
+  /// In en, this message translates to:
+  /// **'Selected: {selected} of {total}'**
+  String registrationBatchMessageCustom5(String selected, String total);
+
+  /// Log / trace 1
+  ///
+  /// In en, this message translates to:
+  /// **'Log / trace'**
+  String get securityLogMessageCustom1;
+
+  /// Log / trace 10
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get securityLogMessageCustom10;
+
+  /// Log / trace 11
+  ///
+  /// In en, this message translates to:
+  /// **'Insert'**
+  String get securityLogMessageCustom11;
+
+  /// Log / trace 12
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get securityLogMessageCustom12;
+
+  /// Log / trace 13
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get securityLogMessageCustom13;
+
+  /// Log / trace 14
+  ///
+  /// In en, this message translates to:
+  /// **'Search by description'**
+  String get securityLogMessageCustom14;
+
+  /// Log / trace 15
+  ///
+  /// In en, this message translates to:
+  /// **'Reset filters'**
+  String get securityLogMessageCustom15;
+
+  /// Log / trace 16
+  ///
+  /// In en, this message translates to:
+  /// **'No operations found'**
+  String get securityLogMessageCustom16;
+
+  /// Log / trace 17
+  ///
+  /// In en, this message translates to:
+  /// **'Loading error: {error}'**
+  String securityLogMessageCustom17(String error);
+
+  /// Log / trace 18
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get securityLogMessageCustom18;
+
+  /// Log / trace 19
+  ///
+  /// In en, this message translates to:
+  /// **'Date/time'**
+  String get securityLogMessageCustom19;
+
+  /// Log / trace 2
+  ///
+  /// In en, this message translates to:
+  /// **'Database operations: who, what and when'**
+  String get securityLogMessageCustom2;
+
+  /// Log / trace 20
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get securityLogMessageCustom20;
+
+  /// Log / trace 21
+  ///
+  /// In en, this message translates to:
+  /// **'Changed fields'**
+  String get securityLogMessageCustom21;
+
+  /// Log / trace 22
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get securityLogMessageCustom22;
+
+  /// Log / trace 23
+  ///
+  /// In en, this message translates to:
+  /// **'Field'**
+  String get securityLogMessageCustom23;
+
+  /// Log / trace 24
+  ///
+  /// In en, this message translates to:
+  /// **'Before'**
+  String get securityLogMessageCustom24;
+
+  /// Log / trace 25
+  ///
+  /// In en, this message translates to:
+  /// **'After'**
+  String get securityLogMessageCustom25;
+
+  /// Log / trace 26
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get securityLogMessageCustom26;
+
+  /// Log / trace 27
+  ///
+  /// In en, this message translates to:
+  /// **'Roles'**
+  String get securityLogMessageCustom27;
+
+  /// Log / trace 28
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get securityLogMessageCustom28;
+
+  /// Log / trace 29
+  ///
+  /// In en, this message translates to:
+  /// **'IP address'**
+  String get securityLogMessageCustom29;
+
+  /// Log / trace 3
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get securityLogMessageCustom3;
+
+  /// Log / trace 30
+  ///
+  /// In en, this message translates to:
+  /// **'Device'**
+  String get securityLogMessageCustom30;
+
+  /// Log / trace 31
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction'**
+  String get securityLogMessageCustom31;
+
+  /// Log / trace 32
+  ///
+  /// In en, this message translates to:
+  /// **'Record'**
+  String get securityLogMessageCustom32;
+
+  /// Log / trace 33
+  ///
+  /// In en, this message translates to:
+  /// **'Same transaction'**
+  String get securityLogMessageCustom33;
+
+  /// Log / trace 34
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction {tx}'**
+  String securityLogMessageCustom34(String tx);
+
+  /// Log / trace 35
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get securityLogMessageCustom35;
+
+  /// Log / trace 36
+  ///
+  /// In en, this message translates to:
+  /// **'App'**
+  String get securityLogMessageCustom36;
+
+  /// Log / trace 37
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get securityLogMessageCustom37;
+
+  /// Log / trace 38
+  ///
+  /// In en, this message translates to:
+  /// **'Anonymous'**
+  String get securityLogMessageCustom38;
+
+  /// Log / trace 39
+  ///
+  /// In en, this message translates to:
+  /// **'SQL / Dashboard'**
+  String get securityLogMessageCustom39;
+
+  /// Log / trace 4
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get securityLogMessageCustom4;
+
+  /// Log / trace 40
+  ///
+  /// In en, this message translates to:
+  /// **'The start date cannot be after the end date'**
+  String get securityLogMessageCustom40;
+
+  /// Log / trace 41
+  ///
+  /// In en, this message translates to:
+  /// **'{count} operations'**
+  String securityLogMessageCustom41(int count);
+
+  /// Log / trace 42
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get securityLogMessageCustom42;
+
+  /// Log / trace 43
+  ///
+  /// In en, this message translates to:
+  /// **'Search by surname and name'**
+  String get securityLogMessageCustom43;
+
+  /// Log / trace 44
+  ///
+  /// In en, this message translates to:
+  /// **'Operation'**
+  String get securityLogMessageCustom44;
+
+  /// Log / trace 45
+  ///
+  /// In en, this message translates to:
+  /// **'Who changed what and when'**
+  String get securityLogMessageCustom45;
+
+  /// Log / trace 46
+  ///
+  /// In en, this message translates to:
+  /// **'Export to Excel'**
+  String get securityLogMessageCustom46;
+
+  /// Log / trace 47
+  ///
+  /// In en, this message translates to:
+  /// **'Operations'**
+  String get securityLogMessageCustom47;
+
+  /// Log / trace 48
+  ///
+  /// In en, this message translates to:
+  /// **'Field details'**
+  String get securityLogMessageCustom48;
+
+  /// Log / trace 49
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get securityLogMessageCustom49;
+
+  /// Log / trace 5
+  ///
+  /// In en, this message translates to:
+  /// **'User'**
+  String get securityLogMessageCustom5;
+
+  /// Log / trace 50
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get securityLogMessageCustom50;
+
+  /// Log / trace 52
+  ///
+  /// In en, this message translates to:
+  /// **'Database role'**
+  String get securityLogMessageCustom52;
+
+  /// Log / trace 54
+  ///
+  /// In en, this message translates to:
+  /// **'Log ID'**
+  String get securityLogMessageCustom54;
+
+  /// Log / trace 55
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get securityLogMessageCustom55;
+
+  /// Log / trace 56
+  ///
+  /// In en, this message translates to:
+  /// **'Exported rows'**
+  String get securityLogMessageCustom56;
+
+  /// Log / trace 57
+  ///
+  /// In en, this message translates to:
+  /// **'Exported on'**
+  String get securityLogMessageCustom57;
+
+  /// Log / trace 58
+  ///
+  /// In en, this message translates to:
+  /// **'Save the Excel file'**
+  String get securityLogMessageCustom58;
+
+  /// Log / trace 59
+  ///
+  /// In en, this message translates to:
+  /// **'{count} operations exported'**
+  String securityLogMessageCustom59(int count);
+
+  /// Log / trace 6
+  ///
+  /// In en, this message translates to:
+  /// **'Athlete'**
+  String get securityLogMessageCustom6;
+
+  /// Log / trace 60
+  ///
+  /// In en, this message translates to:
+  /// **'Export failed: {error}'**
+  String securityLogMessageCustom60(String error);
+
+  /// Log / trace 61
+  ///
+  /// In en, this message translates to:
+  /// **'Over the limit of {max} rows: the most recent ones were exported. Narrow the filters to export everything.'**
+  String securityLogMessageCustom61(String max);
+
+  /// Log / trace 7
+  ///
+  /// In en, this message translates to:
+  /// **'Competition'**
+  String get securityLogMessageCustom7;
+
+  /// Log / trace 8
+  ///
+  /// In en, this message translates to:
+  /// **'Table'**
+  String get securityLogMessageCustom8;
+
+  /// Log / trace 9
+  ///
+  /// In en, this message translates to:
+  /// **'All tables'**
+  String get securityLogMessageCustom9;
+
+  /// Document templates card title on the security dashboard
+  ///
+  /// In en, this message translates to:
+  /// **'Template Doc'**
+  String get securityMessageCustom1;
+
+  /// Description of the document templates card
+  ///
+  /// In en, this message translates to:
+  /// **'Manage release form and other document templates.'**
+  String get securityMessageCustom2;
+
+  /// Action to select all items
+  ///
+  /// In en, this message translates to:
+  /// **'Select all'**
+  String get sociMessageCustom184;
+
+  /// Action to deselect all items
+  ///
+  /// In en, this message translates to:
+  /// **'Deselect all'**
+  String get sociMessageCustom185;
+
+  /// Custom soci message 21
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading athletes'**
+  String get sociMessageCustom21;
+
+  /// Titolo pagina elenco template documenti
+  ///
+  /// In en, this message translates to:
+  /// **'Document templates'**
+  String get templateDocMessageCustom1;
+
+  /// Tipo template: liberatoria
+  ///
+  /// In en, this message translates to:
+  /// **'Waiver'**
+  String get templateDocMessageCustom10;
+
+  /// Tipo template: informativa privacy
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get templateDocMessageCustom11;
+
+  /// Tipo template: altro
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get templateDocMessageCustom12;
+
+  /// Etichetta versione
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get templateDocMessageCustom13;
+
+  /// Stato versione: bozza
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get templateDocMessageCustom15;
+
+  /// Stato versione: pubblicato
+  ///
+  /// In en, this message translates to:
+  /// **'Published'**
+  String get templateDocMessageCustom16;
+
+  /// Stato versione: archiviato
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get templateDocMessageCustom17;
+
+  /// Interruttore template attivo
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get templateDocMessageCustom18;
+
+  /// Messaggio elenco template vuoto
+  ///
+  /// In en, this message translates to:
+  /// **'No templates found'**
+  String get templateDocMessageCustom19;
+
+  /// Sottotitolo pagine template documenti
+  ///
+  /// In en, this message translates to:
+  /// **'Release forms and other documents'**
+  String get templateDocMessageCustom2;
+
+  /// Messaggio permesso template.doc.write mancante
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have permission to manage document templates'**
+  String get templateDocMessageCustom20;
+
+  /// Conferma eliminazione template
+  ///
+  /// In en, this message translates to:
+  /// **'Delete template {codice} and all its versions?'**
+  String templateDocMessageCustom21(String codice);
+
+  /// Esito eliminazione template
+  ///
+  /// In en, this message translates to:
+  /// **'Template deleted'**
+  String get templateDocMessageCustom22;
+
+  /// Validazione campo obbligatorio
+  ///
+  /// In en, this message translates to:
+  /// **'Required field'**
+  String get templateDocMessageCustom23;
+
+  /// Validazione formato codice template
+  ///
+  /// In en, this message translates to:
+  /// **'Use only uppercase letters, digits and underscores (e.g. MEMBER_WAIVER)'**
+  String get templateDocMessageCustom24;
+
+  /// Errore codice template duplicato
+  ///
+  /// In en, this message translates to:
+  /// **'A template with this code already exists'**
+  String get templateDocMessageCustom25;
+
+  /// Errore testo template vuoto
+  ///
+  /// In en, this message translates to:
+  /// **'The document text is required'**
+  String get templateDocMessageCustom26;
+
+  /// Prefisso errore variabili sconosciute nel testo
+  ///
+  /// In en, this message translates to:
+  /// **'Unrecognized variables:'**
+  String get templateDocMessageCustom27;
+
+  /// Titolo sezione loghi
+  ///
+  /// In en, this message translates to:
+  /// **'Logos'**
+  String get templateDocMessageCustom28;
+
+  /// Pulsante aggiungi logo
+  ///
+  /// In en, this message translates to:
+  /// **'Add logo'**
+  String get templateDocMessageCustom29;
+
+  /// Pulsante e titolo per creare un nuovo template
+  ///
+  /// In en, this message translates to:
+  /// **'New template'**
+  String get templateDocMessageCustom3;
+
+  /// Errore numero massimo loghi
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum {max} logos'**
+  String templateDocMessageCustom30(int max);
+
+  /// Errore dimensione logo
+  ///
+  /// In en, this message translates to:
+  /// **'The logo exceeds 1 MB'**
+  String get templateDocMessageCustom31;
+
+  /// Errore formato logo
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid format: use PNG or JPG'**
+  String get templateDocMessageCustom32;
+
+  /// Titolo sezione editor testo
+  ///
+  /// In en, this message translates to:
+  /// **'Document text'**
+  String get templateDocMessageCustom33;
+
+  /// Pulsante importa testo da file txt
+  ///
+  /// In en, this message translates to:
+  /// **'Import from .txt'**
+  String get templateDocMessageCustom34;
+
+  /// Pulsante e titolo anteprima PDF
+  ///
+  /// In en, this message translates to:
+  /// **'PDF preview'**
+  String get templateDocMessageCustom35;
+
+  /// Pulsante salva come bozza
+  ///
+  /// In en, this message translates to:
+  /// **'Save draft'**
+  String get templateDocMessageCustom36;
+
+  /// Pulsante salva e pubblica
+  ///
+  /// In en, this message translates to:
+  /// **'Save and publish'**
+  String get templateDocMessageCustom37;
+
+  /// Esito salvataggio bozza
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved'**
+  String get templateDocMessageCustom38;
+
+  /// Esito pubblicazione template
+  ///
+  /// In en, this message translates to:
+  /// **'Template published'**
+  String get templateDocMessageCustom39;
+
+  /// Titolo pagina di modifica template
+  ///
+  /// In en, this message translates to:
+  /// **'Edit template'**
+  String get templateDocMessageCustom4;
+
+  /// Titolo sezione storico versioni
+  ///
+  /// In en, this message translates to:
+  /// **'Version history'**
+  String get templateDocMessageCustom40;
+
+  /// Pulsante per caricare una vecchia versione nell'editor
+  ///
+  /// In en, this message translates to:
+  /// **'Load in editor'**
+  String get templateDocMessageCustom41;
+
+  /// Avviso dopo caricamento vecchia versione
+  ///
+  /// In en, this message translates to:
+  /// **'Version {versione} loaded in the editor: saving will create a new version'**
+  String templateDocMessageCustom42(int versione);
+
+  /// Tooltip toolbar: titolo
+  ///
+  /// In en, this message translates to:
+  /// **'Heading'**
+  String get templateDocMessageCustom43;
+
+  /// Tooltip toolbar: sottotitolo
+  ///
+  /// In en, this message translates to:
+  /// **'Subheading'**
+  String get templateDocMessageCustom44;
+
+  /// Tooltip toolbar: grassetto
+  ///
+  /// In en, this message translates to:
+  /// **'Bold'**
+  String get templateDocMessageCustom45;
+
+  /// Tooltip toolbar: elenco puntato
+  ///
+  /// In en, this message translates to:
+  /// **'Bulleted list'**
+  String get templateDocMessageCustom46;
+
+  /// Titolo chip variabili dinamiche
+  ///
+  /// In en, this message translates to:
+  /// **'Available variables (tap to insert)'**
+  String get templateDocMessageCustom47;
+
+  /// Tooltip riordino logo
+  ///
+  /// In en, this message translates to:
+  /// **'Move left'**
+  String get templateDocMessageCustom48;
+
+  /// Tooltip riordino logo
+  ///
+  /// In en, this message translates to:
+  /// **'Move right'**
+  String get templateDocMessageCustom49;
+
+  /// Hint del campo di ricerca template
+  ///
+  /// In en, this message translates to:
+  /// **'Search by code or description'**
+  String get templateDocMessageCustom5;
+
+  /// Tooltip rimozione logo
+  ///
+  /// In en, this message translates to:
+  /// **'Remove logo'**
+  String get templateDocMessageCustom50;
+
+  /// Azione elimina template
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get templateDocMessageCustom51;
+
+  /// Tooltip modifica template
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get templateDocMessageCustom52;
+
+  /// Aiuto sulla formattazione del testo
+  ///
+  /// In en, this message translates to:
+  /// **'Formatting: # Heading, ## Subheading, **bold**, ++underline++, color (text color button), - list. Variables: <<variable>> (free width) or <<variable:30>> (fixed width of 30 characters, longer values are truncated). New page: [pagina] alone on a line.'**
+  String get templateDocMessageCustom53;
+
+  /// Prefisso messaggi di errore
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get templateDocMessageCustom54;
+
+  /// Etichetta versione pubblicata in elenco
+  ///
+  /// In en, this message translates to:
+  /// **'Published version'**
+  String get templateDocMessageCustom55;
+
+  /// Nessuna versione pubblicata
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get templateDocMessageCustom56;
+
+  /// Close button in the template PDF preview
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get templateDocMessageCustom57;
+
+  /// Cancel button in the template delete confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get templateDocMessageCustom58;
+
+  /// Voce filtro: nessun filtro sul tipo
+  ///
+  /// In en, this message translates to:
+  /// **'All types'**
+  String get templateDocMessageCustom6;
+
+  /// Duplica template (icona elenco)
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get templateDocMessageCustom60;
+
+  /// Titolo popup duplica template
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate template'**
+  String get templateDocMessageCustom61;
+
+  /// Lookup template da copiare
+  ///
+  /// In en, this message translates to:
+  /// **'Template to copy'**
+  String get templateDocMessageCustom62;
+
+  /// Pulsante crea in bozza nel popup duplica
+  ///
+  /// In en, this message translates to:
+  /// **'Create as draft'**
+  String get templateDocMessageCustom63;
+
+  /// Conferma duplicazione template
+  ///
+  /// In en, this message translates to:
+  /// **'Template duplicated as draft'**
+  String get templateDocMessageCustom64;
+
+  /// Lookup template attivi vuoto
+  ///
+  /// In en, this message translates to:
+  /// **'No active templates'**
+  String get templateDocMessageCustom65;
+
+  /// Etichetta codice template
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get templateDocMessageCustom7;
+
+  /// Etichetta descrizione template
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get templateDocMessageCustom8;
+
+  /// Etichetta tipo template
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get templateDocMessageCustom9;
+
+  /// Banner cliente di test (clienti.fl_test)
+  ///
+  /// In en, this message translates to:
+  /// **'Test environment'**
+  String get testEnvironmentMessage1;
+
+  /// Theme menu 1
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get themeMessageCustom1;
+
+  /// Theme menu 2
+  ///
+  /// In en, this message translates to:
+  /// **'Team default ({tema})'**
+  String themeMessageCustom2(String tema);
+
+  /// Theme menu 3
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeMessageCustom3;
+
+  /// Theme menu 4
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeMessageCustom4;
+
+  /// Theme menu 5
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeMessageCustom5;
+
+  /// Boulder Competition
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get shellNavDashboard;
+
+  /// Boulder Competition
+  ///
+  /// In en, this message translates to:
+  /// **'Competitions'**
+  String get shellNavCompetitions;
+
+  /// Boulder Competition
+  ///
+  /// In en, this message translates to:
+  /// **'Rankings'**
+  String get shellNavRankings;
+
+  /// Boulder Competition
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in'**
+  String get shellNavCheckin;
+
+  /// Boulder Competition
+  ///
+  /// In en, this message translates to:
+  /// **'New competition registration'**
+  String get adminAlertBoulderRegistrationTitle;
+
+  /// Boulder Competition
+  ///
+  /// In en, this message translates to:
+  /// **'Competition registration cancelled'**
+  String get adminAlertBoulderRegistrationDeletedTitle;
+
+  /// Boulder Competition
+  ///
+  /// In en, this message translates to:
+  /// **'New athlete registered'**
+  String get adminAlertBoulderNewAthleteTitle;
+
+  /// Boulder Competition
+  ///
+  /// In en, this message translates to:
+  /// **'{athlete} registered from the app for {race} on {date} (category: {category}).'**
+  String adminAlertBoulderRegistrationBody(
+    String athlete,
+    String race,
+    String date,
+    String category,
+  );
+
+  /// Boulder Competition
+  ///
+  /// In en, this message translates to:
+  /// **'{athlete} cancelled from the app the registration for {race} on {date}.'**
+  String adminAlertBoulderRegistrationDeletedBody(
+    String athlete,
+    String race,
+    String date,
+  );
+
+  /// Boulder Competition
+  ///
+  /// In en, this message translates to:
+  /// **'{athlete} signed up from the app (email: {email}).'**
+  String adminAlertBoulderNewAthleteBody(String athlete, String email);
+
+  /// Boulder Competition
+  ///
+  /// In en, this message translates to:
+  /// **'Release form template'**
+  String get liberatoriaTemplate;
+
+  /// Boulder Competition
+  ///
+  /// In en, this message translates to:
+  /// **'Text and logos are managed in Administration › Document templates (type Release form): the published version is used.'**
+  String get liberatoriaTemplateHelper;
+
+  /// Boulder Competition
+  ///
+  /// In en, this message translates to:
+  /// **'No published template of type Release form: create one in Administration › Document templates.'**
+  String get liberatoriaTemplateNone;
+
+  /// Boulder Competition
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the release form template'**
+  String get liberatoriaTemplateRequired;
+
+  /// Boulder Competition
+  ///
+  /// In en, this message translates to:
+  /// **'The selected template has no published version'**
+  String get liberatoriaTemplateNotPublished;
+
+  /// Boulder Competition
+  ///
+  /// In en, this message translates to:
+  /// **'Manage templates'**
+  String get liberatoriaManageTemplates;
+
+  /// Boulder Competition
+  ///
+  /// In en, this message translates to:
+  /// **'Athlete sign-up from the app'**
+  String get parametriDocBoulderAthleteRegistration;
+
+  /// Boulder Competition
+  ///
+  /// In en, this message translates to:
+  /// **'Competition registration from the app'**
+  String get parametriDocBoulderCompetitionRegistration;
+
+  /// Boulder Competition
+  ///
+  /// In en, this message translates to:
+  /// **'New competition registration from the back office'**
+  String get parametriDocBoulderRegistrationForm;
+
+  /// Boulder Competition
+  ///
+  /// In en, this message translates to:
+  /// **'Registrations import from CSV'**
+  String get parametriDocBoulderImportCsv;
+
+  /// Boulder Competition
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a profile photo: it helps the organisers recognise you'**
+  String get athleteHomePhotoReminder;
 }
 
 class _AppLocalizationsDelegate

@@ -1,3 +1,18 @@
+import 'package:boulder_competition/features/notifications/pages/competition_notification_page.dart';
+import 'package:boulder_competition/features/parametri_team/pages/parametri_doc_form_page.dart';
+import 'package:boulder_competition/features/parametri_team/pages/parametri_mail_form_page.dart';
+import 'package:boulder_competition/features/parametri_team/pages/parametri_team_page.dart';
+import 'package:boulder_competition/features/notifiche/pages/notifications_send_page.dart';
+import 'package:boulder_competition/features/template_doc/pages/template_doc_form_page.dart';
+import 'package:boulder_competition/features/template_doc/pages/template_doc_page.dart';
+import '../../features/notifiche/models/notification_model.dart';
+import '../../features/notifiche/models/notification_translation_model.dart';
+import '../../features/notifiche/pages/notification_list_page.dart';
+import '../../features/notifiche/pages/notification_form_page.dart';
+import '../../features/notifiche/pages/notification_translations_list_page.dart';
+import '../../features/notifiche/pages/notification_translation_form_page.dart';
+import '../../features/cancellazione_account/pages/account_deletion_requests_page.dart';
+import '../../features/security/pages/log/security_log_page.dart';
 import 'package:boulder_competition/features/athlete/pages/athlete_check_in_scan_page.dart';
 import 'package:boulder_competition/features/athlete/pages/athlete_statistics_form_page.dart';
 import 'package:boulder_competition/features/athlete/pages/athlete_statistics_page.dart';
@@ -7,7 +22,6 @@ import 'package:boulder_competition/features/category_templates/pages/category_t
 import 'package:boulder_competition/features/category_templates/pages/category_template_items_page.dart';
 import 'package:boulder_competition/features/category_templates/pages/category_template_page.dart';
 import 'package:boulder_competition/features/email/pages/email_templates_page.dart';
-import 'package:boulder_competition/features/notifications/pages/notification_form_page.dart';
 import 'package:boulder_competition/features/registrations/models/registration_model.dart';
 import 'package:boulder_competition/features/security/models/menu_translation_model.dart';
 import 'package:boulder_competition/features/security/pages/menus/menu_translation_form_page.dart';
@@ -111,18 +125,20 @@ final GoRouter appRouter = GoRouter(
 
     GoRoute(
       path: '/login',
-
-      builder: (context, state) {
-        return const LoginPage();
-      },
+      builder: (context, state) => LoginPage(
+        initialEmail: state.extra is String ? state.extra as String : null,
+      ),
     ),
 
     GoRoute(
       path: '/change-password',
       builder: (context, state) {
-        final extra = state.extra as Map<String, dynamic>?;
+        final extra = state.extra;
         return ChangePasswordPage(
-          initialPassword: extra?['password'] as String?,
+          email: extra is Map ? extra['email'] as String? : null,
+          initialCurrentPassword: extra is Map
+              ? extra['currentPassword'] as String?
+              : null,
         );
       },
     ),
@@ -210,9 +226,11 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
           path: '/athlete-home',
           name: 'athlete_home',
-          builder: (context, state) {
-            return const AthleteHomePage();
-          },
+          builder: (context, state) => AthleteHomePage(
+            requestProfilePhoto:
+                state.uri.queryParameters[kAthleteHomeRequestPhotoQuery] ==
+                    '1',
+          ),
         ),
 
     GoRoute(
@@ -338,10 +356,12 @@ final GoRouter appRouter = GoRouter(
           },
         ),
 
+        // Notifiche gara: messaggio push agli iscritti della gara aperta
+        // (tutti, primo / secondo turno, finalisti).
         GoRoute(
           path: '/push-notification',
           name: 'push-notification',
-          builder: (context, state) => const NotificationFormPage(),
+          builder: (context, state) => const CompetitionNotificationPage(),
         ),
 
         GoRoute(
@@ -686,99 +706,66 @@ final GoRouter appRouter = GoRouter(
 
         GoRoute(
           path: '/security',
-          builder: (context, state) {
-            return const SecurityDashboardPage();
-          },
+          builder: (context, state) => const SecurityDashboardPage(),
         ),
-
+        GoRoute(
+          path: '/security/email',
+          builder: (context, state) => const EmailTemplatesPage(),
+        ),
         GoRoute(
           path: '/security/roles',
-          builder: (context, state) {
-            return const RolesListPage();
-          },
+          builder: (context, state) => const RolesListPage(),
         ),
-
         GoRoute(
           path: '/security/roles/new',
-          builder: (context, state) {
-            return const RoleFormPage();
-          },
+          builder: (context, state) => const RoleFormPage(),
         ),
-
         GoRoute(
           path: '/security/roles/edit',
-          builder: (context, state) {
-            final role = state.extra as RoleModel;
-            return RoleFormPage(role: role);
-          },
+          builder: (context, state) =>
+              RoleFormPage(role: state.extra as RoleModel),
         ),
-
         GoRoute(
           path: '/security/roles/manage',
-          builder: (context, state) {
-            final role = state.extra as RoleModel;
-            return RoleManagePage(role: role);
-          },
+          builder: (context, state) =>
+              RoleManagePage(role: state.extra as RoleModel),
         ),
-
         GoRoute(
           path: '/security/permissions',
-          builder: (context, state) {
-            return const PermissionsListPage();
-          },
+          builder: (context, state) => const PermissionsListPage(),
         ),
-
         GoRoute(
           path: '/security/permissions/new',
-          builder: (context, state) {
-            return const PermissionFormPage();
-          },
+          builder: (context, state) => const PermissionFormPage(),
         ),
-
         GoRoute(
           path: '/security/permissions/edit',
-          builder: (context, state) {
-            final permission = state.extra as PermissionModel;
-            return PermissionFormPage(permission: permission);
-          },
+          builder: (context, state) =>
+              PermissionFormPage(permission: state.extra as PermissionModel),
         ),
-
         GoRoute(
           path: '/security/menus',
-          builder: (context, state) {
-            return const MenusListPage();
-          },
+          builder: (context, state) => const MenusListPage(),
         ),
-
         GoRoute(
           path: '/security/menus/new',
-          builder: (context, state) {
-            // extra può essere null (radice) o String (parentId)
-            final parentId = state.extra as String?;
-            return MenuFormPage(parentId: parentId);
-          },
+          builder: (context, state) =>
+              MenuFormPage(parentId: state.extra as String?),
         ),
-
         GoRoute(
           path: '/security/menus/edit',
-          builder: (context, state) {
-            final menu = state.extra as MenuModel;
-            return MenuFormPage(menu: menu);
-          },
+          builder: (context, state) =>
+              MenuFormPage(menu: state.extra as MenuModel),
         ),
         GoRoute(
           path: '/security/menus/translations',
-          builder: (context, state) {
-            final menu = state.extra as MenuModel;
-            return MenuTranslationsListPage(menu: menu);
-          },
+          builder: (context, state) =>
+              MenuTranslationsListPage(menu: state.extra as MenuModel),
         ),
         GoRoute(
           path: '/security/menus/translations/new',
-          builder: (context, state) {
-            final menu = state.extra as MenuModel;
-            return MenuTranslationFormPage(menu: menu);
-          },
+          builder: (context, state) =>
+              MenuTranslationFormPage(menu: state.extra as MenuModel),
         ),
         GoRoute(
           path: '/security/menus/translations/edit',
@@ -790,33 +777,70 @@ final GoRouter appRouter = GoRouter(
             );
           },
         ),
-
         GoRoute(
-          path: '/security/profiles',
+          path: '/security/notifiche',
+          builder: (context, state) => const NotificationListPage(),
+        ),
+        GoRoute(
+          path: '/security/cancellazioni',
+          builder: (context, state) => const AccountDeletionRequestsPage(),
+        ),
+        GoRoute(
+          path: '/security/log',
+          builder: (context, state) => const SecurityLogPage(),
+        ),
+        GoRoute(
+          path: '/security/notifiche/new',
+          builder: (context, state) => const NotificationFormPage(),
+        ),
+        GoRoute(
+          path: '/security/notifiche/edit',
+          builder: (context, state) => NotificationFormPage(
+            notification: state.extra as NotificationModel,
+          ),
+        ),
+        GoRoute(
+          path: '/security/notifiche-translation',
+          builder: (context, state) => NotificationTranslationsListPage(
+            notification: state.extra as NotificationModel,
+          ),
+        ),
+        GoRoute(
+          path: '/security/notifiche-translation/new',
+          builder: (context, state) => NotificationTranslationFormPage(
+            notification: state.extra as NotificationModel,
+          ),
+        ),
+        GoRoute(
+          path: '/security/notifiche-translation/edit',
           builder: (context, state) {
-            return const ProfilesListPage();
-          },
-        ),
-
-        GoRoute(
-          path: '/security/profiles/new',
-          builder: (_, _) => const ProfileFormPage(),
-        ),
-
-        GoRoute(
-          path: '/security/profiles/delete',
-          builder: (_, state) {
-            final data = state.extra as Map<String, dynamic>;
-
-            return ProfileFormPage(
-              profileId: data['id'],
-              nome: data['nome'],
-              cognome: data['cognome'],
-              email: data['email'],
+            final extra = state.extra as Map<String, dynamic>;
+            return NotificationTranslationFormPage(
+              notification: extra['notification'] as NotificationModel,
+              translation: extra['translation'] as NotificationTranslationModel,
             );
           },
-        ),        
-
+        ),
+        GoRoute(
+          path: '/security/profiles',
+          builder: (context, state) => const ProfilesListPage(),
+        ),
+        GoRoute(
+          path: '/security/profiles/new',
+          builder: (context, state) => const ProfileFormPage(),
+        ),
+        GoRoute(
+          path: '/security/profiles/delete',
+          builder: (context, state) {
+            final data = state.extra as Map<String, dynamic>;
+            return ProfileFormPage(
+              profileId: data['id'] as String,
+              nome: data['nome'] as String,
+              cognome: data['cognome'] as String,
+              email: data['email'] as String,
+            );
+          },
+        ),
         GoRoute(
           path: '/security/profiles/roles',
           builder: (context, state) {
@@ -827,14 +851,45 @@ final GoRouter appRouter = GoRouter(
             );
           },
         ),
-
         GoRoute(
-          path: '/security/email',
-          builder: (context, state) {
-            return const EmailTemplatesPage(); 
-          },
+          path: '/security/doc',
+          builder: (context, state) => const TemplateDocPage(),
         ),
-
+        GoRoute(
+          path: '/security/doc/new',
+          builder: (context, state) => const TemplateDocFormPage(),
+        ),
+        GoRoute(
+          path: '/security/doc/edit/:id',
+          builder: (context, state) =>
+              TemplateDocFormPage(templateId: state.pathParameters['id']),
+        ),
+        GoRoute(
+          path: '/notifiche-atleti',
+          builder: (context, state) => const NotificationsSendPage(),
+        ),
+        GoRoute(
+          path: '/parametri',
+          builder: (context, state) => const ParametriTeamPage(),
+        ),
+        GoRoute(
+          path: '/parametri-doc/new',
+          builder: (context, state) => const ParametriDocFormPage(),
+        ),
+        GoRoute(
+          path: '/parametri-doc/edit/:id',
+          builder: (context, state) =>
+              ParametriDocFormPage(parametriDocId: state.pathParameters['id']),
+        ),
+        GoRoute(
+          path: '/parametri-mail/new',
+          builder: (context, state) => const ParametriMailFormPage(),
+        ),
+        GoRoute(
+          path: '/parametri-mail/edit/:id',
+          builder: (context, state) =>
+              ParametriMailFormPage(parametriMailId: state.pathParameters['id']),
+        ),
         GoRoute(
           path: '/security/categorytemplates',
           builder: (context, state) {

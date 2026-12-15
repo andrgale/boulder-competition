@@ -92,6 +92,7 @@ class CompetitionService {
     required int nrMaxSecondTurn,
     bool flGaraChiusa = false,
     LiberatoriaMode modalitaLiberatoria = LiberatoriaMode.nessuna,
+    String? templateLiberatoriaId,
   }) async {
     final user = supabase.auth.currentUser;
 
@@ -121,6 +122,7 @@ class CompetitionService {
             'nr_max_second_turn': nrMaxSecondTurn,
             'fl_gara_chiusa': flGaraChiusa,
             'modalita_liberatoria': modalitaLiberatoria.dbValue,
+            'template_liberatoria_id': templateLiberatoriaId,
             'created_by': profile['id'],
           })
           .select()
@@ -156,6 +158,7 @@ class CompetitionService {
     required int nrMaxFirstTurn,
     required int nrMaxSecondTurn,
     required LiberatoriaMode modalitaLiberatoria,
+    String? templateLiberatoriaId,
   }) async {
     try {
       await supabase.from('competitions').update({
@@ -176,6 +179,7 @@ class CompetitionService {
         'nr_max_first_turn': nrMaxFirstTurn,
         'nr_max_second_turn': nrMaxSecondTurn,
         'modalita_liberatoria': modalitaLiberatoria.dbValue,
+            'template_liberatoria_id': templateLiberatoriaId,
       }).eq('id', id);
     } on PostgrestException catch (e) {
       if (e.code == '23505') {

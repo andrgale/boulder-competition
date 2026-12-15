@@ -6,6 +6,7 @@ import '../data/import_job_row_service.dart';
 import '../models/import_job_model.dart';
 import '../models/import_job_row_model.dart';
 import 'package:boulder_competition/l10n/app_localizations.dart';
+import '../../../shared/help/help_button.dart';
 
 class ImportJobRowsPage extends StatefulWidget {
   final ImportJobModel job;
@@ -98,6 +99,7 @@ class _ImportJobRowsPageState extends State<ImportJobRowsPage> {
 
     return Scaffold(
       appBar: AppBar(
+        actions: const [HelpButton()],
         title: Text(l10n.importMessageCustom1), // 'Dettaglio import CSV'
       ),
       body: loading

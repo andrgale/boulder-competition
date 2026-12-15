@@ -40,6 +40,9 @@ class CompetitionModel {
 
   final LiberatoriaMode modalitaLiberatoria;
 
+  /// Template della liberatoria (template_doc.id, tipo 'liberatoria').
+  final String? templateLiberatoriaId;
+
   CompetitionModel({
     required this.id,
     required this.descrizione,
@@ -61,6 +64,7 @@ class CompetitionModel {
     required this.nrMaxSecondTurn,
     this.note,
     this.modalitaLiberatoria = LiberatoriaMode.nessuna,
+    this.templateLiberatoriaId,
   });
 
   factory CompetitionModel.fromJson(
@@ -119,6 +123,7 @@ class CompetitionModel {
       modalitaLiberatoria: LiberatoriaMode.fromDb(
         map['modalita_liberatoria'] as String?,
       ),
+      templateLiberatoriaId: map['template_liberatoria_id'] as String?,
 
       createdBy: map['created_by'],
 

@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../shared/pdf/list_pdf_report.dart';
+import '../../../../shared/pdf/pdf_export_button.dart';
 import '../../../../shared/widgets/base_page.dart';
 import '../../../../shared/dialogs/app_confirm_dialog.dart';
 import '../../../../shared/app_snackbar.dart';
 import '../../data/permission_service.dart';
 import '../../models/permission_model.dart';
 import 'package:boulder_competition/l10n/app_localizations.dart';
+import 'package:boulder_competition/core/ui/app_theme.dart';
 
 class PermissionsListPage extends StatefulWidget {
   const PermissionsListPage({super.key});
@@ -46,15 +49,18 @@ class _PermissionsListPageState extends State<PermissionsListPage> {
       if (!mounted) return;
       setState(() {
         all = data;
-        filtered = List.from(data);
         loading = false;
       });
+      // dopo un ricaricamento resta applicata la ricerca in corso
+      applyFilter();
     } catch (e) {
       if (!mounted) return;
       setState(() => loading = false);
       AppSnackbar.error(
         context,
-        AppLocalizations.of(context)!.administrationMessaggeCustom27(e.toString()), // 'Errore: $e'
+        AppLocalizations.of(
+          context,
+        )!.administrationMessaggeCustom27(e.toString()), // 'Errore: $e'
       );
     }
   }
@@ -73,18 +79,54 @@ class _PermissionsListPageState extends State<PermissionsListPage> {
     final confirm = await AppConfirmDialog.showDelete(
       context: context,
       title: l10n.administrationMessaggeCustom74, // 'Elimina permesso'
-      message: l10n.administrationMessaggeCustom83(p.permissionCode), // 'Vuoi eliminare "{code}"?'
+      message: l10n.administrationMessaggeCustom83(
+        p.permissionCode,
+      ), // 'Vuoi eliminare "{code}"?'
     );
     if (!confirm || !mounted) return;
 
     try {
       await service.deletePermission(p.id);
-      AppSnackbar.success(context, l10n.administrationMessaggeCustom84); // 'Permesso eliminato'
+      if (!mounted) return;
+      AppSnackbar.success(
+        context,
+        l10n.administrationMessaggeCustom84,
+      ); // 'Permesso eliminato'
       await loadPermissions();
     } catch (e) {
       if (!mounted) return;
-      AppSnackbar.error(context, l10n.administrationMessaggeCustom27(e.toString())); // 'Errore: $e'
+      AppSnackbar.error(
+        context,
+        l10n.administrationMessaggeCustom27(e.toString()),
+      ); // 'Errore: $e'
     }
+  }
+
+  /// PDF dei permessi visibili (ricerca inclusa), senza la colonna azioni.
+  ListPdfReport? _buildPdfReport() {
+    if (loading) return null;
+    final query = searchController.text.trim();
+    return ListPdfReport(
+      title: l10n.administrationMessaggeCustom76, // 'Permessi'
+      subtitle: l10n.administrationMessaggeCustom77,
+      fileBaseName: 'permessi',
+      emptyMessage: l10n.administrationMessaggeCustom78,
+      filters: [if (query.isNotEmpty) '"$query"'],
+      columns: [
+        ListPdfColumn(l10n.administrationMessaggeCustom80, flex: 2),
+        ListPdfColumn(l10n.administrationMessaggeCustom81, flex: 3),
+      ],
+      rows: [
+        // nel PDF ordine alfabetico per codice permesso
+        for (final p in List<PermissionModel>.of(filtered)
+          ..sort(
+            (a, b) => a.permissionCode.toLowerCase().compareTo(
+              b.permissionCode.toLowerCase(),
+            ),
+          ))
+          ListPdfRow([ListPdfCell(p.permissionCode), ListPdfCell(p.activity)]),
+      ],
+    );
   }
 
   @override
@@ -93,10 +135,13 @@ class _PermissionsListPageState extends State<PermissionsListPage> {
       showBackButton: true,
       backRoute: '/security',
       title: l10n.administrationMessaggeCustom76, // 'Permessi'
-      subtitle: l10n.administrationMessaggeCustom77, // 'Codici permesso e attività associate'
+      subtitle: l10n
+          .administrationMessaggeCustom77, // 'Codici permesso e attività associate'
       loading: loading,
-      empty: !loading && filtered.isEmpty,
-      emptyMessage: l10n.administrationMessaggeCustom78, // 'Nessun permesso trovato'
+      // solo se non ci sono permessi: con la ricerca vuota il campo resta visibile
+      empty: !loading && all.isEmpty,
+      emptyMessage:
+          l10n.administrationMessaggeCustom78, // 'Nessun permesso trovato'
       actions: [
         FilledButton.icon(
           onPressed: () async {
@@ -106,6 +151,8 @@ class _PermissionsListPageState extends State<PermissionsListPage> {
           icon: const Icon(Icons.add),
           label: Text(l10n.administrationMessaggeCustom75), // 'Nuovo Permesso'
         ),
+        // PDF dell'elenco visibile (solo desktop, gestito dal pulsante)
+        ListPdfButton(onBuild: _buildPdfReport),
       ],
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -116,8 +163,19 @@ class _PermissionsListPageState extends State<PermissionsListPage> {
             child: TextField(
               controller: searchController,
               decoration: InputDecoration(
-                hintText: l10n.administrationMessaggeCustom79, // 'Cerca codice o attività'
+                hintText: l10n
+                    .administrationMessaggeCustom79, // 'Cerca codice o attività'
                 prefixIcon: const Icon(Icons.search),
+                suffixIcon: searchController.text.isEmpty
+                    ? null
+                    : IconButton(
+                        tooltip: l10n.commonClearSearch, // 'Cancella ricerca'
+                        icon: const Icon(Icons.clear),
+                        onPressed: () {
+                          searchController.clear();
+                          applyFilter();
+                        },
+                      ),
               ),
               onChanged: (_) => applyFilter(),
             ),
@@ -126,7 +184,15 @@ class _PermissionsListPageState extends State<PermissionsListPage> {
           const SizedBox(height: 24),
 
           // ── tabella ──────────────────────────────────────
-          Expanded(child: _buildTable()),
+          Expanded(
+            child: filtered.isEmpty
+                ? Center(
+                    child: Text(
+                      l10n.administrationMessaggeCustom78, // 'Nessun permesso trovato'
+                    ),
+                  )
+                : _buildTable(),
+          ),
         ],
       ),
     );
@@ -138,7 +204,7 @@ class _PermissionsListPageState extends State<PermissionsListPage> {
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
-        side: const BorderSide(color: Color(0xFFE5E7EB)),
+        side: BorderSide(color: context.softBorder),
       ),
       clipBehavior: Clip.antiAlias,
       child: Scrollbar(
@@ -161,9 +227,15 @@ class _PermissionsListPageState extends State<PermissionsListPage> {
                 dataRowMaxHeight: 60,
                 headingRowHeight: 56,
                 columns: [
-                  DataColumn(label: Text(l10n.administrationMessaggeCustom80)), // 'Codice Permesso'
-                  DataColumn(label: Text(l10n.administrationMessaggeCustom81)), // 'Attività'
-                  DataColumn(label: Text(l10n.administrationMessaggeCustom82)), // 'Azioni'
+                  DataColumn(
+                    label: Text(l10n.administrationMessaggeCustom80),
+                  ), // 'Codice Permesso'
+                  DataColumn(
+                    label: Text(l10n.administrationMessaggeCustom81),
+                  ), // 'Attività'
+                  DataColumn(
+                    label: Text(l10n.administrationMessaggeCustom82),
+                  ), // 'Azioni'
                 ],
                 rows: filtered.map((p) => _buildRow(p)).toList(),
               ),
@@ -189,10 +261,7 @@ class _PermissionsListPageState extends State<PermissionsListPage> {
         DataCell(
           SizedBox(
             width: 460,
-            child: Text(
-              p.activity,
-              overflow: TextOverflow.ellipsis,
-            ),
+            child: Text(p.activity, overflow: TextOverflow.ellipsis),
           ),
         ),
 
@@ -205,10 +274,7 @@ class _PermissionsListPageState extends State<PermissionsListPage> {
                 tooltip: l10n.administrationMessaggeCustom31, // 'Modifica'
                 icon: const Icon(Icons.edit),
                 onPressed: () async {
-                  await context.push(
-                    '/security/permissions/edit',
-                    extra: p,
-                  );
+                  await context.push('/security/permissions/edit', extra: p);
                   await loadPermissions();
                 },
               ),

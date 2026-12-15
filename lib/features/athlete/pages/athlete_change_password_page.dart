@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:boulder_competition/core/services/push_notification_service.dart';
+import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:boulder_competition/l10n/app_localizations.dart';
-
-import 'athlete_login_page.dart';
+import 'package:boulder_competition/core/ui/app_theme.dart';
 
 class AthleteChangePasswordPage extends StatefulWidget {
   /// Email e password attuale pre-valorizzate (passate dalla pagina di login)
@@ -60,28 +61,36 @@ class _AthleteChangePasswordPageState extends State<AthleteChangePasswordPage> {
       // Validation with localized messages
       if (email.isEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.athleteMessageCustom41)), // 'Inserire l'email'
+          SnackBar(
+            content: Text(l10n.athleteMessageCustom41),
+          ), // 'Inserire l'email'
         );
         return;
       }
 
       if (currentPassword.isEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.athleteMessageCustom42)), // 'Inserire la password attuale'
+          SnackBar(
+            content: Text(l10n.athleteMessageCustom42),
+          ), // 'Inserire la password attuale'
         );
         return;
       }
 
       if (newPassword.length < 8) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.athleteMessageCustom43)), // 'La nuova password deve contenere almeno 8 caratteri'
+          SnackBar(
+            content: Text(l10n.athleteMessageCustom43),
+          ), // 'La nuova password deve contenere almeno 8 caratteri'
         );
         return;
       }
 
       if (newPassword != confirmPassword) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.athleteMessageCustom44)), // 'Le password non coincidono'
+          SnackBar(
+            content: Text(l10n.athleteMessageCustom44),
+          ), // 'Le password non coincidono'
         );
         return;
       }
@@ -97,9 +106,7 @@ class _AthleteChangePasswordPageState extends State<AthleteChangePasswordPage> {
       );
 
       // cambio password
-      await supabase.auth.updateUser(
-        UserAttributes(password: newPassword),
-      );
+      await supabase.auth.updateUser(UserAttributes(password: newPassword));
 
       if (!mounted) return;
 
@@ -107,38 +114,39 @@ class _AthleteChangePasswordPageState extends State<AthleteChangePasswordPage> {
 
       if (user == null) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.athleteMessageCustom47)), // 'Utente non autenticato'
+          SnackBar(
+            content: Text(l10n.athleteMessageCustom47),
+          ), // 'Utente non autenticato'
         );
         return;
       }
 
-      await supabase.from('profiles').update({'password_changed': true}).eq('auth_user_id', user.id);
+      await supabase
+          .from('profiles')
+          .update({'password_changed': true})
+          .eq('auth_user_id', user.id);
 
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.athleteMessageCustom46)), // 'Password modificata correttamente'
+        SnackBar(
+          content: Text(l10n.athleteMessageCustom46),
+        ), // 'Password modificata correttamente'
       );
 
-      Navigator.pushAndRemoveUntil(
-        context,
-        MaterialPageRoute(
-          builder: (_) => AthleteLoginPage(initialEmail: email),
-        ),
-        (route) => false,
-      );
+      await PushNotificationService.instance.unregisterCurrentDevice();
+      await supabase.auth.signOut();
+      if (mounted) context.go('/athlete-login', extra: email);
     } catch (e) {
       if (!mounted) return;
 
-
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.athleteMessageCustom48(e.toString()))), // 'Errore cambio password: {error}'
+        SnackBar(
+          content: Text(l10n.athleteMessageCustom48(e.toString())),
+        ), // 'Errore cambio password: {error}'
       );
     } finally {
-      if (!mounted) return;
-      setState(() {
-        loading = false;
-      });
+      if (mounted) setState(() => loading = false);
     }
   }
 
@@ -154,7 +162,7 @@ class _AthleteChangePasswordPageState extends State<AthleteChangePasswordPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF6F8FB),
+      backgroundColor: context.pageBackground(const Color(0xFFF6F8FB)),
       appBar: AppBar(
         title: Text(l10n.athleteMessageCustom35), // 'Cambio Password'
       ),
@@ -179,14 +187,18 @@ class _AthleteChangePasswordPageState extends State<AthleteChangePasswordPage> {
                       Text(
                         l10n.athleteMessageCustom36, // 'Imposta una nuova password'
                         textAlign: TextAlign.center,
-                        style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                        style: const TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                       const SizedBox(height: 24),
                       TextField(
                         controller: emailController,
                         keyboardType: TextInputType.emailAddress,
                         decoration: InputDecoration(
-                          labelText: l10n.athleteMessageCustom16, // reuse 'Email'
+                          labelText:
+                              l10n.athleteMessageCustom16, // reuse 'Email'
                           prefixIcon: const Icon(Icons.email),
                         ),
                       ),
@@ -195,11 +207,14 @@ class _AthleteChangePasswordPageState extends State<AthleteChangePasswordPage> {
                         controller: currentPasswordController,
                         obscureText: obscureCurrent,
                         decoration: InputDecoration(
-                          labelText: l10n.athleteMessageCustom37, // 'Password attuale'
+                          labelText:
+                              l10n.athleteMessageCustom37, // 'Password attuale'
                           prefixIcon: const Icon(Icons.lock_outline),
                           suffixIcon: _visibilityButton(
                             obscureCurrent,
-                            () => setState(() => obscureCurrent = !obscureCurrent),
+                            () => setState(
+                              () => obscureCurrent = !obscureCurrent,
+                            ),
                           ),
                         ),
                       ),
@@ -208,7 +223,8 @@ class _AthleteChangePasswordPageState extends State<AthleteChangePasswordPage> {
                         controller: newPasswordController,
                         obscureText: obscureNew,
                         decoration: InputDecoration(
-                          labelText: l10n.athleteMessageCustom38, // 'Nuova password'
+                          labelText:
+                              l10n.athleteMessageCustom38, // 'Nuova password'
                           prefixIcon: const Icon(Icons.lock),
                           suffixIcon: _visibilityButton(
                             obscureNew,
@@ -221,11 +237,14 @@ class _AthleteChangePasswordPageState extends State<AthleteChangePasswordPage> {
                         controller: confirmPasswordController,
                         obscureText: obscureConfirm,
                         decoration: InputDecoration(
-                          labelText: l10n.athleteMessageCustom39, // 'Conferma password'
+                          labelText:
+                              l10n.athleteMessageCustom39, // 'Conferma password'
                           prefixIcon: const Icon(Icons.lock),
                           suffixIcon: _visibilityButton(
                             obscureConfirm,
-                            () => setState(() => obscureConfirm = !obscureConfirm),
+                            () => setState(
+                              () => obscureConfirm = !obscureConfirm,
+                            ),
                           ),
                         ),
                       ),
@@ -237,7 +256,9 @@ class _AthleteChangePasswordPageState extends State<AthleteChangePasswordPage> {
                           onPressed: loading ? null : changePassword,
                           child: loading
                               ? const CircularProgressIndicator()
-                              : Text(l10n.athleteMessageCustom40), // 'SALVA PASSWORD'
+                              : Text(
+                                  l10n.athleteMessageCustom40,
+                                ), // 'SALVA PASSWORD'
                         ),
                       ),
                     ],

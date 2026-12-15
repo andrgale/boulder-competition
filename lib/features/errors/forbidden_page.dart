@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import '../../config/app_mode.dart';
-
 
 class ForbiddenPage extends StatelessWidget {
   const ForbiddenPage({super.key});
@@ -11,29 +9,20 @@ class ForbiddenPage extends StatelessWidget {
     return Scaffold(
       body: Center(
         child: Column(
-          mainAxisAlignment:
-              MainAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(
-              Icons.lock,
-              size: 72,
-            ),
+            const Icon(Icons.lock, size: 72),
 
             const SizedBox(height: 24),
 
             const Text(
               'Accesso negato',
-              style: TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
             ),
 
             const SizedBox(height: 12),
 
-            const Text(
-              'Non hai i permessi necessari',
-            ),
+            const Text('Non hai i permessi necessari'),
 
             const SizedBox(height: 32),
 
@@ -46,7 +35,6 @@ class ForbiddenPage extends StatelessWidget {
             //   ),
             // ),
 
-
             // FilledButton.icon(
             //   onPressed: () {
             //     context.go('/dashboard');
@@ -56,19 +44,15 @@ class ForbiddenPage extends StatelessWidget {
             // ),
             FilledButton.icon(
               onPressed: () {
-                if (AppConfig.isAthlete) {
-                  context.go('/athlete-boulders');
-                } else {
-                  context.go('/dashboard');
-                }
+                context.go('/dashboard');
               },
               icon: const Icon(Icons.home),
-              label: const Text('Dashboard'),              
+              label: const Text('Dashboard'),
               // child: const Text(
               //   'Torna alla Home',
-              ),
-        //    ),
+            ),
 
+            //    ),
           ],
         ),
       ),

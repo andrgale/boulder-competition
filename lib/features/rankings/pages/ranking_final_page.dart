@@ -6,6 +6,7 @@ import '../data/ranking_final_service.dart';
 import '../models/ranking_final_model.dart';
 import 'ranking_final_export_pdf.dart';
 import 'package:boulder_competition/l10n/app_localizations.dart';
+import '../../../shared/help/help_button.dart';
 
 enum _RankingFilter { maschile, femminile, generale }
 
@@ -146,6 +147,8 @@ class _RankingFinalPageState extends State<RankingFinalPage> {
                   )
                 : null,
             actions: [
+          const HelpButton(),
+
               if (!loading)
                 _exporting
                     ? const Padding(

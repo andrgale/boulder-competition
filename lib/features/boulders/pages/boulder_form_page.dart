@@ -4,6 +4,7 @@ import '../data/boulder_service.dart';
 import '../models/boulder_model.dart';
 import 'boulder_card_export_pdf.dart';
 import 'package:boulder_competition/l10n/app_localizations.dart';
+import '../../../shared/help/help_button.dart';
 
 class BoulderFormPage extends StatefulWidget {
   final String competitionId;
@@ -244,6 +245,8 @@ Widget build(BuildContext context) {
         isEdit ? l10n.boulderMessageCustom9 : l10n.boulderMessageCustom10, // 'Modifica Boulder' / 'Nuovo Boulder'
       ),
       actions: [
+          const HelpButton(),
+
         // ── bottone cartellino: solo in modifica ──────────
         if (isEdit)
           _exportingCartellino

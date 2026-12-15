@@ -12,6 +12,7 @@ import '../models/statistic_competition_boulder_detail_model.dart';
 import '../models/statistic_competition_category_model.dart';
 import 'statistics_competition_export_pdf.dart';
 import 'package:boulder_competition/l10n/app_localizations.dart';
+import '../../../shared/help/help_button.dart';
 
 class StatisticsCompetitionPage extends StatefulWidget {
   final String competitionId;
@@ -110,6 +111,8 @@ class _StatisticsCompetitionPageState extends State<StatisticsCompetitionPage> {
             ), // 'Statistiche - {competition}'
           ),
           actions: [
+          const HelpButton(),
+
             _exporting
                 ? const Padding(
                     padding: EdgeInsets.all(16),

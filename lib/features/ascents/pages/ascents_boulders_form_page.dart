@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../athlete/models/athlete_boulder_model.dart';
 import '../data/ascents_boulders_service.dart';
+import '../../../shared/help/help_button.dart';
 
 class AscentsBouldersFormPage extends StatefulWidget {
   final String registrationId;
@@ -176,6 +177,8 @@ class _AscentsBouldersFormPageState
       appBar: AppBar(
         title: Text('Boulder ${b.numero} — ${widget.athleteName}'),
         actions: [
+          const HelpButton(),
+
           Padding(
             padding: const EdgeInsets.only(right: 12),
             child: FilledButton.icon(

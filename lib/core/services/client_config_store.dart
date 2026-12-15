@@ -6,6 +6,7 @@ class ClientConfigStore {
   static const _kDescription = 'client_description';
   static const _kUrl = 'supabase_url';
   static const _kKey = 'supabase_anon_key';
+  static const _kFlTest = 'fl_test';
 
   static Future<ClientConfig?> load() async {
     final prefs = await SharedPreferences.getInstance();
@@ -19,6 +20,7 @@ class ClientConfigStore {
       description: prefs.getString(_kDescription) ?? '',
       supabaseUrl: url,
       supabaseAnonKey: key,
+      flTest: prefs.getBool(_kFlTest) ?? false,
     );
   }
 
@@ -28,6 +30,7 @@ class ClientConfigStore {
     await prefs.setString(_kDescription, cfg.description);
     await prefs.setString(_kUrl, cfg.supabaseUrl);
     await prefs.setString(_kKey, cfg.supabaseAnonKey);
+    await prefs.setBool(_kFlTest, cfg.flTest);
   }
 
   /// Utile se vuoi permettere di "riattivare" il device su un altro cliente
@@ -37,5 +40,6 @@ class ClientConfigStore {
     await prefs.remove(_kDescription);
     await prefs.remove(_kUrl);
     await prefs.remove(_kKey);
+    await prefs.remove(_kFlTest);
   }
 }

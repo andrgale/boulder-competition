@@ -1,4 +1,6 @@
-// Profilo arricchito con i ruoli assegnati — usato nella schermata utenti
+import '../../../shared/profile_photo/profile_photo_ref.dart';
+
+// Profilo arricchito con i ruoli assegnati — usato nella schermata utenti.
 class SecurityProfileModel {
   final String id;
   final String authUserId;
@@ -7,7 +9,12 @@ class SecurityProfileModel {
   final String cognome;
   final bool passwordChanged;
   final DateTime createdAt;
-  final List<String> roleIds; // popolato in-memory
+  final String? pathPhoto;
+
+  /// Zona della foto mostrata negli avatar (profiles.photo_crop).
+  final PhotoCrop? photoCrop;
+  final String? pswFirstTime;
+  final List<String> roleIds;
 
   SecurityProfileModel({
     required this.id,
@@ -17,10 +24,17 @@ class SecurityProfileModel {
     required this.cognome,
     required this.passwordChanged,
     required this.createdAt,
+    this.pathPhoto,
+    this.photoCrop,
+    this.pswFirstTime,
     this.roleIds = const [],
   });
 
   String get fullName => '$cognome $nome';
+
+  /// Foto profilo con il ritaglio dell'avatar; null se non c'è.
+  ProfilePhotoRef? get photo =>
+      ProfilePhotoRef.fromColumns(pathPhoto, photoCrop?.toJson());
 
   factory SecurityProfileModel.fromMap(Map<String, dynamic> map) {
     return SecurityProfileModel(
@@ -31,6 +45,9 @@ class SecurityProfileModel {
       cognome: map['cognome'] as String,
       passwordChanged: map['password_changed'] as bool? ?? false,
       createdAt: DateTime.parse(map['created_at'] as String),
+      pathPhoto: map['path_photo'] as String?,
+      photoCrop: PhotoCrop.fromJson(map['photo_crop']),
+      pswFirstTime: map['psw_first_time'] as String?,
     );
   }
 }

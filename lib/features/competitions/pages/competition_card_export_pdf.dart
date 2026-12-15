@@ -81,8 +81,15 @@ class CompetitionCardExportPdf {
 
     final painter = qf.QrPainter.withQr(
       qr: qrCode,
-      color: const flutter.Color(0xFF000000),
-      emptyColor: const flutter.Color(0xFFFFFFFF),
+      // nero su sfondo trasparente: nel PDF il QR sta su fondo bianco
+      eyeStyle: const qf.QrEyeStyle(
+        eyeShape: qf.QrEyeShape.square,
+        color: flutter.Color(0xFF000000),
+      ),
+      dataModuleStyle: const qf.QrDataModuleStyle(
+        dataModuleShape: qf.QrDataModuleShape.square,
+        color: flutter.Color(0xFF000000),
+      ),
       gapless: true,
     );
 

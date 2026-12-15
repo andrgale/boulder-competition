@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/ui/responsive_table.dart';
+import '../../../../shared/pdf/list_pdf_report.dart';
+import '../../../../shared/pdf/pdf_export_button.dart';
 import '../../../../shared/widgets/base_page.dart';
 import '../../../../shared/dialogs/app_confirm_dialog.dart';
 import '../../../../shared/app_snackbar.dart';
@@ -26,7 +28,7 @@ class _RolesListPageState extends State<RolesListPage> {
   bool loading = true;
 
   AppLocalizations get l10n => AppLocalizations.of(context)!;
-  
+
   @override
   void initState() {
     super.initState();
@@ -50,7 +52,10 @@ class _RolesListPageState extends State<RolesListPage> {
     } catch (e) {
       if (!mounted) return;
       setState(() => loading = false);
-      AppSnackbar.error(context, l10n.administrationMessageCustom127(e.toString())); // 'Errore caricamento ruoli: $e'
+      AppSnackbar.error(
+        context,
+        l10n.administrationMessageCustom127(e.toString()),
+      ); // 'Errore caricamento ruoli: $e'
     }
   }
 
@@ -58,19 +63,47 @@ class _RolesListPageState extends State<RolesListPage> {
     final confirm = await AppConfirmDialog.showDelete(
       context: context,
       title: l10n.administrationMessageCustom128, // 'Elimina ruolo'
-      message: l10n.administrationMessageCustom129(role.name), // 'Vuoi eliminare il ruolo "{name}"?\nTutti gli utenti e i menu associati perderanno questo ruolo.'
+      message: l10n.administrationMessageCustom129(
+        role.name,
+      ), // 'Vuoi eliminare il ruolo "{name}"?\nTutti gli utenti e i menu associati perderanno questo ruolo.'
     );
 
     if (!confirm || !mounted) return;
 
     try {
       await service.deleteRole(role.id);
-      AppSnackbar.success(context, l10n.administrationMessageCustom130); // 'Ruolo eliminato'
+      if (!mounted) return;
+      AppSnackbar.success(
+        context,
+        l10n.administrationMessageCustom130,
+      ); // 'Ruolo eliminato'
       await loadRoles();
     } catch (e) {
       if (!mounted) return;
-      AppSnackbar.error(context, l10n.administrationMessageCustom131(e.toString())); // 'Errore eliminazione: $e'
+      AppSnackbar.error(
+        context,
+        l10n.administrationMessageCustom131(e.toString()),
+      ); // 'Errore eliminazione: $e'
     }
+  }
+
+  /// PDF dell'elenco ruoli (stesse colonne della tabella, senza azioni).
+  ListPdfReport? _buildPdfReport() {
+    if (loading) return null;
+    return ListPdfReport(
+      title: l10n.administrationMessageCustom123, // 'Ruoli'
+      subtitle: l10n.administrationMessageCustom124,
+      fileBaseName: 'ruoli',
+      emptyMessage: l10n.administrationMessageCustom125,
+      columns: [
+        ListPdfColumn(l10n.administrationMessageCustom132), // 'Codice'
+        ListPdfColumn(l10n.administrationMessageCustom133, flex: 2), // 'Nome'
+      ],
+      rows: [
+        for (final role in roles)
+          ListPdfRow([ListPdfCell(role.code), ListPdfCell(role.name)]),
+      ],
+    );
   }
 
   @override
@@ -79,10 +112,12 @@ class _RolesListPageState extends State<RolesListPage> {
       showBackButton: true,
       backRoute: '/security',
       title: l10n.administrationMessageCustom123, // 'Ruoli'
-      subtitle: l10n.administrationMessageCustom124, // 'Gestione ruoli applicativi'
+      subtitle:
+          l10n.administrationMessageCustom124, // 'Gestione ruoli applicativi'
       loading: loading,
       empty: !loading && roles.isEmpty,
-      emptyMessage: l10n.administrationMessageCustom125, // 'Nessun ruolo configurato'
+      emptyMessage:
+          l10n.administrationMessageCustom125, // 'Nessun ruolo configurato'
       actions: [
         FilledButton.icon(
           onPressed: () async {
@@ -92,6 +127,8 @@ class _RolesListPageState extends State<RolesListPage> {
           icon: const Icon(Icons.add),
           label: Text(l10n.administrationMessageCustom126), // 'Nuovo Ruolo'
         ),
+        // PDF dell'elenco (solo desktop, gestito dal pulsante)
+        ListPdfButton(onBuild: _buildPdfReport),
       ],
       child: _RolesContent(
         roles: roles,
@@ -208,9 +245,13 @@ class _RolesTabletView extends StatelessWidget {
     return ResponsiveTable(
       controller: scrollController,
       columns: [
-        DataColumn(label: Text(l10n.administrationMessageCustom132)), // 'Codice'
+        DataColumn(
+          label: Text(l10n.administrationMessageCustom132),
+        ), // 'Codice'
         DataColumn(label: Text(l10n.administrationMessageCustom133)), // 'Nome'
-        DataColumn(label: Text(l10n.administrationMessageCustom134)), // 'Azioni'
+        DataColumn(
+          label: Text(l10n.administrationMessageCustom134),
+        ), // 'Azioni'
       ],
       rows: roles.map((role) {
         return DataRow(
@@ -223,16 +264,14 @@ class _RolesTabletView extends StatelessWidget {
                   IconButton(
                     icon: const Icon(Icons.tune),
                     onPressed: () async {
-                      await context.push('/security/roles/manage',
-                          extra: role);
+                      await context.push('/security/roles/manage', extra: role);
                       await onReload();
                     },
                   ),
                   IconButton(
                     icon: const Icon(Icons.edit),
                     onPressed: () async {
-                      await context.push('/security/roles/edit',
-                          extra: role);
+                      await context.push('/security/roles/edit', extra: role);
                       await onReload();
                     },
                   ),
@@ -270,9 +309,13 @@ class _RolesDesktopView extends StatelessWidget {
     return ResponsiveTable(
       controller: scrollController,
       columns: [
-        DataColumn(label: Text(l10n.administrationMessageCustom132)), // 'Codice'
+        DataColumn(
+          label: Text(l10n.administrationMessageCustom132),
+        ), // 'Codice'
         DataColumn(label: Text(l10n.administrationMessageCustom133)), // 'Nome'
-        DataColumn(label: Text(l10n.administrationMessageCustom134)), // 'Azioni'
+        DataColumn(
+          label: Text(l10n.administrationMessageCustom134),
+        ), // 'Azioni'
       ],
       rows: roles.map((role) {
         return DataRow(
@@ -285,16 +328,14 @@ class _RolesDesktopView extends StatelessWidget {
                   IconButton(
                     icon: const Icon(Icons.tune),
                     onPressed: () async {
-                      await context.push('/security/roles/manage',
-                          extra: role);
+                      await context.push('/security/roles/manage', extra: role);
                       await onReload();
                     },
                   ),
                   IconButton(
                     icon: const Icon(Icons.edit),
                     onPressed: () async {
-                      await context.push('/security/roles/edit',
-                          extra: role);
+                      await context.push('/security/roles/edit', extra: role);
                       await onReload();
                     },
                   ),
@@ -335,9 +376,10 @@ class _RoleMobileCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(role.name,
-                style:
-                    const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            Text(
+              role.name,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
             const SizedBox(height: 6),
             Text(role.code),
             const SizedBox(height: 12),
@@ -347,7 +389,7 @@ class _RoleMobileCard extends StatelessWidget {
                 IconButton(icon: const Icon(Icons.edit), onPressed: onEdit),
                 IconButton(icon: const Icon(Icons.delete), onPressed: onDelete),
               ],
-            )
+            ),
           ],
         ),
       ),

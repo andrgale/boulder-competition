@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'responsive.dart';
 import 'dart:math' as math;
+import 'package:boulder_competition/core/ui/app_theme.dart';
 
 class ResponsiveTable extends StatelessWidget {
   final List<DataColumn> columns;
@@ -9,6 +10,9 @@ class ResponsiveTable extends StatelessWidget {
 
   final double? minWidth;
   final bool showCard;
+  final double? columnSpacing;
+  final double? horizontalMargin;
+  final double? dividerThickness;
 
   const ResponsiveTable({
     super.key,
@@ -17,6 +21,9 @@ class ResponsiveTable extends StatelessWidget {
     this.controller,
     this.minWidth,
     this.showCard = true,
+    this.columnSpacing,
+    this.horizontalMargin,
+    this.dividerThickness,
   });
 
   @override
@@ -25,11 +32,13 @@ class ResponsiveTable extends StatelessWidget {
 
     // ───────────────── PARAMETRI DINAMICI ─────────────────
 
-    final columnSpacing = _columnSpacing(responsive);
-    final horizontalMargin = _horizontalMargin(responsive);
+  //  final columnSpacing = _columnSpacing(responsive);
+  //  final horizontalMargin = _horizontalMargin(responsive);
     final rowHeight = _rowHeight(responsive);
     final headingHeight = _headingHeight(responsive);
     final effectiveMinWidth = minWidth ?? _defaultMinWidth(responsive);
+    final effectiveColumnSpacing = columnSpacing ?? _columnSpacing(responsive);
+    final effectiveHorizontalMargin = horizontalMargin ?? _horizontalMargin(responsive);
 
     // Widget table = Scrollbar(
     //   controller: controller,
@@ -62,14 +71,12 @@ class ResponsiveTable extends StatelessWidget {
             scrollDirection: Axis.horizontal,
             child: ConstrainedBox(
               constraints: BoxConstraints(
-                minWidth: math.max(
-                  constraints.maxWidth,
-                  effectiveMinWidth,
-                ),
+                minWidth: math.max(constraints.maxWidth, effectiveMinWidth),
               ),
               child: DataTable(
-                columnSpacing: columnSpacing,
-                horizontalMargin: horizontalMargin,
+                columnSpacing: effectiveColumnSpacing,
+                horizontalMargin: effectiveHorizontalMargin,
+                dividerThickness: dividerThickness, // null = default di Flutter
                 dataRowMinHeight: rowHeight,
                 dataRowMaxHeight: rowHeight,
                 headingRowHeight: headingHeight,
@@ -88,7 +95,7 @@ class ResponsiveTable extends StatelessWidget {
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: const BorderSide(color: Color(0xFFE5E7EB)),
+        side: BorderSide(color: context.softBorder),
       ),
       clipBehavior: Clip.antiAlias,
       child: table,

@@ -12,7 +12,8 @@ entrypoint = "./functions/import_competition_csv/index.ts"
 
 [functions.create-athlete-user]
 enabled = true
-verify_jwt = true
+# pubblica: auto-registrazione dall'app atleti (utente non ancora autenticato)
+verify_jwt = false
 import_map = "./functions/create-athlete-user/deno.json"
 # Uncomment to specify a custom file path to the entrypoint.
 # Supported file extensions are: .ts, .js, .mjs, .jsx, .tsx
@@ -64,6 +65,13 @@ entrypoint = "./functions/send-template-email/index.ts"
 # Specifies static files to be bundled with the function. Supports glob patterns.
 # For example, if you want to serve static HTML pages in your function:
 # static_files = [ "./functions/send-template-email/*.html" ]
+
+[functions.reset-athlete-password]
+enabled = true
+# pubblica: "Password dimenticata" dalla pagina di login (utente non autenticato)
+verify_jwt = false
+import_map = "./functions/reset-athlete-password/deno.json"
+entrypoint = "./functions/reset-athlete-password/index.ts"
 
 [functions.send-push-notification]
 enabled = true

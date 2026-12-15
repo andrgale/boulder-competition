@@ -1,5 +1,6 @@
 package com.example.boulder_competition
 
-import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 
-class MainActivity : FlutterActivity()
+// FlutterFragmentActivity: richiesta da local_auth (sblocco con biometria)
+class MainActivity : FlutterFragmentActivity()

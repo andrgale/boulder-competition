@@ -1,13 +1,10 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class PermissionGuard {
-  static Future<bool> canAccess(
-    String permissionCode,
-  ) async {
+  static Future<bool> canAccess(String permissionCode) async {
     final supabase = Supabase.instance.client;
 
-    final userId =
-        supabase.auth.currentUser?.id;
+    final userId = supabase.auth.currentUser?.id;
 
     if (userId == null) {
       return false;

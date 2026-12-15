@@ -1555,7 +1555,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String emailMessageCustom35(Object token) {
-    return 'Le variabili testuali vengono inserite come $token. Per un link dinamico, crea una variabile di tipo URL e usa $token nel campo URL del link.';
+    return 'Le variabili si inseriscono nel testo come $token. Per usarne una, aggiungila prima al template dal pannello Variabili scegliendola dal catalogo.';
   }
 
   @override
@@ -2554,7 +2554,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get notificationMessageCustom20 => 'Notifiche agli atleti';
+  String get notificationMessageCustom20 => 'Notifiche gara';
 
   @override
   String get notificationMessageCustom21 => 'Iscritti';
@@ -2812,4 +2812,1678 @@ class AppLocalizationsIt extends AppLocalizations {
   ) {
     return 'Limite di $max boulder superato: ne esistono già $esistenti, puoi crearne ancora $disponibili.';
   }
+
+  @override
+  String get adminAlertMessageCustom1 => 'Segnalazioni degli atleti dall\'app';
+
+  @override
+  String get adminAlertMessageCustom2 => 'Nessuna nuova segnalazione';
+
+  @override
+  String adminAlertMessageCustom24(Object socio) {
+    return '$socio ha fatto una modifica dall\'app.';
+  }
+
+  @override
+  String get adminAlertMessageCustom26 => 'Segnalazione';
+
+  @override
+  String get adminAlertMessageCustom3 => 'Segna tutte come lette';
+
+  @override
+  String adminAlertMessageCustom4(Object error) {
+    return 'Errore nel caricamento delle segnalazioni: $error';
+  }
+
+  @override
+  String adminAlertMessageCustom5(Object error) {
+    return 'Impossibile aprire la pagina: $error';
+  }
+
+  @override
+  String get administrationMessaggeCustom85 =>
+      'Menu amministrazione (smartphone)';
+
+  @override
+  String get administrationMessaggeCustom86 =>
+      'Nella home smartphone la voce va nel menu a scomparsa invece che nella griglia. Assegnala solo ai ruoli diversi da member.';
+
+  @override
+  String get appLockBiometricReason => 'Sblocca l\'app';
+
+  @override
+  String get appLockLogout => 'Esci dall\'account';
+
+  @override
+  String appLockMessage(int minutes) {
+    return 'Per sicurezza l\'app si è bloccata dopo $minutes minuti di inattività.';
+  }
+
+  @override
+  String get appLockOrPassword => 'oppure inserisci la password';
+
+  @override
+  String get appLockPasswordLabel => 'Password';
+
+  @override
+  String get appLockTitle => 'App bloccata';
+
+  @override
+  String get appLockUnlock => 'Sblocca';
+
+  @override
+  String get appLockUnlockBiometric => 'Sblocca con biometria';
+
+  @override
+  String appLockWarning(int seconds) {
+    return 'Nessuna attività: l\'app si bloccherà tra $seconds secondi';
+  }
+
+  @override
+  String get appLockWrongPassword => 'Password non corretta';
+
+  @override
+  String get biometricEnableFailed =>
+      'Verifica non riuscita: lo sblocco con biometria non è stato attivato';
+
+  @override
+  String get biometricEnableReason =>
+      'Conferma per attivare lo sblocco con biometria';
+
+  @override
+  String get biometricEnabledMessage => 'Sblocco con biometria attivato';
+
+  @override
+  String get biometricOfferEnable => 'Attiva';
+
+  @override
+  String get biometricOfferLater => 'Non ora';
+
+  @override
+  String biometricOfferMessage(int minutes) {
+    return 'Dopo $minutes minuti di inattività l\'app si blocca. Vuoi sbloccarla con il volto o l\'impronta (Face ID, Touch ID, Windows Hello) invece di reinserire la password?\n\nPuoi cambiare questa scelta in qualsiasi momento dalla pagina Account.';
+  }
+
+  @override
+  String get biometricOfferTitle => 'Sblocco più rapido';
+
+  @override
+  String get biometricSettingSubtitle =>
+      'Face ID, Touch ID, Windows Hello o impronta digitale';
+
+  @override
+  String get biometricSettingTitle => 'Sblocco con biometria';
+
+  @override
+  String get commonClearSearch => 'Cancella ricerca';
+
+  @override
+  String get deleteAccountMessageCustom1 => 'Elimina account';
+
+  @override
+  String get deleteAccountMessageCustom10 =>
+      'La richiesta arriva agli organizzatori, che eliminano l\'account entro 30 giorni. Dopo l\'invio verrai disconnesso dall\'app.';
+
+  @override
+  String get deleteAccountMessageCustom11 => 'Motivo (facoltativo)';
+
+  @override
+  String get deleteAccountMessageCustom12 => 'Password';
+
+  @override
+  String get deleteAccountMessageCustom13 =>
+      'Inserisci la tua password per confermare';
+
+  @override
+  String get deleteAccountMessageCustom14 => 'Invia richiesta di cancellazione';
+
+  @override
+  String get deleteAccountMessageCustom15 => 'Password non corretta';
+
+  @override
+  String get deleteAccountMessageCustom16 => 'Inserisci la password';
+
+  @override
+  String deleteAccountMessageCustom17(Object error) {
+    return 'Impossibile inviare la richiesta: $error';
+  }
+
+  @override
+  String get deleteAccountMessageCustom18 => 'Richiesta inviata';
+
+  @override
+  String get deleteAccountMessageCustom19 =>
+      'La tua richiesta di cancellazione è stata inviata agli organizzatori. L\'account verrà eliminato entro 30 giorni. Ora verrai disconnesso.';
+
+  @override
+  String get deleteAccountMessageCustom2 =>
+      'Puoi chiedere la cancellazione del tuo account e dei tuoi dati personali, come previsto dall\'art. 17 del Regolamento UE 2016/679 (GDPR, diritto alla cancellazione).';
+
+  @override
+  String get deleteAccountMessageCustom21 => 'Richieste di cancellazione';
+
+  @override
+  String get deleteAccountMessageCustom22 =>
+      'Richieste degli atleti di eliminare account e dati.';
+
+  @override
+  String get deleteAccountMessageCustom23 => 'Aperte';
+
+  @override
+  String get deleteAccountMessageCustom24 => 'Evase';
+
+  @override
+  String get deleteAccountMessageCustom25 => 'Tutte';
+
+  @override
+  String get deleteAccountMessageCustom26 => 'Nessuna richiesta';
+
+  @override
+  String deleteAccountMessageCustom27(Object date) {
+    return 'Richiesta del $date';
+  }
+
+  @override
+  String deleteAccountMessageCustom28(Object date) {
+    return 'Evasa il $date';
+  }
+
+  @override
+  String deleteAccountMessageCustom29(Object reason) {
+    return 'Motivo: $reason';
+  }
+
+  @override
+  String get deleteAccountMessageCustom3 => 'Cosa viene cancellato';
+
+  @override
+  String get deleteAccountMessageCustom30 => 'Elimina utente';
+
+  @override
+  String get deleteAccountMessageCustom31 => 'Utenti';
+
+  @override
+  String get deleteAccountMessageCustom32 => 'Segna come evasa';
+
+  @override
+  String get deleteAccountMessageCustom33 =>
+      'Segnare la richiesta come evasa? Fallo dopo aver eliminato l\'utente e i dati dell\'atleta: la richiesta sparirà dalla campanella.';
+
+  @override
+  String get deleteAccountMessageCustom34 => 'Nota (facoltativa)';
+
+  @override
+  String get deleteAccountMessageCustom36 => 'Richiesta segnata come evasa';
+
+  @override
+  String deleteAccountMessageCustom37(Object error) {
+    return 'Errore: $error';
+  }
+
+  @override
+  String get deleteAccountMessageCustom38 =>
+      'Richiesta di cancellazione account';
+
+  @override
+  String deleteAccountMessageCustom39(Object socio) {
+    return '$socio ha chiesto di eliminare il proprio account';
+  }
+
+  @override
+  String get deleteAccountMessageCustom4 =>
+      'Il tuo account dell\'app e l\'accesso con email e password';
+
+  @override
+  String get deleteAccountMessageCustom40 => 'Utente già eliminato';
+
+  @override
+  String get deleteAccountMessageCustom5 =>
+      'I dati anagrafici e di contatto e la foto profilo';
+
+  @override
+  String get deleteAccountMessageCustom6 =>
+      'Iscrizioni alle gare, risultati dei boulder e liberatorie firmate';
+
+  @override
+  String get deleteAccountMessageCustom7 => 'Cosa resta';
+
+  @override
+  String get deleteAccountMessageCustom8 =>
+      'Le classifiche già pubblicate delle gare concluse possono restare in forma anonima.';
+
+  @override
+  String get deleteAccountMessageCustom9 => 'Come funziona';
+
+  @override
+  String get deleteAllDataMessageCustom1 => 'Cancello tutti i dati';
+
+  @override
+  String get deleteAllDataMessageCustom2 =>
+      'Cancella anche tutti i dati dell\'atleta: iscrizioni alle gare, risultati, liberatorie firmate e foto.';
+
+  @override
+  String get deleteAllDataMessageCustom3 => 'Cancellare tutti i dati?';
+
+  @override
+  String get deleteAllDataMessageCustom4 =>
+      'Verranno cancellati in modo definitivo l\'utente e tutti i dati dell\'atleta, comprese iscrizioni, risultati, liberatorie e foto. L\'operazione non si può annullare.';
+
+  @override
+  String deleteAllDataMessageCustom5(Object files) {
+    return 'Utente e dati cancellati ($files file eliminati)';
+  }
+
+  @override
+  String deleteAllDataMessageCustom6(Object errors) {
+    return 'Utente e dati cancellati, ma alcuni file non sono stati eliminati: $errors';
+  }
+
+  @override
+  String get emailMessageCustom65 => 'Variabile';
+
+  @override
+  String get emailMessageCustom66 => 'Seleziona una variabile dal catalogo';
+
+  @override
+  String get emailMessageCustom67 =>
+      'Tutte le variabili del catalogo sono già nel template';
+
+  @override
+  String get emailMessageCustom68 =>
+      'Variabile non presente nel catalogo: non viene valorizzata automaticamente';
+
+  @override
+  String emailMessageCustom69(String error) {
+    return 'Errore nel caricamento del catalogo variabili: $error';
+  }
+
+  @override
+  String get emailMessageCustom70 =>
+      'Il valore lo fornisce la funzionalità che invia la mail';
+
+  @override
+  String get emailMessageCustom71 => 'Inserisci bottone';
+
+  @override
+  String get emailMessageCustom72 => 'Nuovo bottone';
+
+  @override
+  String get emailMessageCustom73 => 'Modifica bottone';
+
+  @override
+  String get emailMessageCustom74 => 'Testo del bottone';
+
+  @override
+  String get emailMessageCustom75 => 'Link da aprire al clic';
+
+  @override
+  String get emailMessageCustom76 =>
+      'Inserire un indirizzo completo che inizia con https://';
+
+  @override
+  String get emailMessageCustom77 => 'Colore';
+
+  @override
+  String get emailMessageCustom78 => 'Elimina bottone';
+
+  @override
+  String emailMessageCustom79(String links) {
+    return 'Link non ammessi: usa indirizzi https:// (o mailto: per le email). Da correggere: $links';
+  }
+
+  @override
+  String get emailMessageCustom80 => 'Campo obbligatorio';
+
+  @override
+  String get emailMessageCustom81 => 'Duplica da';
+
+  @override
+  String get emailMessageCustom82 => 'Template da duplicare';
+
+  @override
+  String get emailMessageCustom83 => 'Seleziona un template attivo';
+
+  @override
+  String get emailMessageCustom84 => 'Nessun template attivo disponibile';
+
+  @override
+  String get emailMessageCustom85 => 'Cerca';
+
+  @override
+  String get emailMessageCustom86 => 'Elimina';
+
+  @override
+  String get emailMessageCustom87 => 'Elimina bozza';
+
+  @override
+  String emailMessageCustom88(String code, String language, String version) {
+    return 'Eliminare definitivamente la bozza $code · $language · v$version? L\'operazione non si può annullare.';
+  }
+
+  @override
+  String get emailMessageCustom89 => 'Sì, elimina';
+
+  @override
+  String get emailMessageCustom90 => 'Bozza eliminata.';
+
+  @override
+  String get emailMessageCustom91 =>
+      'Si possono eliminare solo le bozze mai pubblicate';
+
+  @override
+  String get emailMessageCustom92 =>
+      'Il template ha altre versioni: non si può eliminare';
+
+  @override
+  String emailMessageCustom93(String references) {
+    return 'Template in uso, non si può eliminare: $references';
+  }
+
+  @override
+  String get helpGuideOpenError => 'Impossibile aprire la guida';
+
+  @override
+  String get helpGuideTooltip => 'Guida';
+
+  @override
+  String get memberAccountMessageCustom1 => 'Account';
+
+  @override
+  String get memberAccountMessageCustom2 => 'Cambia password';
+
+  @override
+  String get memberAccountMessageCustom3 => 'Informativa privacy';
+
+  @override
+  String get memberAccountMessageCustom4 => 'Informazioni';
+
+  @override
+  String memberAccountMessageCustom5(Object version) {
+    return 'Versione $version';
+  }
+
+  @override
+  String get memberAccountMessageCustom6 => 'Sviluppatori';
+
+  @override
+  String get memberAccountMessageCustom7 => 'Supporto';
+
+  @override
+  String get memberAdmNotifMessageCustom10 =>
+      'Testo notifica in inglese (facoltativo)';
+
+  @override
+  String get memberAdmNotifMessageCustom11 =>
+      'Se lasci vuoto il testo inglese, i dispositivi in inglese riceveranno il testo italiano.';
+
+  @override
+  String get memberAdmNotifMessageCustom13 => 'Invia notifica';
+
+  @override
+  String memberAdmNotifMessageCustom15(Object sent) {
+    return 'Notifica inviata a $sent dispositivi';
+  }
+
+  @override
+  String get memberAdmNotifMessageCustom9 => 'Testo notifica in italiano';
+
+  @override
+  String get memberAppUpdateAction => 'Aggiorna';
+
+  @override
+  String get memberAppUpdateAvailable =>
+      'È disponibile una nuova versione dell\'app';
+
+  @override
+  String get memberForgotPasswordButton => 'Password dimenticata?';
+
+  @override
+  String get memberForgotPasswordConfirm => 'Invia';
+
+  @override
+  String get memberForgotPasswordError =>
+      'Non è stato possibile completare la richiesta, riprova più tardi';
+
+  @override
+  String get memberForgotPasswordInvalidEmail =>
+      'Inserisci un indirizzo email valido';
+
+  @override
+  String get memberForgotPasswordMessage =>
+      'Riceverai una mail con la password provvisoria';
+
+  @override
+  String get memberForgotPasswordSent =>
+      'Se l\'indirizzo è registrato riceverai a breve una mail con la password provvisoria: al primo accesso ti verrà chiesto di cambiarla.';
+
+  @override
+  String get memberForgotPasswordTitle => 'Password dimenticata';
+
+  @override
+  String get memberInstallBannerText =>
+      'Installa Boulder Competition sul telefono: si apre come un\'app e puoi ricevere le notifiche delle gare.';
+
+  @override
+  String get memberInstallButton => 'Installa';
+
+  @override
+  String get memberInstallHowTo => 'Come fare';
+
+  @override
+  String get memberInstallIosOk => 'Ho capito';
+
+  @override
+  String get memberInstallIosStep1 =>
+      'Tocca il pulsante Condividi del browser (il quadrato con la freccia verso l\'alto).';
+
+  @override
+  String get memberInstallIosStep2 =>
+      'Scorri e scegli \"Aggiungi alla schermata Home\", poi conferma con \"Aggiungi\".';
+
+  @override
+  String get memberInstallIosStep3 =>
+      'Apri Boulder Competition dall\'icona sulla Home e accedi: da lì potrai attivare le notifiche.';
+
+  @override
+  String get memberInstallIosTitle => 'Aggiungi alla schermata Home';
+
+  @override
+  String get memberInstallLater => 'Non ora';
+
+  @override
+  String get memberMessageCustom10 => 'Buon pomeriggio';
+
+  @override
+  String get memberMessageCustom11 => 'Buonasera';
+
+  @override
+  String get memberMessageCustom3 => 'Esci';
+
+  @override
+  String get memberMessageCustom4 =>
+      'Nessuna voce di menu è disponibile per il tuo profilo. Contatta gli organizzatori.';
+
+  @override
+  String memberMessageCustom49(Object error) {
+    return 'Notifiche push non disponibili: $error';
+  }
+
+  @override
+  String get memberMessageCustom50 => 'Cambia foto profilo';
+
+  @override
+  String get memberMessageCustom51 => 'Scegli dalla galleria';
+
+  @override
+  String get memberMessageCustom52 => 'Scatta una foto';
+
+  @override
+  String get memberMessageCustom53 => 'Carica un file JPEG';
+
+  @override
+  String get memberMessageCustom54 => 'Foto profilo aggiornata';
+
+  @override
+  String memberMessageCustom55(Object error) {
+    return 'Errore durante l\'aggiornamento della foto: $error';
+  }
+
+  @override
+  String get memberMessageCustom56 =>
+      'Immagine non valida o in formato non supportato';
+
+  @override
+  String get memberMessageCustom57 => 'Amministrazione';
+
+  @override
+  String get memberMessageCustom9 => 'Buongiorno';
+
+  @override
+  String get memberPhotoCheckMessageCustom1 => 'Foto da verificare';
+
+  @override
+  String get memberPhotoCheckMessageCustom2 =>
+      'La foto verrà caricata, ma potrebbe non essere adatta come foto profilo:';
+
+  @override
+  String get memberPhotoCheckMessageCustom3 =>
+      'non è stato riconosciuto un viso';
+
+  @override
+  String get memberPhotoCheckMessageCustom4 => 'nella foto ci sono più persone';
+
+  @override
+  String get memberPhotoCheckMessageCustom5 =>
+      'il viso è troppo piccolo: avvicinati o ritaglia la foto';
+
+  @override
+  String get memberPhotoCheckMessageCustom6 => 'il viso non è frontale';
+
+  @override
+  String get memberPhotoCheckMessageCustom7 => 'gli occhi sembrano chiusi';
+
+  @override
+  String get memberPhotoCheckMessageCustom8 =>
+      'Potrai sostituirla in qualsiasi momento dal menu Account.';
+
+  @override
+  String get memberPushWebEnableAction => 'Attiva';
+
+  @override
+  String get memberPushWebEnablePrompt =>
+      'Vuoi ricevere le notifiche del club su questo browser?';
+
+  @override
+  String get menuFilterMessageCustom1 => 'Tutti';
+
+  @override
+  String get menuFilterMessageCustom2 => 'Desktop';
+
+  @override
+  String get menuFilterMessageCustom3 => 'Mobile';
+
+  @override
+  String get menuFilterMessageCustom4 => 'Mobile Amm';
+
+  @override
+  String get menuFilterMessageCustom5 => 'Nessuna voce per questo filtro';
+
+  @override
+  String get notifSendMessageCustom1 => 'Notifiche agli atleti';
+
+  @override
+  String get notifSendMessageCustom2 =>
+      'Il titolo della notifica sarà il nome della società. La ricevono solo gli atleti selezionati che hanno installato l\'app e attivato le notifiche.';
+
+  @override
+  String notifSendMessageCustom3(Object min) {
+    return 'Scrivi almeno $min caratteri';
+  }
+
+  @override
+  String get notifSendMessageCustom4 => 'Seleziona almeno un atleta';
+
+  @override
+  String notifSendMessageCustom5(Object count) {
+    return 'La notifica sarà inviata a $count atleti selezionati.';
+  }
+
+  @override
+  String notifSendMessageCustom6(Object count) {
+    return '$count di questi non hanno l\'app o non hanno attivato le notifiche e non la riceveranno:';
+  }
+
+  @override
+  String get notifSendMessageCustom7 =>
+      'Nessuno degli atleti selezionati ha l\'app con le notifiche attive: la notifica non può essere consegnata.';
+
+  @override
+  String get notifSendMessageCustom8 => 'Nessun atleta';
+
+  @override
+  String notifSendMessageCustom9(Object sent, Object count) {
+    return 'Notifica inviata a $sent dispositivi. $count atleti senza app non l\'hanno ricevuta.';
+  }
+
+  @override
+  String get notificheMessageCustom1 => 'Notifiche';
+
+  @override
+  String get notificheMessageCustom10 => 'Codice';
+
+  @override
+  String get notificheMessageCustom11 => 'Es. EVENTO_NUOVO';
+
+  @override
+  String get notificheMessageCustom12 => 'Il codice non può contenere spazi';
+
+  @override
+  String get notificheMessageCustom13 => 'Testo notifica';
+
+  @override
+  String get notificheMessageCustom14 => 'Notifica aggiornata';
+
+  @override
+  String get notificheMessageCustom15 => 'Notifica creata';
+
+  @override
+  String get notificheMessageCustom16 => 'Traduzioni notifica';
+
+  @override
+  String get notificheMessageCustom17 =>
+      'Nessuna traduzione configurata (viene usato il testo predefinito)';
+
+  @override
+  String notificheMessageCustom18(Object notifica) {
+    return 'Testo predefinito (fallback): \"$notifica\"';
+  }
+
+  @override
+  String get notificheMessageCustom19 => 'Testo tradotto';
+
+  @override
+  String get notificheMessageCustom2 => 'Testi parametrizzati delle notifiche';
+
+  @override
+  String notificheMessageCustom20(Object notifica) {
+    return 'Se non inserisci la traduzione per questa lingua, verrà usato il testo predefinito: \"$notifica\"';
+  }
+
+  @override
+  String get notificheMessageCustom3 => 'Nessuna notifica configurata';
+
+  @override
+  String get notificheMessageCustom4 => 'Nuova Notifica';
+
+  @override
+  String get notificheMessageCustom5 => 'Elimina notifica';
+
+  @override
+  String notificheMessageCustom6(Object codice) {
+    return 'Vuoi eliminare \"$codice\"?\nLe traduzioni verranno eliminate a cascata.';
+  }
+
+  @override
+  String get notificheMessageCustom7 => 'Notifica eliminata';
+
+  @override
+  String get notificheMessageCustom8 => 'Modifica Notifica';
+
+  @override
+  String get notificheMessageCustom9 => 'Configurazione testo della notifica';
+
+  @override
+  String get parametriDocMessageCustom1 => 'Nuovo documento';
+
+  @override
+  String get parametriDocMessageCustom10 => 'Azioni';
+
+  @override
+  String get parametriDocMessageCustom11 => 'Modifica';
+
+  @override
+  String get parametriDocMessageCustom12 => 'Elimina configurazione';
+
+  @override
+  String parametriDocMessageCustom13(String template, String funzione) {
+    return 'Eliminare il documento $template dalla funzionalità $funzione?';
+  }
+
+  @override
+  String parametriDocMessageCustom14(String error) {
+    return 'Errore nel caricamento dei documenti configurati: $error';
+  }
+
+  @override
+  String parametriDocMessageCustom15(String error) {
+    return 'Errore durante l\'eliminazione: $error';
+  }
+
+  @override
+  String get parametriDocMessageCustom16 => 'Nuovo documento per funzionalità';
+
+  @override
+  String get parametriDocMessageCustom17 =>
+      'Modifica documento per funzionalità';
+
+  @override
+  String get parametriDocMessageCustom18 => 'Salva';
+
+  @override
+  String get parametriDocMessageCustom19 => 'Salvataggio...';
+
+  @override
+  String get parametriDocMessageCustom2 => 'Nessun documento configurato';
+
+  @override
+  String get parametriDocMessageCustom20 => 'Campo obbligatorio';
+
+  @override
+  String get parametriDocMessageCustom21 =>
+      'Nome della pagina Dart o della funzione Supabase (es. registration_form.new)';
+
+  @override
+  String get parametriDocMessageCustom22 =>
+      'Formato non valido: usa lettere minuscole, numeri, \'_\', \'.\' o \'-\'';
+
+  @override
+  String get parametriDocMessageCustom23 => 'Seleziona il template';
+
+  @override
+  String get parametriDocMessageCustom24 =>
+      'Nessun template attivo con una versione pubblicata';
+
+  @override
+  String get parametriDocMessageCustom25 =>
+      'Genera il PDF dal template pubblicato';
+
+  @override
+  String get parametriDocMessageCustom26 =>
+      'Allega il PDF alla mail inviata dalla funzionalità';
+
+  @override
+  String get parametriDocMessageCustom27 =>
+      'Carica il PDF nell\'archivio documenti della funzionalità';
+
+  @override
+  String get parametriDocMessageCustom28 => 'Note';
+
+  @override
+  String get parametriDocMessageCustom29 => 'Configurazione salvata';
+
+  @override
+  String get parametriDocMessageCustom3 => 'Funzionalità';
+
+  @override
+  String parametriDocMessageCustom30(String error) {
+    return 'Errore durante il salvataggio: $error';
+  }
+
+  @override
+  String get parametriDocMessageCustom31 =>
+      'Questo template è già configurato per la funzionalità indicata';
+
+  @override
+  String get parametriDocMessageCustom32 => 'Configurazione non trovata';
+
+  @override
+  String get parametriDocMessageCustom38 =>
+      'Inserire un numero intero non negativo';
+
+  @override
+  String get parametriDocMessageCustom39 =>
+      'Se disattivato il documento non viene prodotto';
+
+  @override
+  String get parametriDocMessageCustom4 => 'Template documento';
+
+  @override
+  String parametriDocMessageCustom40(String error) {
+    return 'Errore nel caricamento dei template: $error';
+  }
+
+  @override
+  String get parametriDocMessageCustom43 =>
+      'Questa funzionalità non carica documenti in archivio';
+
+  @override
+  String get parametriDocMessageCustom44 => 'Nuovo utente (sicurezza)';
+
+  @override
+  String get parametriDocMessageCustom49 => 'Password dimenticata (app atleti)';
+
+  @override
+  String get parametriDocMessageCustom5 => 'Crea';
+
+  @override
+  String get parametriDocMessageCustom6 => 'Allega alla mail';
+
+  @override
+  String get parametriDocMessageCustom7 => 'Carica in archivio';
+
+  @override
+  String get parametriDocMessageCustom8 => 'Ordine';
+
+  @override
+  String get parametriDocMessageCustom9 => 'Attivo';
+
+  @override
+  String get parametriMailMessageCustom1 => 'Nuova mail';
+
+  @override
+  String get parametriMailMessageCustom10 => 'Elimina configurazione';
+
+  @override
+  String parametriMailMessageCustom11(String template, String funzione) {
+    return 'Eliminare la mail $template dalla funzionalità $funzione?';
+  }
+
+  @override
+  String parametriMailMessageCustom12(String error) {
+    return 'Errore nel caricamento delle mail configurate: $error';
+  }
+
+  @override
+  String parametriMailMessageCustom13(String error) {
+    return 'Errore durante l\'eliminazione: $error';
+  }
+
+  @override
+  String get parametriMailMessageCustom14 => 'Nuova mail per funzionalità';
+
+  @override
+  String get parametriMailMessageCustom15 => 'Modifica mail per funzionalità';
+
+  @override
+  String get parametriMailMessageCustom16 => 'Salva';
+
+  @override
+  String get parametriMailMessageCustom17 => 'Salvataggio...';
+
+  @override
+  String get parametriMailMessageCustom18 => 'Campo obbligatorio';
+
+  @override
+  String get parametriMailMessageCustom19 => 'Seleziona il template mail';
+
+  @override
+  String get parametriMailMessageCustom2 => 'Nessuna mail configurata';
+
+  @override
+  String get parametriMailMessageCustom20 => 'Nessun template mail disponibile';
+
+  @override
+  String get parametriMailMessageCustom21 =>
+      'La mail viene inviata automaticamente dalla funzionalità, con in allegato i documenti configurati con \"Allega alla mail\"';
+
+  @override
+  String get parametriMailMessageCustom22 =>
+      'Se disattivato la mail non viene considerata';
+
+  @override
+  String get parametriMailMessageCustom23 => 'Note';
+
+  @override
+  String get parametriMailMessageCustom24 => 'Configurazione salvata';
+
+  @override
+  String parametriMailMessageCustom25(String error) {
+    return 'Errore durante il salvataggio: $error';
+  }
+
+  @override
+  String get parametriMailMessageCustom26 =>
+      'Questo template mail è già configurato per la funzionalità indicata';
+
+  @override
+  String get parametriMailMessageCustom27 => 'Configurazione non trovata';
+
+  @override
+  String get parametriMailMessageCustom28 =>
+      'Inserire un numero intero non negativo';
+
+  @override
+  String parametriMailMessageCustom29(String error) {
+    return 'Errore nel caricamento dei template mail: $error';
+  }
+
+  @override
+  String get parametriMailMessageCustom3 => 'Funzionalità';
+
+  @override
+  String get parametriMailMessageCustom32 => 'non attivo';
+
+  @override
+  String get parametriMailMessageCustom4 => 'Template mail';
+
+  @override
+  String get parametriMailMessageCustom5 => 'Invia mail';
+
+  @override
+  String get parametriMailMessageCustom6 => 'Ordine';
+
+  @override
+  String get parametriMailMessageCustom7 => 'Attivo';
+
+  @override
+  String get parametriMailMessageCustom8 => 'Azioni';
+
+  @override
+  String get parametriMailMessageCustom9 => 'Modifica';
+
+  @override
+  String get parametriMessageCustom1 => 'Parametri team';
+
+  @override
+  String get parametriMessageCustom10 => 'Campo obbligatorio';
+
+  @override
+  String get parametriMessageCustom12 => 'Parametri salvati con successo';
+
+  @override
+  String get parametriMessageCustom13 =>
+      'Errore durante il salvataggio dei parametri';
+
+  @override
+  String get parametriMessageCustom14 =>
+      'Errore durante il caricamento dei parametri';
+
+  @override
+  String get parametriMessageCustom15 => 'Parametri team non trovati';
+
+  @override
+  String get parametriMessageCustom19 => 'Generali';
+
+  @override
+  String get parametriMessageCustom2 => 'Denominazione';
+
+  @override
+  String get parametriMessageCustom20 => 'Documenti';
+
+  @override
+  String get parametriMessageCustom21 => 'Mail';
+
+  @override
+  String get parametriMessageCustom23 => 'Mittente delle mail';
+
+  @override
+  String get parametriMessageCustom25 => 'Logo team';
+
+  @override
+  String get parametriMessageCustom26 => 'Carica immagine';
+
+  @override
+  String get parametriMessageCustom27 =>
+      'Formato non valido: usa JPEG, GIF, PNG o WEBP';
+
+  @override
+  String parametriMessageCustom28(String mb) {
+    return 'Immagine troppo grande (massimo $mb MB)';
+  }
+
+  @override
+  String parametriMessageCustom29(String error) {
+    return 'Errore nel caricamento del logo: $error';
+  }
+
+  @override
+  String get parametriMessageCustom30 => 'Nessun logo caricato';
+
+  @override
+  String get parametriMessageCustom31 => 'Tema predefinito';
+
+  @override
+  String get parametriMessageCustom32 =>
+      'Vale per tutti gli utenti; ognuno può cambiarlo per sé dal menu Tema';
+
+  @override
+  String get parametriMessageCustom33 => 'Rimuovi logo';
+
+  @override
+  String get parametriMessageCustom34 => 'Attivo notifiche';
+
+  @override
+  String get parametriMessageCustom35 => 'Codice notifica attivazione';
+
+  @override
+  String get parametriMessageCustom36 => 'Codice notifica disattivazione';
+
+  @override
+  String get parametriMessageCustom37 => 'Invio notifica';
+
+  @override
+  String get parametriMessageCustom39 => 'Non inviare';
+
+  @override
+  String get parametriMessageCustom40 => 'Invia notifica';
+
+  @override
+  String parametriMessageCustom41(Object codice, Object sent) {
+    return 'Notifica \"$codice\" inviata a $sent dispositivi';
+  }
+
+  @override
+  String parametriMessageCustom42(Object error) {
+    return 'Errore durante l\'invio della notifica: $error';
+  }
+
+  @override
+  String parametriMessageCustom43(Object error) {
+    return 'Impossibile contare gli atleti: $error';
+  }
+
+  @override
+  String get parametriMessageCustom9 => 'Salva';
+
+  @override
+  String get passwordVisibilityHide => 'Nascondi password';
+
+  @override
+  String get passwordVisibilityShow => 'Mostra password';
+
+  @override
+  String get pdfMessageCustom1 => 'Genera PDF';
+
+  @override
+  String get pdfMessageCustom10 => 'Nessun dato';
+
+  @override
+  String get pdfMessageCustom11 =>
+      'Dati non ancora disponibili, riprova tra un momento';
+
+  @override
+  String get pdfMessageCustom2 => 'Scarica PDF';
+
+  @override
+  String get pdfMessageCustom3 => 'Salva il PDF';
+
+  @override
+  String get pdfMessageCustom4 => 'PDF salvato';
+
+  @override
+  String pdfMessageCustom5(Object error) {
+    return 'Impossibile salvare il PDF: $error';
+  }
+
+  @override
+  String pdfMessageCustom6(Object error) {
+    return 'Impossibile creare il PDF: $error';
+  }
+
+  @override
+  String pdfMessageCustom7(Object page, Object pages) {
+    return 'Pagina $page di $pages';
+  }
+
+  @override
+  String pdfMessageCustom8(Object date) {
+    return 'Generato il $date';
+  }
+
+  @override
+  String pdfMessageCustom9(Object filter) {
+    return 'Filtro: $filter';
+  }
+
+  @override
+  String get photoCropMessageCustom1 => 'Centra il viso';
+
+  @override
+  String get photoCropMessageCustom2 =>
+      'Sposta e ridimensiona il cerchio in modo che contenga il viso: è la parte della foto che si vedrà nell\'app. La foto intera resta salvata.';
+
+  @override
+  String get photoCropMessageCustom3 => 'Conferma';
+
+  @override
+  String get privacyPdfMessageCustom1 => 'Informativa privacy (PDF)';
+
+  @override
+  String get privacyPdfMessageCustom10 => 'Informativa privacy rimossa';
+
+  @override
+  String privacyPdfMessageCustom11(Object error) {
+    return 'Errore: $error';
+  }
+
+  @override
+  String get privacyPdfMessageCustom12 =>
+      'Rimuovere l\'informativa privacy? L\'app atleti tornerà a mostrare quella generica.';
+
+  @override
+  String get privacyPdfMessageCustom13 =>
+      'Il PDF si salva subito, senza premere Salva.';
+
+  @override
+  String get privacyPdfMessageCustom2 =>
+      'Nessun PDF caricato: l\'app atleti apre l\'informativa generica.';
+
+  @override
+  String get privacyPdfMessageCustom3 =>
+      'PDF caricato: l\'app atleti apre questo documento.';
+
+  @override
+  String get privacyPdfMessageCustom4 => 'Carica PDF';
+
+  @override
+  String get privacyPdfMessageCustom5 => 'Apri';
+
+  @override
+  String get privacyPdfMessageCustom6 => 'Rimuovi PDF';
+
+  @override
+  String get privacyPdfMessageCustom7 =>
+      'File non valido: scegli un documento PDF.';
+
+  @override
+  String privacyPdfMessageCustom8(Object max) {
+    return 'Il PDF supera la dimensione massima di $max MB.';
+  }
+
+  @override
+  String get privacyPdfMessageCustom9 => 'Informativa privacy caricata';
+
+  @override
+  String get profilePhotoMessageCustom1 => 'Scarica foto';
+
+  @override
+  String get profilePhotoMessageCustom2 => 'Foto salvata';
+
+  @override
+  String profilePhotoMessageCustom3(Object error) {
+    return 'Errore durante il salvataggio della foto: $error';
+  }
+
+  @override
+  String get profilePhotoMessageCustom4 => 'Salva la foto';
+
+  @override
+  String get pushLinkMessageCustom1 => 'Apri';
+
+  @override
+  String get registrationBatchMessageCustom23 => 'Riprova';
+
+  @override
+  String get registrationBatchMessageCustom3 => 'Cerca per cognome o nome';
+
+  @override
+  String registrationBatchMessageCustom5(String selected, String total) {
+    return 'Selezionati: $selected di $total';
+  }
+
+  @override
+  String get securityLogMessageCustom1 => 'Log / trace';
+
+  @override
+  String get securityLogMessageCustom10 => 'Tutte';
+
+  @override
+  String get securityLogMessageCustom11 => 'Inserimento';
+
+  @override
+  String get securityLogMessageCustom12 => 'Modifica';
+
+  @override
+  String get securityLogMessageCustom13 => 'Cancellazione';
+
+  @override
+  String get securityLogMessageCustom14 => 'Cerca per descrizione';
+
+  @override
+  String get securityLogMessageCustom15 => 'Reimposta filtri';
+
+  @override
+  String get securityLogMessageCustom16 => 'Nessuna operazione trovata';
+
+  @override
+  String securityLogMessageCustom17(String error) {
+    return 'Errore nel caricamento: $error';
+  }
+
+  @override
+  String get securityLogMessageCustom18 => 'Carica altri';
+
+  @override
+  String get securityLogMessageCustom19 => 'Data/ora';
+
+  @override
+  String get securityLogMessageCustom2 =>
+      'Operazioni eseguite sul database: chi, cosa e quando';
+
+  @override
+  String get securityLogMessageCustom20 => 'Riferimento';
+
+  @override
+  String get securityLogMessageCustom21 => 'Campi modificati';
+
+  @override
+  String get securityLogMessageCustom22 => 'Dettaglio';
+
+  @override
+  String get securityLogMessageCustom23 => 'Campo';
+
+  @override
+  String get securityLogMessageCustom24 => 'Prima';
+
+  @override
+  String get securityLogMessageCustom25 => 'Dopo';
+
+  @override
+  String get securityLogMessageCustom26 => 'Valore';
+
+  @override
+  String get securityLogMessageCustom27 => 'Ruoli';
+
+  @override
+  String get securityLogMessageCustom28 => 'Provenienza';
+
+  @override
+  String get securityLogMessageCustom29 => 'Indirizzo IP';
+
+  @override
+  String get securityLogMessageCustom3 => 'Dal';
+
+  @override
+  String get securityLogMessageCustom30 => 'Dispositivo';
+
+  @override
+  String get securityLogMessageCustom31 => 'Transazione';
+
+  @override
+  String get securityLogMessageCustom32 => 'Record';
+
+  @override
+  String get securityLogMessageCustom33 => 'Stessa transazione';
+
+  @override
+  String securityLogMessageCustom34(String tx) {
+    return 'Transazione $tx';
+  }
+
+  @override
+  String get securityLogMessageCustom35 => 'Chiudi';
+
+  @override
+  String get securityLogMessageCustom36 => 'App';
+
+  @override
+  String get securityLogMessageCustom37 => 'Servizio';
+
+  @override
+  String get securityLogMessageCustom38 => 'Anonimo';
+
+  @override
+  String get securityLogMessageCustom39 => 'SQL / Dashboard';
+
+  @override
+  String get securityLogMessageCustom4 => 'Al';
+
+  @override
+  String get securityLogMessageCustom40 =>
+      'La data iniziale non può essere successiva a quella finale';
+
+  @override
+  String securityLogMessageCustom41(int count) {
+    return '$count operazioni';
+  }
+
+  @override
+  String get securityLogMessageCustom42 => 'Sistema';
+
+  @override
+  String get securityLogMessageCustom43 => 'Cerca per cognome e nome';
+
+  @override
+  String get securityLogMessageCustom44 => 'Operazione';
+
+  @override
+  String get securityLogMessageCustom45 => 'Chi ha modificato cosa e quando';
+
+  @override
+  String get securityLogMessageCustom46 => 'Esporta Excel';
+
+  @override
+  String get securityLogMessageCustom47 => 'Operazioni';
+
+  @override
+  String get securityLogMessageCustom48 => 'Dettaglio campi';
+
+  @override
+  String get securityLogMessageCustom49 => 'Filtri';
+
+  @override
+  String get securityLogMessageCustom5 => 'Utente';
+
+  @override
+  String get securityLogMessageCustom50 => 'Filtro';
+
+  @override
+  String get securityLogMessageCustom52 => 'Ruolo database';
+
+  @override
+  String get securityLogMessageCustom54 => 'ID log';
+
+  @override
+  String get securityLogMessageCustom55 => 'Periodo';
+
+  @override
+  String get securityLogMessageCustom56 => 'Righe esportate';
+
+  @override
+  String get securityLogMessageCustom57 => 'Esportato il';
+
+  @override
+  String get securityLogMessageCustom58 => 'Salva il file Excel';
+
+  @override
+  String securityLogMessageCustom59(int count) {
+    return 'Esportate $count operazioni';
+  }
+
+  @override
+  String get securityLogMessageCustom6 => 'Atleta';
+
+  @override
+  String securityLogMessageCustom60(String error) {
+    return 'Esportazione non riuscita: $error';
+  }
+
+  @override
+  String securityLogMessageCustom61(String max) {
+    return 'Superato il limite di $max righe: sono state esportate le più recenti. Restringi i filtri per esportare tutto.';
+  }
+
+  @override
+  String get securityLogMessageCustom7 => 'Gara';
+
+  @override
+  String get securityLogMessageCustom8 => 'Tabella';
+
+  @override
+  String get securityLogMessageCustom9 => 'Tutte le tabelle';
+
+  @override
+  String get securityMessageCustom1 => 'Template Doc';
+
+  @override
+  String get securityMessageCustom2 =>
+      'Gestisci i template delle liberatorie e degli altri documenti.';
+
+  @override
+  String get sociMessageCustom184 => 'Seleziona tutti';
+
+  @override
+  String get sociMessageCustom185 => 'Deseleziona tutti';
+
+  @override
+  String get sociMessageCustom21 => 'Errore nel caricamento degli atleti';
+
+  @override
+  String get templateDocMessageCustom1 => 'Template documenti';
+
+  @override
+  String get templateDocMessageCustom10 => 'Liberatoria';
+
+  @override
+  String get templateDocMessageCustom11 => 'Privacy';
+
+  @override
+  String get templateDocMessageCustom12 => 'Altro';
+
+  @override
+  String get templateDocMessageCustom13 => 'Versione';
+
+  @override
+  String get templateDocMessageCustom15 => 'Bozza';
+
+  @override
+  String get templateDocMessageCustom16 => 'Pubblicato';
+
+  @override
+  String get templateDocMessageCustom17 => 'Archiviato';
+
+  @override
+  String get templateDocMessageCustom18 => 'Attivo';
+
+  @override
+  String get templateDocMessageCustom19 => 'Nessun template trovato';
+
+  @override
+  String get templateDocMessageCustom2 => 'Liberatorie e altri documenti';
+
+  @override
+  String get templateDocMessageCustom20 =>
+      'Non hai i permessi per gestire i template documenti';
+
+  @override
+  String templateDocMessageCustom21(String codice) {
+    return 'Eliminare il template $codice e tutte le sue versioni?';
+  }
+
+  @override
+  String get templateDocMessageCustom22 => 'Template eliminato';
+
+  @override
+  String get templateDocMessageCustom23 => 'Campo obbligatorio';
+
+  @override
+  String get templateDocMessageCustom24 =>
+      'Usa solo lettere maiuscole, numeri e underscore (es. LIBERATORIA_SOCI)';
+
+  @override
+  String get templateDocMessageCustom25 =>
+      'Esiste già un template con questo codice';
+
+  @override
+  String get templateDocMessageCustom26 =>
+      'Il testo del documento è obbligatorio';
+
+  @override
+  String get templateDocMessageCustom27 => 'Variabili non riconosciute:';
+
+  @override
+  String get templateDocMessageCustom28 => 'Loghi';
+
+  @override
+  String get templateDocMessageCustom29 => 'Aggiungi logo';
+
+  @override
+  String get templateDocMessageCustom3 => 'Nuovo template';
+
+  @override
+  String templateDocMessageCustom30(int max) {
+    return 'Massimo $max loghi';
+  }
+
+  @override
+  String get templateDocMessageCustom31 => 'Il logo supera 1 MB';
+
+  @override
+  String get templateDocMessageCustom32 => 'Formato non valido: usa PNG o JPG';
+
+  @override
+  String get templateDocMessageCustom33 => 'Testo del documento';
+
+  @override
+  String get templateDocMessageCustom34 => 'Importa da .txt';
+
+  @override
+  String get templateDocMessageCustom35 => 'Anteprima PDF';
+
+  @override
+  String get templateDocMessageCustom36 => 'Salva bozza';
+
+  @override
+  String get templateDocMessageCustom37 => 'Salva e pubblica';
+
+  @override
+  String get templateDocMessageCustom38 => 'Bozza salvata';
+
+  @override
+  String get templateDocMessageCustom39 => 'Template pubblicato';
+
+  @override
+  String get templateDocMessageCustom4 => 'Modifica template';
+
+  @override
+  String get templateDocMessageCustom40 => 'Storico versioni';
+
+  @override
+  String get templateDocMessageCustom41 => 'Carica nell\'editor';
+
+  @override
+  String templateDocMessageCustom42(int versione) {
+    return 'Versione $versione caricata nell\'editor: salvando verrà creata una nuova versione';
+  }
+
+  @override
+  String get templateDocMessageCustom43 => 'Titolo';
+
+  @override
+  String get templateDocMessageCustom44 => 'Sottotitolo';
+
+  @override
+  String get templateDocMessageCustom45 => 'Grassetto';
+
+  @override
+  String get templateDocMessageCustom46 => 'Elenco puntato';
+
+  @override
+  String get templateDocMessageCustom47 =>
+      'Variabili disponibili (tocca per inserire)';
+
+  @override
+  String get templateDocMessageCustom48 => 'Sposta a sinistra';
+
+  @override
+  String get templateDocMessageCustom49 => 'Sposta a destra';
+
+  @override
+  String get templateDocMessageCustom5 => 'Cerca per codice o descrizione';
+
+  @override
+  String get templateDocMessageCustom50 => 'Rimuovi logo';
+
+  @override
+  String get templateDocMessageCustom51 => 'Elimina';
+
+  @override
+  String get templateDocMessageCustom52 => 'Modifica';
+
+  @override
+  String get templateDocMessageCustom53 =>
+      'Formattazione: # Titolo, ## Sottotitolo, **grassetto**, ++sottolineato++, colore (pulsante colore testo), - elenco. Variabili: <<variabile>> (larghezza libera) oppure <<variabile:30>> (larghezza fissa di 30 caratteri, il valore troppo lungo viene troncato). Nuova pagina: [pagina] da solo su una riga.';
+
+  @override
+  String get templateDocMessageCustom54 => 'Errore';
+
+  @override
+  String get templateDocMessageCustom55 => 'Versione pubblicata';
+
+  @override
+  String get templateDocMessageCustom56 => 'Nessuna';
+
+  @override
+  String get templateDocMessageCustom57 => 'Chiudi';
+
+  @override
+  String get templateDocMessageCustom58 => 'Annulla';
+
+  @override
+  String get templateDocMessageCustom6 => 'Tutti i tipi';
+
+  @override
+  String get templateDocMessageCustom60 => 'Duplica';
+
+  @override
+  String get templateDocMessageCustom61 => 'Duplica template';
+
+  @override
+  String get templateDocMessageCustom62 => 'Template da copiare';
+
+  @override
+  String get templateDocMessageCustom63 => 'Crea in bozza';
+
+  @override
+  String get templateDocMessageCustom64 => 'Template duplicato in bozza';
+
+  @override
+  String get templateDocMessageCustom65 => 'Nessun template attivo';
+
+  @override
+  String get templateDocMessageCustom7 => 'Codice';
+
+  @override
+  String get templateDocMessageCustom8 => 'Descrizione';
+
+  @override
+  String get templateDocMessageCustom9 => 'Tipo';
+
+  @override
+  String get testEnvironmentMessage1 => 'Ambiente di test';
+
+  @override
+  String get themeMessageCustom1 => 'Tema';
+
+  @override
+  String themeMessageCustom2(String tema) {
+    return 'Predefinito del team ($tema)';
+  }
+
+  @override
+  String get themeMessageCustom3 => 'Chiaro';
+
+  @override
+  String get themeMessageCustom4 => 'Scuro';
+
+  @override
+  String get themeMessageCustom5 => 'Come il sistema';
+
+  @override
+  String get shellNavDashboard => 'Dashboard';
+
+  @override
+  String get shellNavCompetitions => 'Gare';
+
+  @override
+  String get shellNavRankings => 'Classifiche';
+
+  @override
+  String get shellNavCheckin => 'Check-in';
+
+  @override
+  String get adminAlertBoulderRegistrationTitle =>
+      'Nuova iscrizione a una gara';
+
+  @override
+  String get adminAlertBoulderRegistrationDeletedTitle =>
+      'Iscrizione a una gara cancellata';
+
+  @override
+  String get adminAlertBoulderNewAthleteTitle => 'Nuovo atleta registrato';
+
+  @override
+  String adminAlertBoulderRegistrationBody(
+    String athlete,
+    String race,
+    String date,
+    String category,
+  ) {
+    return '$athlete si è iscritto/a dall\'app alla gara $race del $date (categoria: $category).';
+  }
+
+  @override
+  String adminAlertBoulderRegistrationDeletedBody(
+    String athlete,
+    String race,
+    String date,
+  ) {
+    return '$athlete ha cancellato dall\'app l\'iscrizione alla gara $race del $date.';
+  }
+
+  @override
+  String adminAlertBoulderNewAthleteBody(String athlete, String email) {
+    return '$athlete si è registrato/a dall\'app (email: $email).';
+  }
+
+  @override
+  String get liberatoriaTemplate => 'Template della liberatoria';
+
+  @override
+  String get liberatoriaTemplateHelper =>
+      'Il testo e i loghi si gestiscono in Amministrazione › Template documenti (tipo Liberatoria): si usa la versione pubblicata.';
+
+  @override
+  String get liberatoriaTemplateNone =>
+      'Nessun template di tipo Liberatoria pubblicato: crealo in Amministrazione › Template documenti.';
+
+  @override
+  String get liberatoriaTemplateRequired =>
+      'Scegli il template della liberatoria';
+
+  @override
+  String get liberatoriaTemplateNotPublished =>
+      'Il template scelto non ha una versione pubblicata';
+
+  @override
+  String get liberatoriaManageTemplates => 'Gestisci template';
+
+  @override
+  String get parametriDocBoulderAthleteRegistration =>
+      'Registrazione dell\'atleta dall\'app';
+
+  @override
+  String get parametriDocBoulderCompetitionRegistration =>
+      'Iscrizione a una gara dall\'app';
+
+  @override
+  String get parametriDocBoulderRegistrationForm =>
+      'Nuova iscrizione a una gara dal gestionale';
+
+  @override
+  String get parametriDocBoulderImportCsv => 'Import iscritti da CSV';
+
+  @override
+  String get athleteHomePhotoReminder =>
+      'Carica una foto profilo: aiuta gli organizzatori a riconoscerti';
 }

@@ -21,16 +21,10 @@ class PermissionModel {
   }
 
   Map<String, dynamic> toInsertMap() {
-    return {
-      'permission_code': permissionCode,
-      'activity': activity,
-    };
+    return {'permission_code': permissionCode, 'activity': activity};
   }
 
   Map<String, dynamic> toUpdateMap() {
-    return {
-      'permission_code': permissionCode,
-      'activity': activity,
-    };
+    return {'permission_code': permissionCode, 'activity': activity};
   }
 }

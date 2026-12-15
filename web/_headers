@@ -1,0 +1,47 @@
+# Cloudflare Pages: intestazioni HTTP della versione web (administration e member).
+# Flutter copia questo file in build/web a ogni "flutter build web".
+#
+# I file seguenti hanno lo stesso nome a ogni build: il browser deve sempre
+# ricontrollare se sono cambiati, altrimenti dopo un deploy i telefoni
+# continuano a usare la versione vecchia salvata in cache.
+# (Immagini, font e il resto restano in cache normalmente.)
+
+/
+  Cache-Control: no-cache
+
+/index.html
+  Cache-Control: no-cache
+
+/flutter_bootstrap.js
+  Cache-Control: no-cache
+
+/flutter.js
+  Cache-Control: no-cache
+
+/main.dart.js
+  Cache-Control: no-cache
+
+/main.dart.wasm
+  Cache-Control: no-cache
+
+/main.dart.mjs
+  Cache-Control: no-cache
+
+/flutter_service_worker.js
+  Cache-Control: no-cache
+
+/version.json
+  Cache-Control: no-cache
+
+/manifest.json
+  Cache-Control: no-cache
+
+/assets/AssetManifest.bin.json
+  Cache-Control: no-cache
+
+/assets/FontManifest.json
+  Cache-Control: no-cache
+
+# Service worker delle notifiche push: sempre aggiornato dopo un deploy.
+/firebase-messaging-sw.js
+  Cache-Control: no-cache

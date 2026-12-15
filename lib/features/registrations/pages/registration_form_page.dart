@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import '../models/registration_model.dart';
 import '../data/registration_service.dart';
 import 'package:boulder_competition/l10n/app_localizations.dart';
+import '../../../shared/help/help_button.dart';
 
 class RegistrationFormPage extends StatefulWidget {
   final String competitionId;
@@ -226,8 +227,9 @@ class _RegistrationFormPageState
                 : null,
       );
 
+      if (!mounted) return;
+
       if (exists) {
-        if (!mounted) return;
 
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -325,18 +327,19 @@ class _RegistrationFormPageState
         // CREATE AUTH USER + PROFILE
         // ============================================
 
-        final profileId =
+        final athleteUser =
             await service.createAthleteUser(
           email: emailCtrl.text.trim(),
           nome: nomeCtrl.text.trim(),
           cognome: cognomeCtrl.text.trim(),
         );
+        final profileId = athleteUser.profileId;
 
         // ============================================
         // CREATE REGISTRATION
         // ============================================
 
-        await service.createRegistration(
+        final registrationId = await service.createRegistration(
           competitionId: widget.competitionId,
           profileId: profileId,
           cognome: cognomeCtrl.text.trim(),
@@ -353,6 +356,17 @@ class _RegistrationFormPageState
           isFirstTurn: isFirstTurn,
           isSecondTurn: isSecondTurn,
           ownerRegistration: 'admin',
+        );
+
+        // Mail configurate in Parametri › Mail (non bloccano il salvataggio).
+        if (!mounted) return;
+        await service.sendRegistrationMails(
+          registrationId: registrationId,
+          email: emailCtrl.text.trim(),
+          nome: nomeCtrl.text.trim(),
+          cognome: cognomeCtrl.text.trim(),
+          tempPassword: athleteUser.tempPassword,
+          language: Localizations.localeOf(context).languageCode,
         );
       }
 
@@ -414,6 +428,7 @@ class _RegistrationFormPageState
 
     return Scaffold(
       appBar: AppBar(
+        actions: const [HelpButton()],
         title: Text(
           isEdit ? l10n.registrationMessageCustom18 : l10n.registrationMessageCustom19, // 'Modifica iscrizione' / 'Nuova iscrizione'
         ),

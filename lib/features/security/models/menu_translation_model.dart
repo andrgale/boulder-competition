@@ -24,17 +24,10 @@ class MenuTranslationModel {
   }
 
   Map<String, dynamic> toInsertMap() {
-    return {
-      'menu_id': menuId,
-      'locale': locale,
-      'label': label,
-    };
+    return {'menu_id': menuId, 'locale': locale, 'label': label};
   }
 
   Map<String, dynamic> toUpdateMap() {
-    return {
-      'locale': locale,
-      'label': label,
-    };
+    return {'locale': locale, 'label': label};
   }
 }

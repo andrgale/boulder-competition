@@ -3,7 +3,7 @@ import 'package:boulder_competition/features/statistics/data/statistic_registrat
 import 'package:boulder_competition/features/statistics/models/statistic_registration_boulder_color_difficulty_model.dart';
 import 'package:boulder_competition/features/statistics/models/statistic_registration_model.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+import 'package:boulder_competition/shared/widgets/member_back_button.dart';
 import 'package:boulder_competition/l10n/app_localizations.dart';
 
 class AthleteStatisticsFormPage extends StatefulWidget {
@@ -163,13 +163,7 @@ class _AthleteStatisticsFormPageState
         title: Text(
           widget.descrizione ?? l10n.athleteMessageCustom117, // 'Dettaglio statistiche'
         ),
-        actions: [
-          IconButton(
-            tooltip: l10n.athleteMessageCustom59, // 'Torna alla home'
-            icon: const Icon(Icons.home_outlined),
-            onPressed: () => context.go('/athlete-home'),
-          ),
-        ],
+        leading: const MemberBackButton(),
       ),
       body: RefreshIndicator(
         onRefresh: loadData,

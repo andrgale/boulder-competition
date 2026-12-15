@@ -8,6 +8,7 @@ class MenuModel {
   final bool visible;
   final bool mobile;
   final bool desktop;
+  final bool mobileAmm;
   final DateTime createdAt;
 
   // populated in-memory for tree rendering
@@ -23,6 +24,7 @@ class MenuModel {
     required this.visible,
     required this.mobile,
     required this.desktop,
+    this.mobileAmm = false,
     required this.createdAt,
     this.children = const [],
   });
@@ -38,6 +40,7 @@ class MenuModel {
       visible: map['visible'] as bool? ?? true,
       mobile: map['mobile'] as bool? ?? true,
       desktop: map['desktop'] as bool? ?? true,
+      mobileAmm: map['mobile_amm'] as bool? ?? false,
       createdAt: DateTime.parse(map['created_at'] as String),
     );
   }
@@ -52,6 +55,7 @@ class MenuModel {
       'visible': visible,
       'mobile': mobile,
       'desktop': desktop,
+      'mobile_amm': mobileAmm,
     };
   }
 
@@ -65,6 +69,7 @@ class MenuModel {
       'visible': visible,
       'mobile': mobile,
       'desktop': desktop,
+      'mobile_amm': mobileAmm,
     };
   }
 }

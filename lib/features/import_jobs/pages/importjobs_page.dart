@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../data/import_job_service.dart';
 import '../models/import_job_model.dart';
 import 'package:boulder_competition/l10n/app_localizations.dart';
+import '../../../shared/help/help_button.dart';
 
 class ImportJobsPage extends StatefulWidget {
   const ImportJobsPage({super.key});
@@ -118,6 +119,7 @@ class _ImportJobsPageState extends State<ImportJobsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        actions: const [HelpButton()],
         title: Text(l10n.importMessageCustom13), // 'Importazioni CSV'
       ),
       body: loading

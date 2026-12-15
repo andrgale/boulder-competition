@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../athlete/models/athlete_boulder_model.dart';
 import '../data/ascents_boulders_service.dart';
 import 'ascents_boulders_form_page.dart';
+import '../../../shared/help/help_button.dart';
 
 enum AthleteFilter { all, todo, done }
 
@@ -297,6 +298,7 @@ class _AscentsBouldersPageState extends State<AscentsBouldersPage> {
 
     return Scaffold(
       appBar: AppBar(
+        actions: const [HelpButton()],
         title: Text('Boulder — ${widget.athleteName}'),
       ),
       body: Column(

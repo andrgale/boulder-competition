@@ -3,6 +3,7 @@ import 'package:boulder_competition/features/category_templates/data/category_te
 import 'package:boulder_competition/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../shared/help/help_button.dart';
 
 class CategoryTemplatePage extends StatefulWidget {
   const CategoryTemplatePage({super.key});
@@ -193,6 +194,8 @@ class _CategoryTemplatePageState extends State<CategoryTemplatePage> {
         ),        
         title: Text(l10n.categoryTemplateMessageCustom1), // 'Template categorie' / 'Category templates'
         actions: [
+          const HelpButton(),
+
           IconButton(
             onPressed: _reload,
             icon: const Icon(Icons.refresh),

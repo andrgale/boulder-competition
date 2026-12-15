@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:boulder_competition/shared/widgets/member_back_button.dart';
 import 'package:go_router/go_router.dart';
 
 import '../models/athlete_statistics_item_model.dart';
@@ -76,13 +77,7 @@ class _AthleteStatisticsPageState extends State<AthleteStatisticsPage> {
       appBar: AppBar(
         centerTitle: true,
         title: Text(l10n.athleteMessageCustom111), // 'Le mie gare'
-        actions: [
-          IconButton(
-            tooltip: l10n.athleteMessageCustom59, // 'Torna alla home'
-            icon: const Icon(Icons.home_outlined),
-            onPressed: () => context.go('/athlete-home'),
-          ),
-        ],
+        leading: const MemberBackButton(),
       ),
       body: RefreshIndicator(
         onRefresh: loadData,

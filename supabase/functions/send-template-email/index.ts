@@ -10,7 +10,7 @@ import * as parse5 from "https://esm.sh/parse5@7";
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type",
+    "authorization, x-client-info, apikey, content-type, x-registration-token",
 };
 
 // =========================================================
@@ -22,6 +22,20 @@ const DEFAULT_LANGUAGE = "it";
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+
+// Allegati
+const MAX_ATTACHMENTS = 3;
+const MAX_TOTAL_BYTES = 3 * 1024 * 1024; // 3 MB di file reali (prima del base64)
+const ALLOWED_EXTENSIONS = new Set([
+  "pdf",
+  "png",
+  "jpg",
+  "jpeg",
+  "docx",
+  "xlsx",
+  "txt",
+  "ics",
+]);
 
 // =========================================================
 // TIPI
@@ -45,6 +59,31 @@ type VariableDefinition = {
   required: boolean;
   default_value: string | null;
   validation: Record<string, unknown>;
+  // dal catalogo email_variabili (null se la variabile non è nel catalogo)
+  catalog_max_length?: number | null;
+};
+
+// Riga del catalogo email_variabili.
+type CatalogVariable = {
+  codice: string;
+  contesti: string[];
+  fornita_dal_chiamante: boolean;
+  resolver: string;
+  rendering: string | null;
+  max_length: number | null;
+};
+
+// Id di contesto passati dal chiamante: il servizio ricava da qui il valore
+// delle variabili del catalogo.
+type MailContext = {
+  profile_id?: string;
+  registration_id?: string;
+  competition_id?: string;
+};
+
+type AttachmentInput = {
+  name: string;
+  content: string; // base64
 };
 
 // =========================================================
@@ -58,22 +97,32 @@ type VariableDefinition = {
 //   "templateCode": "REG_GARA",             // obbligatorio: codice template
 //   "language": "it",                       // opzionale, default "it"
 //   "tags": ["extra-tag"],                  // opzionale: tag aggiuntivi per Brevo
-//   "variables": {                          // chiave = variable_code del template
-//     "NOME_ATLETA": "Mario Rossi",
-//     "DESC_GARA": "Coppa Italia",
-//     "QUALSIASI_ALTRA_VARIABILE": "..."
-//   }
+//   "context": {                            // consigliato: id da cui ricavare
+//     "profile_id": "<uuid>",               // le variabili del catalogo
+//     "registration_id": "<uuid>",          // email_variabili (tutti opzionali)
+//     "competition_id": "<uuid>"            // (iscrizione -> gara e atleta)
+//   },
+//   "variables": {                          // solo variabili fornite dal
+//     "PASSWORD": "..."                     // chiamante (es. PASSWORD); per i
+//   },                                      // chiamanti non aggiornati: tutti i
+//                                           // valori, come prima
+//   "attachments": [                        // opzionale: max 3 file, 3 MB totali
+//     { "name": "regolamento.pdf", "content": "<base64>" }
+//   ]
 // }
 //
 // Header opzionale "x-registration-token": usato SOLO nel flusso di
 // auto-registrazione, quando non esiste ancora una sessione utente.
-// Vedi blocco di autenticazione/autorizzazione più sotto.
+// In quel flusso gli allegati NON sono consentiti.
 //
-// Non esiste più alcun mapping "legacy": le chiavi di `variables` devono
-// coincidere esattamente con i variable_code dichiarati in
-// email_template_variables per quel template. Se il testo del template
-// cambia (nuove variabili, variabili rimosse), basta aggiornare la pagina
-// chiamante: questa function non richiede modifiche.
+// Le variabili dichiarate dal template (email_template_variables) presenti
+// nel catalogo email_variabili vengono calcolate qui dal "context". In
+// Boulder Competition i valori passati dal chiamante in "variables" hanno la
+// precedenza (template esistenti invariati): il calcolo riempie solo le
+// variabili non passate. Le variabili fornite_dal_chiamante (PASSWORD)
+// arrivano sempre in "variables".
+// Chiavi non dichiarate vengono ignorate; variabili required mancanti
+// generano errore.
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
@@ -90,6 +139,8 @@ Deno.serve(async (req: Request) => {
       language,
       tags,
       variables,
+      attachments,
+      context,
     } = body as {
       email?: string;
       toName?: string;
@@ -97,7 +148,17 @@ Deno.serve(async (req: Request) => {
       language?: string;
       tags?: string[];
       variables?: Record<string, unknown>;
+      attachments?: unknown;
+      context?: unknown;
     };
+
+    let mailContext: MailContext;
+    try {
+      mailContext = parseContext(context);
+    } catch (e) {
+      return jsonResponse({ error: (e as Error).message }, 400);
+    }
+    const hasContext = Object.keys(mailContext).length > 0;
 
     if (!email) {
       return jsonResponse({ error: "email mancante" }, 400);
@@ -110,6 +171,14 @@ Deno.serve(async (req: Request) => {
     const resolvedTemplateCode = templateCode.trim();
     const resolvedLanguage = language?.trim() || DEFAULT_LANGUAGE;
 
+    // Validazione allegati (facoltativi): errore del chiamante => 400
+    let resolvedAttachments: AttachmentInput[];
+    try {
+      resolvedAttachments = validateAttachments(attachments);
+    } catch (e) {
+      return jsonResponse({ error: (e as Error).message }, 400);
+    }
+
     // ── 1. Autenticazione e autorizzazione ─────────────────────────
     const authHeader = req.headers.get("authorization") ?? "";
     const jwt = authHeader.replace(/^Bearer\s+/i, "").trim();
@@ -120,6 +189,10 @@ Deno.serve(async (req: Request) => {
     // Client con service role, usato per template/variabili e per la
     // validazione del token di registrazione (non richiede sessione utente).
     const db = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+
+    // Chi chiama: serve per autorizzare gli id del "context".
+    let callerMode: "service" | "admin" | "self" | "token" = "service";
+    let callerAuthUserId: string | null = null;
 
     if (!isServiceContext) {
       const requestedEmail = email.trim().toLowerCase();
@@ -137,17 +210,6 @@ Deno.serve(async (req: Request) => {
           throw new Error(`Errore validazione token: ${tokenError.message}`);
         }
 
-        // TEMP DEBUG - rimuovi dopo la verifica
-        console.log("registrationToken ricevuto:", registrationToken);
-        console.log("tokenRow trovato:", JSON.stringify(tokenRow));
-        console.log("requestedEmail:", requestedEmail);
-        console.log("resolvedTemplateCode:", resolvedTemplateCode);
-        if (tokenRow) {
-          console.log("email match:", tokenRow.email.toLowerCase() === requestedEmail);
-          console.log("purpose match:", tokenRow.purpose === resolvedTemplateCode);
-          console.log("expires check:", new Date(tokenRow.expires_at).getTime(), ">", Date.now());
-        }       
-
         const isValid = tokenRow &&
           tokenRow.email.toLowerCase() === requestedEmail &&
           tokenRow.purpose === resolvedTemplateCode &&
@@ -159,11 +221,19 @@ Deno.serve(async (req: Request) => {
           }, 401);
         }
 
+        // Nessun allegato nel flusso senza sessione utente.
+        if (resolvedAttachments.length > 0) {
+          return jsonResponse({
+            error: "Allegati non consentiti in questo flusso",
+          }, 403);
+        }
+
         // monouso: lo elimino subito dopo la validazione
         await db.from("email_send_tokens").delete().eq(
           "token",
           registrationToken,
         );
+        callerMode = "token";
       } else {
         // ── Percorso utente autenticato (JWT di sessione) ──────────
         if (!jwt) {
@@ -186,21 +256,27 @@ Deno.serve(async (req: Request) => {
 
         const authEmail = userData.user.email?.trim().toLowerCase();
         const isSelf = authEmail === requestedEmail;
+        callerAuthUserId = userData.user.id;
 
-        if (!isSelf) {
-          const { data: isAdmin, error: roleError } = await supabaseAsUser
+        // Il ruolo serve se la mail è per un altro indirizzo oppure se il
+        // "context" contiene id da autorizzare.
+        let isAdmin = false;
+        if (!isSelf || hasContext) {
+          const { data: adminRole, error: roleError } = await supabaseAsUser
             .rpc("has_role", { role_code: "admin" });
 
           if (roleError) {
             throw new Error(`Errore verifica ruolo: ${roleError.message}`);
           }
-
-          if (!isAdmin) {
-            return jsonResponse({
-              error: "Non autorizzato a inviare mail per questo indirizzo",
-            }, 403);
-          }
+          isAdmin = adminRole === true;
         }
+
+        if (!isSelf && !isAdmin) {
+          return jsonResponse({
+            error: "Non autorizzato a inviare mail per questo indirizzo",
+          }, 403);
+        }
+        callerMode = isAdmin ? "admin" : "self";
       }
     }
 
@@ -242,25 +318,65 @@ Deno.serve(async (req: Request) => {
       }),
     );
 
+    // ── 3b. Catalogo email_variabili per le variabili del template ──
+    const catalog = await loadCatalog(
+      db,
+      definitions.map((d) => d.variable_code),
+    );
+    for (const def of definitions) {
+      def.catalog_max_length = catalog.get(def.variable_code)?.max_length ?? null;
+    }
+
     const definitionsByCode = new Map(
       definitions.map((d) => [d.variable_code, d]),
     );
 
-    // ── 4. Valori delle variabili: passati integralmente dal chiamante ──
-    // Nessun mapping legacy: la pagina chiamante è responsabile di passare
-    // in `variables` esattamente le chiavi dichiarate per il template.
-    // Chiavi sconosciute o mancanti (se required) vengono rifiutate da
-    // resolveValues più sotto.
-    const values = resolveValues(definitions, variables ?? {});
+    // ── 4. Valori delle variabili ──────────────────────────────────
+    // Con "context": le variabili del catalogo sono calcolate qui (servizio
+    // centralizzato), quelle fornite dal chiamante arrivano in "variables".
+    // Senza "context": tutti i valori dal chiamante, come prima.
+    let computed: Record<string, string> = {};
+    if (hasContext) {
+      const contextData = new ContextData(db, mailContext);
+      try {
+        await authorizeContext(
+          db,
+          contextData,
+          callerMode,
+          callerAuthUserId,
+          email,
+        );
+      } catch (e) {
+        return jsonResponse({ error: (e as Error).message }, 403);
+      }
+      computed = await computeCatalogValues(definitions, catalog, contextData);
+    }
+    const values = resolveValues(
+      definitions,
+      { ...computed, ...(variables ?? {}) },
+      resolvedTemplateCode,
+    );
+
+    // Variabili impaginate come tabella del dettaglio ordine.
+    const orderTableCodes = new Set<string>(
+      [...catalog.values()]
+        .filter((c) => c.rendering === "tabella_ordine")
+        .map((c) => c.codice),
+    );
 
     // ── 5. Sanitizzazione dell'HTML salvato ────────────────────────
     const sanitizedHtml = sanitizeHtml(template.html_body);
 
     // ── 6. Rendering: sostituzione token in testo/attributi ammessi ──
-    const renderedHtml = renderHtml(sanitizedHtml, values, definitionsByCode);
+    const renderedHtml = renderHtml(
+      sanitizedHtml,
+      values,
+      definitionsByCode,
+      orderTableCodes,
+    );
     const renderedSubject = renderSubject(template.subject, values);
 
-    // ── 7. Invio a Brevo del solo HTML risultante ──────────────────
+    // ── 7. Invio a Brevo dell'HTML risultante (+ allegati se presenti) ──
     const resolvedTags = [resolvedTemplateCode, ...(tags ?? [])];
 
     await sendViaBrevo({
@@ -269,12 +385,13 @@ Deno.serve(async (req: Request) => {
       subject: renderedSubject,
       html: renderedHtml,
       tags: resolvedTags,
+      attachments: resolvedAttachments,
     });
 
     return jsonResponse({ ok: true }, 200);
   } catch (err) {
-    console.error("Errore invio mail da template:", err.message);
-    return jsonResponse({ error: err.message }, 500);
+    console.error("Errore invio mail da template:", (err as Error).message);
+    return jsonResponse({ error: (err as Error).message }, 500);
   }
 });
 
@@ -287,6 +404,53 @@ function jsonResponse(payload: unknown, status: number): Response {
     status,
     headers: { ...corsHeaders, "Content-Type": "application/json" },
   });
+}
+
+// =========================================================
+// ALLEGATI
+// =========================================================
+
+function validateAttachments(input: unknown): AttachmentInput[] {
+  if (input === undefined || input === null) return [];
+
+  if (!Array.isArray(input)) {
+    throw new Error("attachments must be an array");
+  }
+
+  if (input.length > MAX_ATTACHMENTS) {
+    throw new Error(`Too many attachments (max ${MAX_ATTACHMENTS})`);
+  }
+
+  let totalBytes = 0;
+
+  const result = input.map((item) => {
+    const name = String(item?.name ?? "").trim();
+    const content = String(item?.content ?? "").trim();
+
+    if (!/^[\w\-. ()]{1,100}$/.test(name)) {
+      throw new Error(`Invalid attachment name: ${name}`);
+    }
+
+    const ext = name.split(".").pop()?.toLowerCase() ?? "";
+    if (!ALLOWED_EXTENSIONS.has(ext)) {
+      throw new Error(`Attachment type not allowed: .${ext}`);
+    }
+
+    if (!content || !/^[A-Za-z0-9+/]+={0,2}$/.test(content)) {
+      throw new Error(`Invalid base64 content for ${name}`);
+    }
+
+    const padding = content.endsWith("==") ? 2 : content.endsWith("=") ? 1 : 0;
+    totalBytes += Math.floor((content.length * 3) / 4) - padding;
+
+    return { name, content };
+  });
+
+  if (totalBytes > MAX_TOTAL_BYTES) {
+    throw new Error("Attachments exceed the maximum total size");
+  }
+
+  return result;
 }
 
 // =========================================================
@@ -346,12 +510,22 @@ async function loadActiveTemplate(
 
 const tokenPattern = /\{\{([A-Z][A-Z0-9_]*)\}\}/g;
 
-function validateValue(def: VariableDefinition, raw: unknown): string {
+function validateValue(
+  def: VariableDefinition,
+  raw: unknown,
+  templateCode: string,
+): string {
   if (typeof raw !== "string") {
     throw new Error(`${def.variable_code} must be a string`);
   }
 
-  const value = raw.trim();
+  let value = raw.trim();
+
+  if (def.data_type === "date") {
+    value = formatItalianDate(value, def.variable_code);
+  } else if (def.data_type === "datetime") {
+    value = formatItalianDateTime(value, def.variable_code);
+  }
 
   if (def.data_type === "number" && !Number.isFinite(Number(value))) {
     throw new Error(`${def.variable_code} must be a number`);
@@ -369,7 +543,11 @@ function validateValue(def: VariableDefinition, raw: unknown): string {
     }
   }
 
-  const maxLength = Number(def.validation.maxLength ?? 1000);
+  const defaultMaxLength = def.catalog_max_length ??
+    (templateCode === "RIC_ORDINE" && def.variable_code === "DETTAGLIO"
+      ? 50000
+      : 1000);
+  const maxLength = Number(def.validation.maxLength ?? defaultMaxLength);
   if (value.length > maxLength) {
     throw new Error(`${def.variable_code} exceeds max length`);
   }
@@ -377,9 +555,54 @@ function validateValue(def: VariableDefinition, raw: unknown): string {
   return value;
 }
 
+function formatItalianDate(value: string, variableCode: string): string {
+  // Accetta sia ISO yyyy-MM-dd (formato DB usuale), sia dd/MM/yyyy già
+  // localizzato, validando in entrambi i casi che la data esista davvero.
+  const isoMatch = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  const italianMatch = value.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  const year = Number(isoMatch?.[1] ?? italianMatch?.[3]);
+  const month = Number(isoMatch?.[2] ?? italianMatch?.[2]);
+  const day = Number(isoMatch?.[3] ?? italianMatch?.[1]);
+
+  if ((!isoMatch && !italianMatch) || !isValidCalendarDate(year, month, day)) {
+    throw new Error(`${variableCode} must be a valid date (yyyy-MM-dd)`);
+  }
+
+  return `${String(day).padStart(2, "0")}/${String(month).padStart(2, "0")}/` +
+    String(year).padStart(4, "0");
+}
+
+function isValidCalendarDate(year: number, month: number, day: number): boolean {
+  if (year < 1 || month < 1 || month > 12 || day < 1 || day > 31) return false;
+  const date = new Date(0);
+  date.setUTCHours(0, 0, 0, 0);
+  date.setUTCFullYear(year, month - 1, day);
+  return date.getUTCFullYear() === year &&
+    date.getUTCMonth() === month - 1 &&
+    date.getUTCDate() === day;
+}
+
+function formatItalianDateTime(value: string, variableCode: string): string {
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime())) {
+    throw new Error(`${variableCode} must be a valid datetime`);
+  }
+
+  return new Intl.DateTimeFormat("it-IT", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+    timeZone: "Europe/Rome",
+  }).format(date);
+}
+
 function resolveValues(
   definitions: VariableDefinition[],
   input: Record<string, unknown>,
+  templateCode: string,
 ): Record<string, string> {
   // Le chiavi in `input` non dichiarate dal template vengono ignorate
   // volutamente: il chiamante può passare un "paniere" con tutti i campi
@@ -397,10 +620,290 @@ function resolveValues(
     }
 
     if (raw !== null && raw !== undefined) {
-      values[def.variable_code] = validateValue(def, raw);
+      values[def.variable_code] = validateValue(def, raw, templateCode);
     }
   }
 
+  return values;
+}
+
+// =========================================================
+// SERVIZIO CENTRALIZZATO VARIABILI (catalogo email_variabili)
+// =========================================================
+
+const CONTEXT_KEYS = ["profile_id", "registration_id", "competition_id"];
+const UUID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function parseContext(input: unknown): MailContext {
+  if (input === undefined || input === null) return {};
+  if (typeof input !== "object" || Array.isArray(input)) {
+    throw new Error("context deve essere un oggetto");
+  }
+  const result: Record<string, string> = {};
+  for (const [key, value] of Object.entries(input as Record<string, unknown>)) {
+    if (!CONTEXT_KEYS.includes(key)) {
+      throw new Error(`context: chiave non ammessa ${key}`);
+    }
+    if (value === null || value === undefined || value === "") continue;
+    if (typeof value !== "string" || !UUID_PATTERN.test(value)) {
+      throw new Error(`context: ${key} deve essere un uuid`);
+    }
+    result[key] = value;
+  }
+  return result as MailContext;
+}
+
+async function loadCatalog(
+  // deno-lint-ignore no-explicit-any
+  db: any,
+  codes: string[],
+): Promise<Map<string, CatalogVariable>> {
+  if (codes.length === 0) return new Map();
+  const { data, error } = await db
+    .from("email_variabili")
+    .select("codice, contesti, fornita_dal_chiamante, resolver, rendering, max_length")
+    .in("codice", codes)
+    .eq("attivo", true);
+  if (error) {
+    throw new Error(`Errore caricamento catalogo variabili: ${error.message}`);
+  }
+  return new Map(
+    ((data ?? []) as CatalogVariable[]).map((row) => [row.codice, row]),
+  );
+}
+
+type ProfileRow = {
+  id: string;
+  email: string | null;
+  nome: string | null;
+  cognome: string | null;
+};
+type RegistrationRow = {
+  id: string;
+  competition_id: string;
+  profile_id: string | null;
+  nome: string | null;
+  cognome: string | null;
+  societa: string | null;
+  pettorale: number | null;
+  is_first_turn: boolean | null;
+  is_second_turn: boolean | null;
+  categories: { nome: string | null } | { nome: string | null }[] | null;
+};
+type CompetitionRow = {
+  id: string;
+  descrizione: string | null;
+  dt_gara: string | null;
+  is_turn: boolean | null;
+};
+
+/// Dati del contesto letti una volta sola e solo se servono. Dall'iscrizione
+/// si ricavano la gara e il profilo dell'atleta.
+class ContextData {
+  // deno-lint-ignore no-explicit-any
+  private cache = new Map<string, Promise<any>>();
+
+  constructor(
+    // deno-lint-ignore no-explicit-any
+    private db: any,
+    readonly context: MailContext,
+  ) {}
+
+  private once<T>(key: string, load: () => Promise<T>): Promise<T> {
+    if (!this.cache.has(key)) this.cache.set(key, load());
+    return this.cache.get(key)!;
+  }
+
+  // deno-lint-ignore no-explicit-any
+  private async single(query: any, what: string): Promise<any> {
+    const { data, error } = await query.maybeSingle();
+    if (error) throw new Error(`Errore lettura ${what}: ${error.message}`);
+    return data;
+  }
+
+  registration(): Promise<RegistrationRow | null> {
+    return this.once("registration", async () => {
+      const id = this.context.registration_id;
+      if (!id) return null;
+      return await this.single(
+        this.db.from("registrations")
+          .select(
+            "id, competition_id, profile_id, nome, cognome, societa, pettorale, " +
+              "is_first_turn, is_second_turn, categories(nome)",
+          )
+          .eq("id", id),
+        "iscrizione",
+      );
+    });
+  }
+
+  competition(): Promise<CompetitionRow | null> {
+    return this.once("competition", async () => {
+      const id = this.context.competition_id ??
+        (await this.registration())?.competition_id;
+      if (!id) return null;
+      return await this.single(
+        this.db.from("competitions")
+          .select("id, descrizione, dt_gara, is_turn").eq("id", id),
+        "gara",
+      );
+    });
+  }
+
+  profile(): Promise<ProfileRow | null> {
+    return this.once("profile", async () => {
+      const id = this.context.profile_id ??
+        (await this.registration())?.profile_id;
+      if (!id) return null;
+      return await this.single(
+        this.db.from("profiles").select("id, email, nome, cognome").eq("id", id),
+        "profilo",
+      );
+    });
+  }
+
+  senderName(): Promise<string | null> {
+    return this.once("sender", async () => {
+      const row = await this.single(
+        this.db.from("parametri_team").select("sender_name").eq("singleton", true),
+        "parametri team",
+      );
+      return row?.sender_name ?? null;
+    });
+  }
+}
+
+/// Un utente che non è amministratore può usare nel contesto solo dati
+/// suoi (profilo, iscrizioni); la gara è un dato pubblico. Nell'auto-
+/// registrazione solo il profilo con l'email del token.
+async function authorizeContext(
+  // deno-lint-ignore no-explicit-any
+  db: any,
+  data: ContextData,
+  callerMode: "service" | "admin" | "self" | "token",
+  callerAuthUserId: string | null,
+  requestedEmail: string,
+): Promise<void> {
+  if (callerMode === "service" || callerMode === "admin") return;
+
+  const context = data.context;
+  if (callerMode === "token") {
+    const onlyProfile = Object.keys(context).every((key) => key === "profile_id");
+    const profile = await data.profile();
+    if (
+      !onlyProfile || !profile ||
+      profile.email?.trim().toLowerCase() !== requestedEmail.trim().toLowerCase()
+    ) {
+      throw new Error("Contesto non consentito in questo flusso");
+    }
+    return;
+  }
+
+  // callerMode === "self": profilo e iscrizione devono essere del chiamante.
+  const { data: own, error } = await db
+    .from("profiles").select("id").eq("auth_user_id", callerAuthUserId)
+    .maybeSingle();
+  if (error || !own) throw new Error("Profilo del chiamante non trovato");
+  const ownProfileId = own.id as string;
+
+  if (context.profile_id && context.profile_id !== ownProfileId) {
+    throw new Error("Contesto non consentito: profilo di un altro utente");
+  }
+  if (context.registration_id) {
+    const registration = await data.registration();
+    if (!registration || registration.profile_id !== ownProfileId) {
+      throw new Error("Contesto non consentito: iscrizione di un altro atleta");
+    }
+  }
+}
+
+function dateOnly(value: string | null | undefined): string | null {
+  return value ? String(value).slice(0, 10) : null;
+}
+
+function formatDateIt(value: string | null | undefined): string | null {
+  const d = dateOnly(value);
+  const m = d?.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : null;
+}
+
+function turnoOf(registration: RegistrationRow | null): string | null {
+  if (!registration) return null;
+  if (registration.is_first_turn) return "Primo turno";
+  if (registration.is_second_turn) return "Secondo turno";
+  return null;
+}
+
+/// Calcolo del valore di una variabile del catalogo (chiave "resolver").
+/// null = valore non disponibile nel contesto (vale il valore predefinito).
+async function resolveCatalogValue(
+  resolver: string,
+  data: ContextData,
+): Promise<string | null> {
+  switch (resolver) {
+    case "atleta_nome": {
+      const reg = await data.registration();
+      return reg?.nome ?? (await data.profile())?.nome ?? null;
+    }
+    case "atleta_cognome": {
+      const reg = await data.registration();
+      return reg?.cognome ?? (await data.profile())?.cognome ?? null;
+    }
+    case "atleta_nome_completo": {
+      const source = (await data.registration()) ?? (await data.profile());
+      if (!source) return null;
+      const full = `${source.nome ?? ""} ${source.cognome ?? ""}`.trim();
+      return full || null;
+    }
+    case "iscrizione_societa":
+      return (await data.registration())?.societa ?? null;
+    case "iscrizione_pettorale": {
+      const value = (await data.registration())?.pettorale;
+      return value == null ? null : String(value);
+    }
+    case "iscrizione_categoria": {
+      const cat = (await data.registration())?.categories;
+      const row = Array.isArray(cat) ? cat[0] : cat;
+      return row?.nome ?? null;
+    }
+    case "iscrizione_turno":
+      return turnoOf(await data.registration());
+    case "gara_descrizione":
+      return (await data.competition())?.descrizione ?? null;
+    case "gara_data":
+      return dateOnly((await data.competition())?.dt_gara);
+    case "gara_riepilogo": {
+      const competition = await data.competition();
+      if (!competition) return null;
+      const parts = [
+        competition.descrizione,
+        formatDateIt(competition.dt_gara),
+        turnoOf(await data.registration()),
+      ].filter((p) => p && String(p).trim() !== "");
+      return parts.length === 0 ? null : parts.join(" — ");
+    }
+    case "team_sender_name":
+      return await data.senderName();
+    default:
+      throw new Error(`Calcolo non implementato per la variabile: ${resolver}`);
+  }
+}
+
+/// Valori delle variabili del template calcolate dal servizio: solo quelle
+/// del catalogo non fornite dal chiamante.
+async function computeCatalogValues(
+  definitions: VariableDefinition[],
+  catalog: Map<string, CatalogVariable>,
+  data: ContextData,
+): Promise<Record<string, string>> {
+  const values: Record<string, string> = {};
+  for (const def of definitions) {
+    const entry = catalog.get(def.variable_code);
+    if (!entry || entry.fornita_dal_chiamante) continue;
+    const value = await resolveCatalogValue(entry.resolver, data);
+    if (value !== null && value !== undefined) values[def.variable_code] = value;
+  }
   return values;
 }
 
@@ -425,15 +928,23 @@ function renderHtml(
   sanitizedHtml: string,
   values: Record<string, string>,
   definitions: Map<string, VariableDefinition>,
+  orderTableCodes: Set<string>,
 ): string {
   const document = parse5.parseFragment(sanitizedHtml);
+  const detailFragments = new Map<string, string>();
 
   visitNodes(document, (node) => {
-    // Token nei testi: il serializer HTML farà l'escaping.
+    // Token nei testi: i normali valori restano testo e parse5 li sottopone
+    // a escaping. DETTAGLIO è invece JSON renderizzato qui come tabella con
+    // markup controllato e celle sottoposte a escaping esplicito.
     if (node.nodeName === "#text") {
       node.value = node.value.replace(tokenPattern, (_: string, code: string) => {
         if (!(code in values)) throw new Error(`Missing variable: ${code}`);
-        return values[code];
+        if (!orderTableCodes.has(code)) return values[code];
+
+        const marker = `CODICE_DETTAGLIO_${crypto.randomUUID()}_FINE`;
+        detailFragments.set(marker, renderOrderDetailTable(values[code]));
+        return marker;
       });
     }
 
@@ -465,7 +976,67 @@ function renderHtml(
     }
   });
 
-  return parse5.serialize(document);
+  let html = parse5.serialize(document);
+  for (const [marker, fragment] of detailFragments) {
+    html = html.replace(marker, fragment);
+  }
+  return html;
+}
+
+type OrderDetailRow = {
+  immagine: unknown;
+  descrizione: unknown;
+  tipo: unknown;
+  stagione: unknown;
+  taglia: unknown;
+  quantita: unknown;
+  prezzo_unitario: unknown;
+  totale_riga: unknown;
+};
+
+function escapeHtml(value: unknown): string {
+  return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[character]!);
+}
+
+function renderOrderDetailTable(raw: string): string {
+  let rows: unknown;
+  try {
+    rows = JSON.parse(raw);
+  } catch {
+    throw new Error("DETTAGLIO deve contenere un array JSON valido");
+  }
+  if (!Array.isArray(rows) || rows.length === 0 || rows.length > 200) {
+    throw new Error("DETTAGLIO deve contenere da 1 a 200 righe");
+  }
+
+  const body = (rows as OrderDetailRow[]).map((row) => {
+    if (!row || typeof row !== "object") {
+      throw new Error("Riga DETTAGLIO non valida");
+    }
+    const imageUrl = String(row.immagine ?? "").trim();
+    let imageCell = "";
+    if (imageUrl) {
+      let parsedUrl: URL;
+      try {
+        parsedUrl = new URL(imageUrl);
+      } catch {
+        throw new Error("URL immagine non valido nel dettaglio ordine");
+      }
+      if (parsedUrl.protocol !== "https:") {
+        throw new Error("Le immagini del dettaglio ordine devono usare HTTPS");
+      }
+      imageCell = `<img src="${escapeHtml(imageUrl)}" alt="" width="64" style="display:block;width:64px;height:auto;max-height:64px;object-fit:contain"/>`;
+    }
+    return `<tr><td>${imageCell}</td><td>${escapeHtml(row.descrizione)}</td><td>${escapeHtml(row.tipo)}</td><td>${escapeHtml(row.stagione)}</td><td>${escapeHtml(row.taglia)}</td><td style="text-align:right">${escapeHtml(row.quantita)}</td><td style="text-align:right">€ ${escapeHtml(row.prezzo_unitario)}</td><td style="text-align:right">€ ${escapeHtml(row.totale_riga)}</td></tr>`;
+  }).join("");
+
+  return `<table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;font-family:Arial,sans-serif;font-size:13px"><thead><tr><th>Immagine</th><th>Articolo</th><th>Tipo</th><th>Stagione</th><th>Taglia</th><th>Quantità</th><th>Prezzo unitario</th><th>Totale</th></tr></thead><tbody>${body}</tbody></table>`;
 }
 
 // deno-lint-ignore no-explicit-any
@@ -512,7 +1083,7 @@ const ALLOWED_TAGS = new Set([
 ]);
 
 const ALLOWED_ATTRS: Record<string, Set<string>> = {
-  a: new Set(["href", "target", "rel", "title"]),
+  a: new Set(["href", "target", "rel", "title", "style"]),
   img: new Set(["src", "alt", "width", "height", "style"]),
   span: new Set(["style"]),
   div: new Set(["style"]),
@@ -520,7 +1091,52 @@ const ALLOWED_ATTRS: Record<string, Set<string>> = {
   table: new Set(["style", "width", "cellpadding", "cellspacing", "border"]),
   td: new Set(["style", "colspan", "rowspan", "align"]),
   th: new Set(["style", "colspan", "rowspan", "align"]),
+  // L'editor dei template mette colore, sfondo, carattere e dimensione anche
+  // sul grassetto/corsivo/sottolineato (es. <strong style="...">) e
+  // l'allineamento su titoli ed elenchi (es. <h2 style="text-align:center">):
+  // senza questi attributi lo stile spariva al momento dell'invio.
+  // Lo stile resta comunque filtrato (niente url(), expression(), javascript:).
+  strong: new Set(["style"]),
+  b: new Set(["style"]),
+  em: new Set(["style"]),
+  i: new Set(["style"]),
+  u: new Set(["style"]),
+  h1: new Set(["style"]),
+  h2: new Set(["style"]),
+  h3: new Set(["style"]),
+  h4: new Set(["style"]),
+  ul: new Set(["style"]),
+  ol: new Set(["style"]),
+  li: new Set(["style"]),
+  blockquote: new Set(["style"]),
 };
+
+// Sul link sono ammessi solo gli stili dei bottoni della mail (editor dei
+// template): ogni altra proprietà viene tolta.
+const LINK_STYLE_PROPERTIES = new Set([
+  "display",
+  "padding",
+  "color",
+  "background-color",
+  "border-radius",
+  "text-decoration",
+  "font-weight",
+  "font-family",
+  "font-size",
+]);
+
+function filterLinkStyle(style: string): string {
+  return style
+    .split(";")
+    .map((declaration) => declaration.trim())
+    .filter((declaration) => {
+      const separator = declaration.indexOf(":");
+      if (separator <= 0) return false;
+      const property = declaration.slice(0, separator).trim().toLowerCase();
+      return LINK_STYLE_PROPERTIES.has(property);
+    })
+    .join(";");
+}
 
 function sanitizeHtml(rawHtml: string): string {
   const fragment = parse5.parseFragment(rawHtml);
@@ -581,6 +1197,10 @@ function sanitizeNode(node: any) {
           if (/url\s*\(|expression\s*\(|javascript:/i.test(attr.value)) {
             return false;
           }
+          if (tag === "a") {
+            attr.value = filterLinkStyle(attr.value);
+            if (!attr.value) return false;
+          }
         }
 
         return true;
@@ -599,17 +1219,18 @@ function sanitizeNode(node: any) {
 // =========================================================
 
 async function sendViaBrevo(
-  { toEmail, toName, subject, html, tags }: {
+  { toEmail, toName, subject, html, tags, attachments }: {
     toEmail: string;
     toName: string;
     subject: string;
     html: string;
     tags: string[];
+    attachments: AttachmentInput[];
   },
 ) {
   const apiKey = Deno.env.get("BREVO_API_KEY");
   const senderEmail = Deno.env.get("BREVO_SENDER_EMAIL");
-  const senderName = Deno.env.get("BREVO_SENDER_NAME") ?? "BoulderCompetition";
+  const senderName = Deno.env.get("BREVO_SENDER_NAME") ?? "Boulder Competition";
 
   if (!apiKey || !senderEmail) {
     throw new Error("Credenziali Brevo mancanti");
@@ -628,6 +1249,7 @@ async function sendViaBrevo(
       subject,
       htmlContent: html,
       tags,
+      ...(attachments.length > 0 ? { attachment: attachments } : {}),
     }),
   });
 

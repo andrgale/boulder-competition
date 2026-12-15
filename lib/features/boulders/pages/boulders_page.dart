@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../data/boulder_service.dart';
 import '../models/boulder_model.dart';
 import 'package:boulder_competition/l10n/app_localizations.dart';
+import '../../../shared/help/help_button.dart';
 
 class BouldersPage extends StatefulWidget {
   final String competitionId;
@@ -255,6 +256,8 @@ class _BouldersPageState extends State<BouldersPage> {
           ), // 'Boulders - ${widget.competitionName}'
         ),
         actions: [
+          const HelpButton(),
+
           IconButton(
             tooltip: canCreateBoulder
                 ? null

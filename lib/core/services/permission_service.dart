@@ -1,8 +1,9 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class PermissionService {
-  static final supabase =
-      Supabase.instance.client;
+  // Getter (non `static final`): dopo un reset configurazione cliente deve
+  // usare il client del nuovo progetto, non quello letto la prima volta.
+  static SupabaseClient get supabase => Supabase.instance.client;
 
   // =======================================================
   // CACHE
@@ -10,7 +11,7 @@ class PermissionService {
 
   //static List<String>? _cachedPermissions;
 
- // static List<String>? _cachedRoles;
+  // static List<String>? _cachedRoles;
 
   // =======================================================
   // LOAD USER PERMISSIONS
@@ -22,8 +23,7 @@ class PermissionService {
       //   return _cachedPermissions!;
       // }
 
-      final user =
-          supabase.auth.currentUser;
+      final user = supabase.auth.currentUser;
 
       if (user == null) {
         return [];
@@ -33,39 +33,24 @@ class PermissionService {
       // PROFILE
       // ===================================================
 
-      final profile =
-          await supabase
-              .from('profiles')
-              .select('id')
-              .eq(
-                'auth_user_id',
-                user.id,
-              )
-              .single();
+      final profile = await supabase
+          .from('profiles')
+          .select('id')
+          .eq('auth_user_id', user.id)
+          .single();
 
-      final profileId =
-          profile['id'];
+      final profileId = profile['id'];
 
       // ===================================================
       // USER ROLES
       // ===================================================
 
-      final roles =
-          await supabase
-              .from('user_roles')
-              .select('role_id')
-              .eq(
-                'profile_id',
-                profileId,
-              );
+      final roles = await supabase
+          .from('user_roles')
+          .select('role_id')
+          .eq('profile_id', profileId);
 
-      final roleIds =
-          roles
-              .map(
-                (e) =>
-                    e['role_id'],
-              )
-              .toList();
+      final roleIds = roles.map((e) => e['role_id']).toList();
 
       if (roleIds.isEmpty) {
         return [];
@@ -75,31 +60,20 @@ class PermissionService {
       // ROLE PERMISSIONS
       // ===================================================
 
-      final rows =
-          await supabase
-              .from(
-                'role_permissions',
-              )
-              .select(
-                'permissions(permission_code)',
-              )
-              .inFilter(
-                'role_id',
-                roleIds,
-              );
+      final rows = await supabase
+          .from('role_permissions')
+          .select('permissions(permission_code)')
+          .inFilter('role_id', roleIds);
 
-      final permissions =
-          rows
-              .map<String>((row) {
-                return row['permissions']
-                        ['permission_code']
-                    as String;
-              })
-              .toSet()
-              .toList();
+      final permissions = rows
+          .map<String>((row) {
+            return row['permissions']['permission_code'] as String;
+          })
+          .toSet()
+          .toList();
 
-   //   _cachedPermissions =
-   //       permissions;
+      //   _cachedPermissions =
+      //       permissions;
 
       return permissions;
     } catch (e) {
@@ -117,8 +91,7 @@ class PermissionService {
       //   return _cachedRoles!;
       // }
 
-      final user =
-          supabase.auth.currentUser;
+      final user = supabase.auth.currentUser;
 
       if (user == null) {
         return [];
@@ -128,44 +101,31 @@ class PermissionService {
       // PROFILE
       // ===================================================
 
-      final profile =
-          await supabase
-              .from('profiles')
-              .select('id')
-              .eq(
-                'auth_user_id',
-                user.id,
-              )
-              .single();
+      final profile = await supabase
+          .from('profiles')
+          .select('id')
+          .eq('auth_user_id', user.id)
+          .single();
 
-      final profileId =
-          profile['id'];
+      final profileId = profile['id'];
 
       // ===================================================
       // ROLES
       // ===================================================
 
-      final rows =
-          await supabase
-              .from('user_roles')
-              .select(
-                'roles(code)',
-              )
-              .eq(
-                'profile_id',
-                profileId,
-              );
+      final rows = await supabase
+          .from('user_roles')
+          .select('roles(code)')
+          .eq('profile_id', profileId);
 
-      final roles =
-          rows
-              .map<String>((row) {
-                return row['roles']
-                    ['code'] as String;
-              })
-              .toSet()
-              .toList();
+      final roles = rows
+          .map<String>((row) {
+            return row['roles']['code'] as String;
+          })
+          .toSet()
+          .toList();
 
-   //   _cachedRoles = roles;
+      //   _cachedRoles = roles;
 
       return roles;
     } catch (e) {
@@ -177,30 +137,20 @@ class PermissionService {
   // HAS PERMISSION
   // =======================================================
 
-  static Future<bool> hasPermission(
-    String permission,
-  ) async {
-    final permissions =
-        await loadPermissions();
+  static Future<bool> hasPermission(String permission) async {
+    final permissions = await loadPermissions();
 
-    return permissions.contains(
-      permission,
-    );
+    return permissions.contains(permission);
   }
 
   // =======================================================
   // HAS ROLE
   // =======================================================
 
-  static Future<bool> hasRole(
-    String roleCode,
-  ) async {
-    final roles =
-        await loadRoles();
+  static Future<bool> hasRole(String roleCode) async {
+    final roles = await loadRoles();
 
-    return roles.contains(
-      roleCode,
-    );
+    return roles.contains(roleCode);
   }
 
   // =======================================================

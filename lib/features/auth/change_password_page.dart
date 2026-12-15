@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:boulder_competition/shared/widgets/brand_text.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -6,17 +7,28 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../l10n/app_localizations.dart';
 
 class ChangePasswordPage extends StatefulWidget {
-  /// Password attuale pre-valorizzata (passata dalla pagina di login)
-  final String? initialPassword;
+  const ChangePasswordPage({
+    super.key,
+    this.email,
+    this.initialCurrentPassword,
+  });
 
-  const ChangePasswordPage({super.key, this.initialPassword});
+  final String? email;
+  final String? initialCurrentPassword;
 
   @override
   State<ChangePasswordPage> createState() => _ChangePasswordPageState();
 }
 
 class _ChangePasswordPageState extends State<ChangePasswordPage> {
-  final currentPasswordController = TextEditingController();
+  final supabase = Supabase.instance.client;
+
+  late final emailController = TextEditingController(
+    text: widget.email ?? supabase.auth.currentUser?.email ?? '',
+  );
+  late final currentPasswordController = TextEditingController(
+    text: widget.initialCurrentPassword ?? '',
+  );
   final newPasswordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
 
@@ -25,16 +37,9 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
   bool obscureNew = true;
   bool obscureConfirm = true;
 
-  final supabase = Supabase.instance.client;
-
-  @override
-  void initState() {
-    super.initState();
-    currentPasswordController.text = widget.initialPassword ?? '';
-  }
-
   @override
   void dispose() {
+    emailController.dispose();
     currentPasswordController.dispose();
     newPasswordController.dispose();
     confirmPasswordController.dispose();
@@ -53,7 +58,9 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
       return;
     }
     if (newPassword.length < 8) {
-      _showError(l10n.loginMessageCustom7); // La nuova password deve contenere almeno 8 caratteri
+      _showError(
+        l10n.loginMessageCustom7,
+      ); // La nuova password deve contenere almeno 8 caratteri
       return;
     }
     if (newPassword != confirmPassword) {
@@ -65,7 +72,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
 
     try {
       // Verifica credenziali correnti ri-autenticando con email dell'utente loggato.
-      final email = supabase.auth.currentUser?.email ?? '';
+      final email = emailController.text.trim();
 
       await supabase.auth.signInWithPassword(
         email: email,
@@ -73,12 +80,12 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
       );
 
       // Aggiorna la password.
-      await supabase.auth.updateUser(
-        UserAttributes(password: newPassword),
-      );
+      await supabase.auth.updateUser(UserAttributes(password: newPassword));
 
       final user = supabase.auth.currentUser;
-      if (user == null) throw Exception(l10n.loginMessageCustom9); // Utente non autenticato
+      if (user == null) {
+        throw Exception(l10n.loginMessageCustom9); // Utente non autenticato
+      }
 
       // Segna password_changed = true nel profilo.
       await supabase
@@ -88,11 +95,17 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
 
       if (!mounted) return;
 
+      await supabase.auth.signOut();
+
+      if (!mounted) return;
+
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.loginMessageCustom10)), // Password modificata correttamente
+        SnackBar(
+          content: Text(l10n.loginMessageCustom10),
+        ), // Password modificata correttamente
       );
 
-      context.go('/dashboard');
+      context.go('/login', extra: email);
     } catch (e) {
       if (!mounted) return;
       _showError(e.toString());
@@ -102,9 +115,9 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
   }
 
   void _showError(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
@@ -124,7 +137,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                 children: [
                   // Titolo — stesso stile della LoginPage
                   Center(
-                    child: Text(
+                    child: BrandText(
                       l10n.loginMessageCustom1, // Boulder Competition
                       style: const TextStyle(
                         fontSize: 28,
@@ -138,14 +151,21 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                   Center(
                     child: Text(
                       l10n.loginMessageCustom11, // Imposta una nuova password
-                      style: const TextStyle(
-                        fontSize: 14,
-                        color: Colors.grey,
-                      ),
+                      style: const TextStyle(fontSize: 14, color: Colors.grey),
                     ),
                   ),
 
                   const SizedBox(height: 32),
+
+                  TextField(
+                    controller: emailController,
+                    keyboardType: TextInputType.emailAddress,
+                    decoration: InputDecoration(
+                      labelText: l10n.loginMessageCustom2,
+                    ),
+                  ),
+
+                  const SizedBox(height: 16),
 
                   // Password attuale
                   TextField(
@@ -159,9 +179,11 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                               ? Icons.visibility_off
                               : Icons.visibility,
                         ),
-                        onPressed: () => setState(
-                          () => obscureCurrent = !obscureCurrent,
-                        ),
+                        tooltip: obscureCurrent
+                            ? l10n.passwordVisibilityShow
+                            : l10n.passwordVisibilityHide,
+                        onPressed: () =>
+                            setState(() => obscureCurrent = !obscureCurrent),
                       ),
                     ),
                   ),
@@ -174,14 +196,17 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                     obscureText: obscureNew,
                     decoration: InputDecoration(
                       labelText: l10n.loginMessageCustom13, // Nuova password
-                      helperText: l10n.loginMessageCustom14, // Minimo 8 caratteri
+                      helperText:
+                          l10n.loginMessageCustom14, // Minimo 8 caratteri
                       suffixIcon: IconButton(
                         icon: Icon(
                           obscureNew ? Icons.visibility_off : Icons.visibility,
                         ),
-                        onPressed: () => setState(
-                          () => obscureNew = !obscureNew,
-                        ),
+                        tooltip: obscureNew
+                            ? l10n.passwordVisibilityShow
+                            : l10n.passwordVisibilityHide,
+                        onPressed: () =>
+                            setState(() => obscureNew = !obscureNew),
                       ),
                     ),
                   ),
@@ -201,9 +226,11 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                               ? Icons.visibility_off
                               : Icons.visibility,
                         ),
-                        onPressed: () => setState(
-                          () => obscureConfirm = !obscureConfirm,
-                        ),
+                        tooltip: obscureConfirm
+                            ? l10n.passwordVisibilityShow
+                            : l10n.passwordVisibilityHide,
+                        onPressed: () =>
+                            setState(() => obscureConfirm = !obscureConfirm),
                       ),
                     ),
                   ),

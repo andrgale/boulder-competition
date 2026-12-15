@@ -21,16 +21,10 @@ class RoleModel {
   }
 
   Map<String, dynamic> toInsertMap() {
-    return {
-      'code': code,
-      'name': name,
-    };
+    return {'code': code, 'name': name};
   }
 
   Map<String, dynamic> toUpdateMap() {
-    return {
-      'code': code,
-      'name': name,
-    };
+    return {'code': code, 'name': name};
   }
 }

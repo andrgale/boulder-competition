@@ -9,6 +9,9 @@ class AppMenu {
   final bool mobile;
   final bool desktop;
 
+  /// App smartphone: true = voce nel menu a scomparsa Amministrazione.
+  final bool mobileAmm;
+
   AppMenu({
     required this.id,
     required this.label,
@@ -18,6 +21,7 @@ class AppMenu {
     required this.visible,
     required this.mobile,
     required this.desktop,
+    this.mobileAmm = false,
   });
 
   factory AppMenu.fromMap(Map<String, dynamic> map) {
@@ -30,6 +34,7 @@ class AppMenu {
       visible: map['visible'] ?? true,
       mobile: map['mobile'] ?? true,
       desktop: map['desktop'] ?? true,
+      mobileAmm: map['mobile_amm'] ?? false,
     );
   }
 }

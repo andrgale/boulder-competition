@@ -58,9 +58,7 @@ class MenuService {
     }
 
     // remove duplicates
-    final uniqueMenus = {
-      for (var m in menus) m.id: m
-    }.values.toList();
+    final uniqueMenus = {for (var m in menus) m.id: m}.values.toList();
 
     uniqueMenus.sort((a, b) => a.displayOrder.compareTo(b.displayOrder));
     return uniqueMenus;
@@ -73,16 +71,13 @@ class MenuService {
 
     if (translations != null && translations.isNotEmpty) {
       final match = translations.cast<Map<String, dynamic>>().firstWhere(
-            (t) => t['locale'] == locale,
-            orElse: () => const {},
-          );
+        (t) => t['locale'] == locale,
+        orElse: () => const {},
+      );
 
       if (match.isNotEmpty && (match['label'] as String?)?.isNotEmpty == true) {
         // creo una copia per non mutare l'oggetto originale
-        return {
-          ...menu,
-          'label': match['label'],
-        };
+        return {...menu, 'label': match['label']};
       }
     }
 

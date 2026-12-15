@@ -1,5 +1,11 @@
 Guida alla build degli eseguibili
 
+fvm flutter build web -t lib/main.dart --release
+https://boulder-administration.pages.dev/
+
+fvm flutter build web -t lib/main_smartphone.dart --release
+https://boulder-athlete.pages.dev/
+
 #### ok MacOs ∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞
 1 — macOS (.app + .dmg)
 Build dell'app

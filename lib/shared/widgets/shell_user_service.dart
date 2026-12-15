@@ -4,23 +4,22 @@ class ShellUser {
   final String nomeCompleto;
   final String iniziali;
   final String ruolo;
+  final String? profileId;
 
   const ShellUser({
     required this.nomeCompleto,
     required this.iniziali,
     required this.ruolo,
+    this.profileId,
   });
 
-  factory ShellUser.fallback() => const ShellUser(
-        nomeCompleto: 'Utente',
-        iniziali: '?',
-        ruolo: '',
-      );
+  factory ShellUser.fallback() =>
+      const ShellUser(nomeCompleto: 'Utente', iniziali: '?', ruolo: '');
 }
 
 class ShellUserService {
   ShellUserService({SupabaseClient? client})
-      : _client = client ?? Supabase.instance.client;
+    : _client = client ?? Supabase.instance.client;
 
   final SupabaseClient _client;
 
@@ -66,9 +65,12 @@ class ShellUserService {
     }
 
     return ShellUser(
-      nomeCompleto: nomeCompleto.isNotEmpty ? nomeCompleto : authUser.email ?? '',
+      nomeCompleto: nomeCompleto.isNotEmpty
+          ? nomeCompleto
+          : authUser.email ?? '',
       iniziali: iniziali,
       ruolo: ruolo,
+      profileId: profileId,
     );
   }
 

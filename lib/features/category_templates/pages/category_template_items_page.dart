@@ -6,6 +6,7 @@ import 'package:boulder_competition/features/category_templates/models/category_
 import 'package:boulder_competition/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../shared/help/help_button.dart';
 
 class CategoryTemplateItemsPage extends StatefulWidget {
   const CategoryTemplateItemsPage({
@@ -148,6 +149,7 @@ class _CategoryTemplateItemsPageState extends State<CategoryTemplateItemsPage> {
 
     return Scaffold(
       appBar: AppBar(
+        actions: const [HelpButton()],
         // titleSpacing 0 ci permette di posizionare con flexibleSpace esattamente il titolo
         titleSpacing: 0,
         toolbarHeight: kToolbarHeight,

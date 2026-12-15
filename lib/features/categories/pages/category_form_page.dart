@@ -4,6 +4,7 @@ import '../data/category_service.dart';
 
 import '../../../core/services/permission_service.dart';
 import 'package:boulder_competition/l10n/app_localizations.dart';
+import '../../../shared/help/help_button.dart';
 
 
 class CategoryFormPage extends StatefulWidget {
@@ -150,6 +151,7 @@ class _CategoryFormPageState extends State<CategoryFormPage> {
 
     return Scaffold(
       appBar: AppBar(
+        actions: const [HelpButton()],
         title: Text(
           isEdit ? l10n.categoryMessageCustom6 : l10n.categoryMessageCustom7, // 'Modifica categoria' / 'Nuova categoria'
         ),

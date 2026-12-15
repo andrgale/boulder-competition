@@ -1,7 +1,23 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
+// Chiave della funzionalità in parametri_mail.pagina_function per la mail
+// dell'auto-registrazione (athlete_registration_page.dart).
+const REGISTRATION_MAIL_FUNCTION = 'athlete_registration_page'
+
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers':
+    'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+}
+
 serve(async (req) => {
+  // Preflight CORS (Flutter web): rispondere prima di leggere il body
+  if (req.method === 'OPTIONS') {
+    return new Response('ok', { headers: corsHeaders })
+  }
+
   try {
     const body = await req.json()
 
@@ -24,7 +40,7 @@ serve(async (req) => {
     const {
       data: usersData,
       error: usersError,
-    } = await supabase.auth.admin.listUsers()
+    } = await supabase.auth.admin.listUsers({ page: 1, perPage: 250 })
 
     if (usersError) throw usersError
 
@@ -36,16 +52,17 @@ serve(async (req) => {
     // CREATE AUTH USER
     // ============================================
 
+    let generatedPassword: string | null = null
+
     if (!user) {
-   //   const tempPassword = crypto.randomUUID()
-      const tempPassword = "12345678";
+      generatedPassword = generateTempPassword()
 
       const {
         data: createdUser,
         error: createError,
       } = await supabase.auth.admin.createUser({
         email,
-        password: tempPassword,
+        password: generatedPassword,
         email_confirm: true,
         user_metadata: {
           nome,
@@ -127,25 +144,72 @@ serve(async (req) => {
     }
 
     // ============================================
+    // CAMPANELLA DEL GESTIONALE: nuovo atleta dall'app
+    // ============================================
+    // Solo per l'auto-registrazione (issueRegistrationToken) di un utente
+    // nuovo: gli utenti creati dal gestionale non generano segnalazioni.
+    if (issueRegistrationToken === true && generatedPassword) {
+      const { error: alertError } = await supabase
+        .from('admin_notifiche')
+        .insert({
+          tipo: 'atleta',
+          azione: 'insert',
+          profile_id: profileId,
+          dettagli: { email, nome, cognome },
+        })
+      if (alertError) console.error('admin_notifiche insert failed:', alertError)
+    }
+
+    // ============================================
     // REGISTRATION TOKEN (solo se richiesto esplicitamente)
     // ============================================
 
-    let registrationToken: string | null = null
+    // Un token monouso per ogni template mail configurato in parametri_mail
+    // per l'auto-registrazione: send-template-email accetta il token solo
+    // per il template indicato in "purpose".
+    const registrationTokens: { template_code: string; token: string }[] = []
+
+    // Mittente delle mail (parametri_team.sender_name): nel flusso di
+    // auto-registrazione l'utente non è autenticato e non può leggerlo.
+    let senderName: string | null = null
 
     if (issueRegistrationToken === true) {
-      const { data: tokenRow, error: tokenError } = await supabase
-        .from('email_send_tokens')
-        .insert({
-          email: email.toLowerCase(),
-          purpose: 'REG_ATLETA',
-          expires_at: new Date(Date.now() + 5 * 60 * 1000).toISOString(), // 5 minuti
-        })
-        .select('token')
-        .single()
+      const { data: codeRows, error: codesError } = await supabase.rpc(
+        'parametri_mail_codes',
+        { p_pagina_function: REGISTRATION_MAIL_FUNCTION },
+      )
 
-      if (tokenError) throw tokenError
+      if (codesError) throw codesError
 
-      registrationToken = tokenRow.token
+      const { data: parametri, error: parametriError } = await supabase
+        .from('parametri_team')
+        .select('sender_name')
+        .eq('singleton', true)
+        .maybeSingle()
+
+      if (parametriError) throw parametriError
+
+      senderName = parametri?.sender_name ?? null
+
+      const templateCodes = ((codeRows ?? []) as { template_code: string | null }[])
+        .map((row) => row.template_code?.trim() ?? '')
+        .filter((code) => code.length > 0)
+
+      for (const templateCode of templateCodes) {
+        const { data: tokenRow, error: tokenError } = await supabase
+          .from('email_send_tokens')
+          .insert({
+            email: email.toLowerCase(),
+            purpose: templateCode,
+            expires_at: new Date(Date.now() + 5 * 60 * 1000).toISOString(), // 5 minuti
+          })
+          .select('token')
+          .single()
+
+        if (tokenError) throw tokenError
+
+        registrationTokens.push({ template_code: templateCode, token: tokenRow.token })
+      }
     }
 
     return new Response(
@@ -153,11 +217,15 @@ serve(async (req) => {
         success: true,
         auth_user_id: user.id,
         profile_id: profileId,
-        registration_token: registrationToken,
+        registration_tokens: registrationTokens,
+        // compatibilità con client non aggiornati: primo token, se presente
+        registration_token: registrationTokens[0]?.token ?? null,
+        temp_password: generatedPassword,
+        sender_name: senderName,
       }),
       {
         headers: {
-          'Content-Type': 'application/json',
+          ...corsHeaders, 'Content-Type': 'application/json',
         },
       },
     )
@@ -168,7 +236,15 @@ serve(async (req) => {
       }),
       {
         status: 500,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       },
     )
   }
 })
+
+function generateTempPassword(length = 12): string {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789'
+  const bytes = new Uint8Array(length)
+  crypto.getRandomValues(bytes)
+  return Array.from(bytes, (b) => chars[b % chars.length]).join('')
+}

@@ -10,9 +10,7 @@ class MenuServiceAdmin {
         .select()
         .order('display_order');
 
-    return response
-        .map<MenuModel>((row) => MenuModel.fromMap(row))
-        .toList();
+    return response.map<MenuModel>((row) => MenuModel.fromMap(row)).toList();
   }
 
   Future<void> createMenu({
@@ -24,6 +22,7 @@ class MenuServiceAdmin {
     required bool visible,
     required bool mobile,
     required bool desktop,
+    bool mobileAmm = false,
   }) async {
     await supabase.from('menus').insert({
       'label': label.trim(),
@@ -34,6 +33,7 @@ class MenuServiceAdmin {
       'visible': visible,
       'mobile': mobile,
       'desktop': desktop,
+      'mobile_amm': mobileAmm,
     });
   }
 
@@ -47,17 +47,22 @@ class MenuServiceAdmin {
     required bool visible,
     required bool mobile,
     required bool desktop,
+    bool mobileAmm = false,
   }) async {
-    await supabase.from('menus').update({
-      'label': label.trim(),
-      'route': route.trim(),
-      'icon': (icon != null && icon.isNotEmpty) ? icon.trim() : null,
-      'display_order': displayOrder,
-      'parent_id': parentId,
-      'visible': visible,
-      'mobile': mobile,
-      'desktop': desktop,
-    }).eq('id', id);
+    await supabase
+        .from('menus')
+        .update({
+          'label': label.trim(),
+          'route': route.trim(),
+          'icon': (icon != null && icon.isNotEmpty) ? icon.trim() : null,
+          'display_order': displayOrder,
+          'parent_id': parentId,
+          'visible': visible,
+          'mobile': mobile,
+          'desktop': desktop,
+          'mobile_amm': mobileAmm,
+        })
+        .eq('id', id);
   }
 
   Future<void> deleteMenu(String id) async {

@@ -21,41 +21,24 @@ class AppConfirmDialog {
 
       barrierDismissible: false,
 
-      builder: (_) {
+      builder: (dialogContext) {
         return AlertDialog(
           shape: RoundedRectangleBorder(
-            borderRadius:
-                BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(20),
           ),
 
-          titlePadding:
-              const EdgeInsets.fromLTRB(
-            24,
-            24,
-            24,
-            0,
-          ),
+          titlePadding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
 
-          contentPadding:
-              const EdgeInsets.fromLTRB(
-            24,
-            20,
-            24,
-            0,
-          ),
+          contentPadding: const EdgeInsets.fromLTRB(24, 20, 24, 0),
 
-          actionsPadding:
-              const EdgeInsets.all(16),
+          actionsPadding: const EdgeInsets.all(16),
 
           title: Row(
             children: [
               Icon(
                 Icons.warning_amber_rounded,
 
-                color:
-                    Theme.of(context)
-                        .colorScheme
-                        .error,
+                color: Theme.of(dialogContext).colorScheme.error,
 
                 size: 32,
               ),
@@ -66,10 +49,7 @@ class AppConfirmDialog {
                 child: Text(
                   title,
 
-                  style: const TextStyle(
-                    fontWeight:
-                        FontWeight.bold,
-                  ),
+                  style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
               ),
             ],
@@ -81,44 +61,28 @@ class AppConfirmDialog {
             style: TextStyle(
               fontSize: 16,
 
-              color:
-                  Theme.of(context)
-                      .colorScheme
-                      .onSurfaceVariant,
+              color: Theme.of(dialogContext).colorScheme.onSurfaceVariant,
             ),
           ),
 
           actions: [
             TextButton(
               onPressed: () {
-                Navigator.pop(
-                  context,
-                  false,
-                );
+                Navigator.pop(dialogContext, false);
               },
 
               child: Text(cancelText),
             ),
 
             FilledButton.icon(
-              style:
-                  FilledButton.styleFrom(
-                backgroundColor:
-                    Theme.of(context)
-                        .colorScheme
-                        .error,
+              style: FilledButton.styleFrom(
+                backgroundColor: Theme.of(dialogContext).colorScheme.error,
 
-                foregroundColor:
-                    Theme.of(context)
-                        .colorScheme
-                        .onError,
+                foregroundColor: Theme.of(dialogContext).colorScheme.onError,
               ),
 
               onPressed: () {
-                Navigator.pop(
-                  context,
-                  true,
-                );
+                Navigator.pop(dialogContext, true);
               },
 
               icon: const Icon(Icons.delete),
@@ -155,11 +119,10 @@ class AppConfirmDialog {
 
       barrierDismissible: false,
 
-      builder: (_) {
+      builder: (dialogContext) {
         return AlertDialog(
           shape: RoundedRectangleBorder(
-            borderRadius:
-                BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(20),
           ),
 
           title: Row(
@@ -168,9 +131,7 @@ class AppConfirmDialog {
 
               const SizedBox(width: 16),
 
-              Expanded(
-                child: Text(title),
-              ),
+              Expanded(child: Text(title)),
             ],
           ),
 
@@ -179,10 +140,7 @@ class AppConfirmDialog {
           actions: [
             TextButton(
               onPressed: () {
-                Navigator.pop(
-                  context,
-                  false,
-                );
+                Navigator.pop(dialogContext, false);
               },
 
               child: Text(cancelText),
@@ -190,10 +148,7 @@ class AppConfirmDialog {
 
             FilledButton(
               onPressed: () {
-                Navigator.pop(
-                  context,
-                  true,
-                );
+                Navigator.pop(dialogContext, true);
               },
 
               child: Text(confirmText),
@@ -220,11 +175,10 @@ class AppConfirmDialog {
     await showDialog(
       context: context,
 
-      builder: (_) {
+      builder: (dialogContext) {
         return AlertDialog(
           shape: RoundedRectangleBorder(
-            borderRadius:
-                BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(20),
           ),
 
           title: Text(title),
@@ -234,7 +188,7 @@ class AppConfirmDialog {
           actions: [
             FilledButton(
               onPressed: () {
-                Navigator.pop(context);
+                Navigator.pop(dialogContext);
               },
 
               child: const Text('OK'),

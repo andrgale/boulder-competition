@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:boulder_competition/shared/widgets/member_back_button.dart';
 import 'package:go_router/go_router.dart';
 
 import '../models/athlete_boulder_model.dart';
@@ -169,11 +170,7 @@ class _AthleteBouldersPageState extends State<AthleteBouldersPage> {
       return Scaffold(
         appBar: AppBar(
           title: Text(l10n.athleteMessageCustom82), // 'Registrazione Boulder' (fallback title)
-          leading: IconButton(
-            tooltip: l10n.athleteMessageCustom59, // 'Torna alla home'
-            icon: const Icon(Icons.home_outlined),
-            onPressed: () => context.go('/athlete-home'),
-          ),
+          leading: const MemberBackButton(),
         ),
         body: Center(
           child: Padding(
@@ -196,19 +193,15 @@ class _AthleteBouldersPageState extends State<AthleteBouldersPage> {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        leading: IconButton(
-          tooltip: l10n.athleteMessageCustom85, // 'Registra boulder (scansiona QR)'
-          icon: const Icon(Icons.qr_code_scanner),
-          onPressed: openScanner,
-        ),
-        title: Text(l10n.athleteMessageCustom84), // 'I miei Boulder'
+        leading: const MemberBackButton(),
         actions: [
           IconButton(
-            tooltip: l10n.athleteMessageCustom59,
-            icon: const Icon(Icons.home_outlined),
-            onPressed: () => context.go('/athlete-home'),
+            tooltip: l10n.athleteMessageCustom85, // 'Registra boulder (scansiona QR)'
+            icon: const Icon(Icons.qr_code_scanner),
+            onPressed: openScanner,
           ),
         ],
+        title: Text(l10n.athleteMessageCustom84), // 'I miei Boulder'
       ),
       body: RefreshIndicator(
         onRefresh: loadData,

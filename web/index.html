@@ -18,18 +18,18 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="description" content="Boulder Competition - gare boulder: iscrizioni, risultati e classifiche.">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="boulder_competition">
+  <meta name="apple-mobile-web-app-title" content="Boulder Competition">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>boulder_competition</title>
+  <title>Boulder Competition</title>
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
@@ -41,6 +41,63 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
+  <!--
+    Installazione nella schermata Home (app atleti).
+    - Android/Chrome: il browser invia "beforeinstallprompt"; lo teniamo da
+      parte e l'app lo usa dal pulsante "Installa".
+    - iPhone: non esiste un comando per installare; l'app mostra le
+      istruzioni (Condividi > Aggiungi alla schermata Home).
+    L'app legge tutto da window.boulderInstall.
+  -->
+  <script>
+    (function () {
+      var deferredPrompt = null;
+      var installed = false;
+
+      window.addEventListener('beforeinstallprompt', function (event) {
+        event.preventDefault(); // niente mini-barra automatica di Chrome
+        deferredPrompt = event;
+      });
+      window.addEventListener('appinstalled', function () {
+        installed = true;
+        deferredPrompt = null;
+      });
+
+      function isIos() {
+        var ua = navigator.userAgent || '';
+        return /iphone|ipad|ipod/i.test(ua) ||
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      }
+
+      window.boulderInstall = {
+        isStandalone: function () {
+          return installed ||
+            window.navigator.standalone === true ||
+            (window.matchMedia &&
+              window.matchMedia('(display-mode: standalone)').matches);
+        },
+        isIos: isIos,
+        isMobile: function () {
+          return isIos() || /android/i.test(navigator.userAgent || '');
+        },
+        canPrompt: function () {
+          return deferredPrompt !== null;
+        },
+        // 'accepted' | 'dismissed' | 'unavailable'
+        prompt: function () {
+          if (!deferredPrompt) return Promise.resolve('unavailable');
+          var event = deferredPrompt;
+          deferredPrompt = null; // utilizzabile una sola volta
+          event.prompt();
+          return event.userChoice.then(function (choice) {
+            return choice && choice.outcome ? choice.outcome : 'dismissed';
+          }, function () {
+            return 'dismissed';
+          });
+        }
+      };
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

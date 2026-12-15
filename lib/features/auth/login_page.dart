@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:boulder_competition/shared/widgets/brand_text.dart';
 
 import '../../core/services/auth_service.dart';
+import '../../shared/widgets/biometric_offer_dialog.dart';
 //import '../home/home_page.dart';
 
 import 'package:go_router/go_router.dart';
@@ -11,14 +13,18 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../l10n/app_localizations.dart';
 
 class LoginPage extends StatefulWidget {
-  const LoginPage({super.key});
+  const LoginPage({super.key, this.initialEmail});
+
+  final String? initialEmail;
 
   @override
   State<LoginPage> createState() => _LoginPageState();
 }
 
 class _LoginPageState extends State<LoginPage> {
-  final emailController = TextEditingController();
+  late final emailController = TextEditingController(
+    text: widget.initialEmail ?? '',
+  );
   final passwordController = TextEditingController();
 
   final authService = AuthService();
@@ -41,14 +47,12 @@ class _LoginPageState extends State<LoginPage> {
         loading = true;
       });
 
-      final password = passwordController.text.trim();
-
       await authService.signIn(
         email: emailController.text.trim(),
-        password: password,
+        password: passwordController.text.trim(),
       );
 
-//      PermissionService.clearCache();
+      //      PermissionService.clearCache();
 
       final user = Supabase.instance.client.auth.currentUser!;
 
@@ -61,21 +65,25 @@ class _LoginPageState extends State<LoginPage> {
       if (!mounted) return;
 
       if (forceChangePassword || profile['password_changed'] == false) {
-        // Passo la password attuale (già digitata) alla pagina di cambio
-        // password tramite extra: non compare nell'URL.
         context.go(
           '/change-password',
-          extra: {'password': password},
+          extra: {
+            'email': emailController.text.trim(),
+            'currentPassword': passwordController.text,
+          },
         );
       } else {
+        // Una sola volta: proposta di sblocco con Touch ID / Windows Hello
+        await offerBiometricUnlock(context);
+        if (!mounted) return;
         context.go('/dashboard');
       }
     } catch (e) {
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.toString())),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(e.toString())));
     } finally {
       if (mounted) {
         setState(() {
@@ -99,7 +107,7 @@ class _LoginPageState extends State<LoginPage> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
+                  BrandText(
                     l10n.loginMessageCustom1, // Boulder Competition
                     style: const TextStyle(
                       fontSize: 28,
@@ -121,14 +129,16 @@ class _LoginPageState extends State<LoginPage> {
                     decoration: InputDecoration(
                       labelText: l10n.loginMessageCustom3, // Password
                       suffixIcon: IconButton(
+                        tooltip: obscurePassword
+                            ? l10n.passwordVisibilityShow
+                            : l10n.passwordVisibilityHide,
                         icon: Icon(
                           obscurePassword
-                              ? Icons.visibility
-                              : Icons.visibility_off,
+                              ? Icons.visibility_off
+                              : Icons.visibility,
                         ),
-                        onPressed: () => setState(
-                          () => obscurePassword = !obscurePassword,
-                        ),
+                        onPressed: () =>
+                            setState(() => obscurePassword = !obscurePassword),
                       ),
                     ),
                   ),

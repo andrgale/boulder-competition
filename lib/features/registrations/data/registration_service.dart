@@ -1,3 +1,6 @@
+import 'package:boulder_competition/core/services/email_service.dart';
+import 'package:boulder_competition/features/parametri_team/data/parametri_doc_functions.dart';
+import 'package:boulder_competition/features/parametri_team/data/parametri_mail_service.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/registration_model.dart';
@@ -111,7 +114,8 @@ class RegistrationService {
   // =====================================================
   // CREATE
   // =====================================================
-  Future<void> createRegistration({
+  /// Restituisce l'id della nuova iscrizione.
+  Future<String> createRegistration({
     required String competitionId,
     String? profileId,
     String? categoryId,
@@ -133,7 +137,7 @@ class RegistrationService {
         pettorale ??
         await getNextPettorale(competitionId);
 
-    await _db.insert({
+    final row = await _db.insert({
       'competition_id': competitionId,
       'profile_id': profileId,
       'category_id': categoryId,
@@ -153,7 +157,8 @@ class RegistrationService {
       'is_first_turn': isFirstTurn,
       'is_second_turn': isSecondTurn,
       'owner_registration': ownerRegistration,
-    });
+    }).select('id').single();
+    return row['id'] as String;
   }
   // =====================================================
   // UPDATE
@@ -245,28 +250,71 @@ class RegistrationService {
 // CREATE ATHLETE USER
 // =====================================================
 
-  Future<String?> createAthleteUser({
+  /// Crea (o ritrova) l'utente dell'atleta con la edge function
+  /// create-athlete-user. [tempPassword] è valorizzata solo se l'utente è
+  /// nuovo: è la password provvisoria generata dalla funzione (salvata anche
+  /// in profiles.psw_first_time) da comunicare con la mail di benvenuto.
+  Future<({String? profileId, String? tempPassword})> createAthleteUser({
     required String email,
     required String nome,
     required String cognome,
   }) async {
-    final response =
-        await Supabase.instance.client.functions.invoke(
+    final client = Supabase.instance.client;
+    final response = await client.functions.invoke(
       'create-athlete-user',
       body: {
         'email': email,
         'nome': nome,
         'cognome': cognome,
+        'issueRegistrationToken': false,
       },
     );
 
     if (response.status != 200) {
-      throw Exception(
-        response.data['error'],
-      );
+      throw Exception(response.data['error']);
     }
 
-    return response.data['profile_id'];
+    final data = response.data as Map;
+    final profileId = data['profile_id'] as String?;
+    final tempPassword = data['temp_password'] as String?;
+    if (profileId != null && tempPassword != null && tempPassword.isNotEmpty) {
+      await client
+          .from('profiles')
+          .update({'psw_first_time': tempPassword})
+          .eq('id', profileId);
+    }
+    return (profileId: profileId, tempPassword: tempPassword);
   }
 
+  /// Mail dell'iscrizione inserita dal gestionale: i template configurati in
+  /// Parametri › Mail per "registration_form.new". Le variabili della gara e
+  /// dell'atleta sono calcolate da send-template-email dall'iscrizione; la
+  /// password provvisoria (solo per un utente nuovo) la passa il chiamante.
+  /// Non solleva eccezioni: l'iscrizione è già salvata.
+  Future<void> sendRegistrationMails({
+    required String registrationId,
+    required String email,
+    required String nome,
+    required String cognome,
+    String? tempPassword,
+    String language = 'it',
+  }) async {
+    final client = Supabase.instance.client;
+    try {
+      final codes = await ParametriMailService(client: client)
+          .getTemplateCodesToSend(ParametriDocFunctions.registrationFormNew);
+      for (final code in codes) {
+        await EmailService(client).sendTemplateEmail(
+          email: email,
+          toName: '$nome $cognome'.trim(),
+          templateCode: code,
+          language: language,
+          context: {'registration_id': registrationId},
+          variables: {'PASSWORD': ?tempPassword},
+        );
+      }
+    } catch (error) {
+      debugPrint('Mail iscrizione non inviate: $error');
+    }
+  }
 }

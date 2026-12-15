@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../data/category_service.dart';
 import '../models/category_model.dart';
 import 'package:boulder_competition/l10n/app_localizations.dart';
+import '../../../shared/help/help_button.dart';
 
 class CategoriesPage extends StatefulWidget {
   final String competitionId;
@@ -201,6 +202,8 @@ class _CategoriesPageState extends State<CategoriesPage> {
           ), // 'Categorie - ${widget.competitionName}'
         ),
         actions: [
+          const HelpButton(),
+
           IconButton(icon: const Icon(Icons.add), onPressed: openCreate),
         ],
       ),

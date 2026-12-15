@@ -13,7 +13,7 @@ import '../models/liberatoria_mode.dart';
 import '../models/liberatoria_template_model.dart';
 import '../pages/liberatoria_sign_dialog.dart';
 import 'liberatoria_pdf_builder.dart';
-import 'liberatoria_placeholders.dart';
+import '../../template_doc/utils/template_doc_placeholders.dart';
 import 'pdf_opener.dart';
 
 class LiberatoriaCheckinActions {
@@ -41,6 +41,7 @@ class LiberatoriaCheckinActions {
       'data_nascita':
           reg.dataNascita != null ? _fmt.format(reg.dataNascita!) : '',
       'societa': reg.societa ?? '',
+      'email': reg.email,
       'nome_gara': competitionName,
       'data_gara': _fmt.format(dtGara),
       'data': _fmt.format(DateTime.now()),
@@ -116,7 +117,8 @@ class LiberatoriaCheckinActions {
     var current = existing;
     final minor = isMinor(reg.dataNascita, dtGara);
 
-    while (context.mounted) {
+    while (true) {
+      if (!context.mounted) return;
       final delivered = current?.isDone ?? false;
 
       final action = await showDialog<String>(
@@ -225,7 +227,7 @@ class LiberatoriaCheckinActions {
         athleteName: reg.fullName,
         needsTutore: minor,
         logos: logos,
-        renderText: (tutore) => LiberatoriaPlaceholders.render(
+        renderText: (tutore) => TemplateDocPlaceholders.renderPlain(
           template.testo,
           values(
             reg: reg,

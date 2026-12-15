@@ -1,11 +1,11 @@
 {
-    "name": "boulder_competition",
-    "short_name": "boulder_competition",
+    "name": "Boulder Competition",
+    "short_name": "Boulder Competition",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#000000",
+    "theme_color": "#000000",
+    "description": "Boulder Competition - iscrizioni alle gare boulder, risultati e classifiche.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

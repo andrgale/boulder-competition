@@ -21,6 +21,8 @@ android {
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
+        // richiesto da flutter_local_notifications
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -51,4 +53,11 @@ android {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    // richiesto da flutter_local_notifications
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+    // temi Theme.AppCompat (styles.xml), richiesti da local_auth
+    implementation("androidx.appcompat:appcompat:1.7.0")
 }

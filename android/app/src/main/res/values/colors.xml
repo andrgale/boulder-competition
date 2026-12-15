@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Colore di accento delle notifiche (icona e nome app nella notifica) -->
+    <color name="notification_color">#FF2878B5</color>
+</resources>

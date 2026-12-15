@@ -12,6 +12,7 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:boulder_competition/l10n/app_localizations.dart';
+import '../../../shared/help/help_button.dart';
 
 class RegistrationsPage extends StatefulWidget {
   final String competitionId;
@@ -437,6 +438,8 @@ class _RegistrationsPageState extends State<RegistrationsPage> {
         ),
 
         actions: [
+          const HelpButton(),
+
           Tooltip(
             message: tooltipMessage(
               l10n.registrationMessageCustom5,

@@ -8,6 +8,7 @@ import '../../data/menu_translation_service_admin.dart';
 import '../../models/menu_model.dart';
 import '../../models/menu_translation_model.dart';
 import 'package:boulder_competition/l10n/app_localizations.dart';
+import 'package:boulder_competition/core/ui/app_theme.dart';
 
 class MenuTranslationsListPage extends StatefulWidget {
   final MenuModel menu;
@@ -43,7 +44,12 @@ class _MenuTranslationsListPageState extends State<MenuTranslationsListPage> {
     } catch (e) {
       if (!mounted) return;
       setState(() => loading = false);
-      AppSnackbar.error(context, AppLocalizations.of(context)!.administrationMessaggeCustom27(e.toString())); // 'Errore: $e'
+      AppSnackbar.error(
+        context,
+        AppLocalizations.of(
+          context,
+        )!.administrationMessaggeCustom27(e.toString()),
+      ); // 'Errore: $e'
     }
   }
 
@@ -51,17 +57,27 @@ class _MenuTranslationsListPageState extends State<MenuTranslationsListPage> {
     final confirm = await AppConfirmDialog.showDelete(
       context: context,
       title: l10n.administrationMessaggeCustom68, // 'Elimina traduzione'
-      message: l10n.administrationMessaggeCustom69(t.locale, t.label), // 'Vuoi eliminare la traduzione "{locale}" ("{label}")?'
+      message: l10n.administrationMessaggeCustom69(
+        t.locale,
+        t.label,
+      ), // 'Vuoi eliminare la traduzione "{locale}" ("{label}")?'
     );
     if (!confirm || !mounted) return;
 
     try {
       await service.deleteTranslation(t.id);
-      AppSnackbar.success(context, l10n.administrationMessaggeCustom70); // 'Traduzione eliminata'
+      if (!mounted) return;
+      AppSnackbar.success(
+        context,
+        l10n.administrationMessaggeCustom70,
+      ); // 'Traduzione eliminata'
       await loadTranslations();
     } catch (e) {
       if (!mounted) return;
-      AppSnackbar.error(context, l10n.administrationMessaggeCustom27(e.toString())); // 'Errore: $e'
+      AppSnackbar.error(
+        context,
+        l10n.administrationMessaggeCustom27(e.toString()),
+      ); // 'Errore: $e'
     }
   }
 
@@ -80,10 +96,14 @@ class _MenuTranslationsListPageState extends State<MenuTranslationsListPage> {
     return BasePage(
       showBackButton: true,
       title: l10n.administrationMessaggeCustom71, // 'Traduzioni'
-      subtitle: l10n.administrationMessaggeCustom63(widget.menu.label, widget.menu.route), // '"${widget.menu.label}" — ${widget.menu.route}'
+      subtitle: l10n.administrationMessaggeCustom63(
+        widget.menu.label,
+        widget.menu.route,
+      ), // '"${widget.menu.label}" — ${widget.menu.route}'
       loading: loading,
       empty: !loading && translations.isEmpty,
-      emptyMessage: l10n.administrationMessaggeCustom72, // 'Nessuna traduzione configurata (viene usata la label predefinita)'
+      emptyMessage: l10n
+          .administrationMessaggeCustom72, // 'Nessuna traduzione configurata (viene usata la label predefinita)'
       actions: [
         FilledButton.icon(
           onPressed: canAdd
@@ -96,14 +116,16 @@ class _MenuTranslationsListPageState extends State<MenuTranslationsListPage> {
                 }
               : null,
           icon: const Icon(Icons.add),
-          label: Text(l10n.administrationMessaggeCustom62), // 'Nuova Traduzione'
+          label: Text(
+            l10n.administrationMessaggeCustom62,
+          ), // 'Nuova Traduzione'
         ),
       ],
       child: Card(
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
-          side: const BorderSide(color: Color(0xFFE5E7EB)),
+          side: BorderSide(color: context.softBorder),
         ),
         clipBehavior: Clip.antiAlias,
         child: Column(
@@ -111,7 +133,7 @@ class _MenuTranslationsListPageState extends State<MenuTranslationsListPage> {
             // riga informativa con la label di default (fallback)
             Container(
               width: double.infinity,
-              color: const Color(0xFFF6F8FB),
+              color: context.pageBackground(const Color(0xFFF6F8FB)),
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
               child: Row(
                 children: [
@@ -119,7 +141,9 @@ class _MenuTranslationsListPageState extends State<MenuTranslationsListPage> {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      l10n.administrationMessaggeCustom73(widget.menu.label), // 'Label predefinita (fallback): "${widget.menu.label}"'
+                      l10n.administrationMessaggeCustom73(
+                        widget.menu.label,
+                      ), // 'Label predefinita (fallback): "${widget.menu.label}"'
                       style: const TextStyle(color: Colors.grey, fontSize: 13),
                     ),
                   ),
@@ -162,13 +186,13 @@ class _TranslationTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Container(
-      decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: Color(0xFFE5E7EB))),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: context.softBorder)),
       ),
       child: ListTile(
         leading: CircleAvatar(
           radius: 16,
-          backgroundColor: Colors.blue.shade50,
+          backgroundColor: context.tint(Colors.blue),
           child: Text(
             translation.locale.toUpperCase(),
             style: TextStyle(

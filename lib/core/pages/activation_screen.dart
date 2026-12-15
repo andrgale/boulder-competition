@@ -1,7 +1,6 @@
 import 'package:boulder_competition/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-
 class ActivationScreen extends StatefulWidget {
   final Future<void> Function(String clientId, String password) onSubmit;
   final String? error;
@@ -43,11 +42,16 @@ class _ActivationScreenState extends State<ActivationScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(l10n.loginMessageCustom17, style: const TextStyle(fontSize: 20)), // Attivazione dispositivo
+                Text(
+                  l10n.loginMessageCustom17,
+                  style: const TextStyle(fontSize: 20),
+                ), // Attivazione dispositivo
                 const SizedBox(height: 16),
                 TextField(
                   controller: _clientIdController,
-                  decoration: InputDecoration(labelText: l10n.loginMessageCustom18), // Codice cliente
+                  decoration: InputDecoration(
+                    labelText: l10n.loginMessageCustom18,
+                  ), // Codice cliente
                   textCapitalization: TextCapitalization.characters,
                 ),
                 const SizedBox(height: 12),
@@ -57,22 +61,29 @@ class _ActivationScreenState extends State<ActivationScreen> {
                   decoration: InputDecoration(
                     labelText: l10n.loginMessageCustom3, // Password
                     suffixIcon: IconButton(
-                      icon: Icon(_obscure ? Icons.visibility : Icons.visibility_off),
+                      icon: Icon(
+                        _obscure ? Icons.visibility : Icons.visibility_off,
+                      ),
                       onPressed: () => setState(() => _obscure = !_obscure),
                     ),
                   ),
                 ),
                 if (widget.error != null) ...[
                   const SizedBox(height: 8),
-                  Text(widget.error!, style: const TextStyle(color: Colors.red)),
+                  Text(
+                    widget.error!,
+                    style: const TextStyle(color: Colors.red),
+                  ),
                 ],
                 const SizedBox(height: 16),
                 FilledButton(
                   onPressed: _submitting ? null : _submit,
                   child: _submitting
                       ? const SizedBox(
-                          width: 20, height: 20,
-                          child: CircularProgressIndicator(strokeWidth: 2))
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
                       : Text(l10n.loginMessageCustom19), // Attiva
                 ),
               ],

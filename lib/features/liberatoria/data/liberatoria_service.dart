@@ -1,62 +1,45 @@
-
+import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../models/liberatoria_logo_item.dart';
-import '../models/liberatoria_template_model.dart';
-import 'package:flutter/foundation.dart';
+import '../../template_doc/data/template_doc_service.dart';
 import '../models/liberatoria_atleta_model.dart';
+import '../models/liberatoria_template_model.dart';
 
+/// Liberatorie della gara.
+///
+/// Il testo e i loghi sono un template documento (template_doc di tipo
+/// 'liberatoria') scelto nella gara (competitions.template_liberatoria_id):
+/// si gestiscono in Amministrazione › Template documenti e si usa la versione
+/// pubblicata. Qui restano le liberatorie degli atleti (liberatorie_atleti) e
+/// i PDF firmati.
 class LiberatoriaService {
   final supabase = Supabase.instance.client;
 
-  static const String logosBucket = 'liberatoria-logos';
   static const String signedBucket = 'liberatorie-firmate';
 
+  final _templateDocService = TemplateDocService();
+
+  /// Versione pubblicata del template della gara; null se la gara non ha un
+  /// template o il template non ha una versione pubblicata.
   Future<LiberatoriaTemplateModel?> getLatestTemplate(
     String competitionId,
   ) async {
-    final row = await supabase
-        .from('liberatoria_template')
-        .select()
-        .eq('competition_id', competitionId)
-        .order('versione', ascending: false)
-        .limit(1)
+    final competition = await supabase
+        .from('competitions')
+        .select('template_liberatoria_id')
+        .eq('id', competitionId)
         .maybeSingle();
-
-    return row == null ? null : LiberatoriaTemplateModel.fromMap(row);
+    final templateId = competition?['template_liberatoria_id'] as String?;
+    if (templateId == null) return null;
+    final version =
+        await _templateDocService.getPublishedByTemplateId(templateId);
+    return version == null
+        ? null
+        : LiberatoriaTemplateModel.fromVersion(version);
   }
 
-  Future<Uint8List> downloadLogo(String path) {
-    return supabase.storage.from(logosBucket).download(path);
-  }
-
-  /// Carica un nuovo logo. Il nome è sempre univoco: nessuna sovrascrittura.
-  Future<String> _uploadLogo(
-    String competitionId,
-    LiberatoriaLogoItem logo,
-  ) async {
-    final path =
-        '$competitionId/${DateTime.now().microsecondsSinceEpoch}.${logo.extension}';
-
-    await supabase.storage.from(logosBucket).uploadBinary(
-          path,
-          logo.bytes,
-          fileOptions: FileOptions(
-            contentType: logo.contentType,
-            upsert: false,
-          ),
-        );
-
-    return path;
-  }
-
-  bool _samePaths(List<String> a, List<String> b) {
-    if (a.length != b.length) return false;
-    for (var i = 0; i < a.length; i++) {
-      if (a[i] != b[i]) return false;
-    }
-    return true;
-  }
+  Future<Uint8List> downloadLogo(String path) =>
+      _templateDocService.downloadLogo(path);
 
   Stream<List<LiberatoriaAtletaModel>> watchByCompetition(String competitionId) {
     return supabase
@@ -78,7 +61,6 @@ class LiberatoriaService {
     return p?['id'] as String?;
   }
 
-  /// Cartacea: crea il record (stampata) o aggiorna lo stato (stampata/consegnata).
   /// Cartacea: crea il record (stampata) o aggiorna lo stato.
   /// Restituisce l'id del record.
   Future<String> setPaperState({
@@ -98,7 +80,7 @@ class LiberatoriaService {
           .insert({
             'competition_id': competitionId,
             'registration_id': registrationId,
-            'template_id': templateId,
+            'template_version_id': templateId,
             'modalita': 'cartacea',
             'stato': stato,
             'firmato_il': firmatoIl,
@@ -141,7 +123,7 @@ class LiberatoriaService {
     await supabase.from('liberatorie_atleti').insert({
       'competition_id': competitionId,
       'registration_id': registrationId,
-      'template_id': templateId,
+      'template_version_id': templateId,
       'modalita': 'digitale',
       'stato': 'firmata',
       'pdf_path': path,
@@ -154,54 +136,5 @@ class LiberatoriaService {
 
   Future<Uint8List> downloadSigned(String path) {
     return supabase.storage.from(signedBucket).download(path);
-  }
-
-  /// Crea una nuova versione SOLO se cambiano testo o loghi.
-  /// Restituisce true se è stata creata una nuova versione.
-  Future<bool> saveTemplateIfChanged({
-    required String competitionId,
-    required String testo,
-    required List<LiberatoriaLogoItem> logos,
-  }) async {
-    final latest = await getLatestTemplate(competitionId);
-    final testoTrim = testo.trim();
-
-    final hasNewLogos = logos.any((l) => l.isNew);
-
-    // Se non ci sono loghi nuovi posso confrontare prima di caricare qualsiasi cosa
-    if (!hasNewLogos && latest != null) {
-      final currentPaths = logos.map((l) => l.path!).toList();
-      if (latest.testo.trim() == testoTrim &&
-          _samePaths(latest.logoPaths, currentPaths)) {
-        return false;
-      }
-    }
-
-    // Upload dei soli loghi nuovi, mantenendo l'ordine scelto
-    final paths = <String>[];
-    for (final logo in logos) {
-      paths.add(logo.isNew ? await _uploadLogo(competitionId, logo) : logo.path!);
-    }
-
-    final user = supabase.auth.currentUser;
-    String? profileId;
-    if (user != null) {
-      final profile = await supabase
-          .from('profiles')
-          .select('id')
-          .eq('auth_user_id', user.id)
-          .maybeSingle();
-      profileId = profile?['id'] as String?;
-    }
-
-    await supabase.from('liberatoria_template').insert({
-      'competition_id': competitionId,
-      'versione': (latest?.versione ?? 0) + 1,
-      'testo': testoTrim,
-      'logo_paths': paths,
-      'created_by': profileId,
-    });
-
-    return true;
   }
 }
