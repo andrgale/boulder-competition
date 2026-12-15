@@ -86,3 +86,26 @@ jobs:
             -H "Authorization: Bearer ${SUPABASE_PUBLISHABLE_KEY}" \
             -H 'Accept: application/json'
           echo 'keep_alive table ping succeeded.'
+
+      # ---------------------------------------------------------------------
+      # Notifica ntfy di esecuzione completata con successo
+      # ---------------------------------------------------------------------
+      - name: Notifica ntfy (successo)
+        if: success()
+        shell: bash
+        env:
+          NTFY_TOPIC: boulder-competition
+          WF_NAME: ${{ github.workflow }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          MSG=$(printf '🧗 %s completato con successo!\n\n📦 Repo: %s\n🌿 Branch: %s\n👤 Avviato da: %s (%s)\n🔢 Run #%s' \
+            "$WF_NAME" "${{ github.repository }}" "${{ github.ref_name }}" \
+            "${{ github.actor }}" "${{ github.event_name }}" "${{ github.run_number }}")
+          curl -fsS -m 15 --retry 3 \
+            -H "Title: Workflow completato" \
+            -H "Tags: white_check_mark,zap" \
+            -H "Priority: default" \
+            -H "Click: $RUN_URL" \
+            -H "Actions: view, Apri run, $RUN_URL" \
+            --data-binary "$MSG" \
+            "https://ntfy.sh/$NTFY_TOPIC" > /dev/null || echo "::warning::Notifica ntfy non inviata"

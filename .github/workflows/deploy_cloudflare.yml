@@ -77,7 +77,7 @@ jobs:
         if: success()
         shell: bash
         env:
-          NTFY_TOPIC: boulder-competition-gh-wf
+          NTFY_TOPIC: boulder-competition
           WF_NAME: ${{ github.workflow }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
