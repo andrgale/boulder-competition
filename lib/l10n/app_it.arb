@@ -536,11 +536,11 @@
   "@registrationMessageCustom28": {
     "description": "Etichetta campo sesso"
   },
-  "registrationMessageCustom29": "M",
+  "registrationMessageCustom29": "Maschio",
   "@registrationMessageCustom29": {
     "description": "Opzione sesso: maschile (registro)"
   },
-  "registrationMessageCustom30": "F",
+  "registrationMessageCustom30": "Femmina",
   "@registrationMessageCustom30": {
     "description": "Opzione sesso: femminile (registro)"
   },
@@ -584,6 +584,36 @@
   "@registrationMessageCustom40": {
     "description": "Testo del pulsante per aggiornare l'iscrizione"
   },
+  "registrationGymPick": "Scegli dai soci della palestra",
+  "@registrationGymPick": {"description": "Pulsante della nuova iscrizione: sceglie il socio da gym_administrator"},
+  "registrationGymSearchHint": "Cerca per cognome, nome o n. socio",
+  "@registrationGymSearchHint": {"description": "Campo di ricerca soci palestra"},
+  "registrationGymMinChars": "Scrivi almeno 2 caratteri",
+  "@registrationGymMinChars": {"description": "Ricerca soci palestra: testo troppo corto"},
+  "registrationGymNoResults": "Nessun socio attivo trovato",
+  "@registrationGymNoResults": {"description": "Ricerca soci palestra senza risultati"},
+  "registrationGymNotConfigured": "Integrazione con la palestra non configurata: mancano i secret GYM_SOCI_* della funzione soci-palestra.",
+  "@registrationGymNotConfigured": {"description": "Ricerca soci palestra: integrazione non configurata"},
+  "registrationGymForbidden": "Non hai il permesso di cercare i soci della palestra (soci.palestra.read).",
+  "@registrationGymForbidden": {"description": "Ricerca soci palestra: permesso mancante"},
+  "registrationGymError": "La palestra non ha risposto o ha rifiutato la richiesta: verifica id e segreto dell'integrazione.",
+  "@registrationGymError": {"description": "Ricerca soci palestra: errore lato palestra"},
+  "registrationGymNetwork": "Ricerca non riuscita: controlla la connessione e riprova.",
+  "@registrationGymNetwork": {"description": "Ricerca soci palestra: errore di rete"},
+  "registrationGymNoEmail": "senza email",
+  "@registrationGymNoEmail": {"description": "Socio palestra senza email"},
+  "registrationGymMemberNr": "N. socio {nr}",
+  "@registrationGymMemberNr": {"description": "Numero del socio della palestra", "placeholders": {"nr": {"type": "String"}}},
+  "registrationGymLinked": "Dati riportati dal socio della palestra {socio}",
+  "@registrationGymLinked": {"description": "Iscrizione collegata a un socio della palestra", "placeholders": {"socio": {"type": "String"}}},
+  "registrationGymMissingEmail": "Il socio non ha l'email in palestra: inseriscila prima di salvare.",
+  "@registrationGymMissingEmail": {"description": "Socio palestra senza email"},
+  "registrationGymUnlink": "Scollega dal socio della palestra",
+  "@registrationGymUnlink": {"description": "Tooltip per togliere il collegamento al socio"},
+  "registrationGymAlreadyRegistered": "Questo socio della palestra è già iscritto alla gara.",
+  "@registrationGymAlreadyRegistered": {"description": "Socio palestra già iscritto"},
+  "registrationGymPrivacyNote": "Solo soci attivi. La palestra registra ogni ricerca con il tuo utente.",
+  "@registrationGymPrivacyNote": {"description": "Nota privacy nella ricerca soci palestra"},
   "registrationMessageCustom41": "Crea",
   "@registrationMessageCustom41": {
     "description": "Testo del pulsante per creare l'iscrizione"

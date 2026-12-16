@@ -456,6 +456,62 @@ class AppLocalizationsIt extends AppLocalizations {
   String get registrationMessageCustom40 => 'Aggiorna';
 
   @override
+  String get registrationGymPick => 'Scegli dai soci della palestra';
+
+  @override
+  String get registrationGymSearchHint => 'Cerca per cognome, nome o n. socio';
+
+  @override
+  String get registrationGymMinChars => 'Scrivi almeno 2 caratteri';
+
+  @override
+  String get registrationGymNoResults => 'Nessun socio attivo trovato';
+
+  @override
+  String get registrationGymNotConfigured =>
+      'Integrazione con la palestra non configurata: mancano i secret GYM_SOCI_* della funzione soci-palestra.';
+
+  @override
+  String get registrationGymForbidden =>
+      'Non hai il permesso di cercare i soci della palestra (soci.palestra.read).';
+
+  @override
+  String get registrationGymError =>
+      'La palestra non ha risposto o ha rifiutato la richiesta: verifica id e segreto dell\'integrazione.';
+
+  @override
+  String get registrationGymNetwork =>
+      'Ricerca non riuscita: controlla la connessione e riprova.';
+
+  @override
+  String get registrationGymNoEmail => 'senza email';
+
+  @override
+  String registrationGymMemberNr(String nr) {
+    return 'N. socio $nr';
+  }
+
+  @override
+  String registrationGymLinked(String socio) {
+    return 'Dati riportati dal socio della palestra $socio';
+  }
+
+  @override
+  String get registrationGymMissingEmail =>
+      'Il socio non ha l\'email in palestra: inseriscila prima di salvare.';
+
+  @override
+  String get registrationGymUnlink => 'Scollega dal socio della palestra';
+
+  @override
+  String get registrationGymAlreadyRegistered =>
+      'Questo socio della palestra è già iscritto alla gara.';
+
+  @override
+  String get registrationGymPrivacyNote =>
+      'Solo soci attivi. La palestra registra ogni ricerca con il tuo utente.';
+
+  @override
   String get registrationMessageCustom41 => 'Crea';
 
   @override

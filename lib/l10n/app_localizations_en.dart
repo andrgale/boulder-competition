@@ -455,6 +455,63 @@ class AppLocalizationsEn extends AppLocalizations {
   String get registrationMessageCustom40 => 'Update';
 
   @override
+  String get registrationGymPick => 'Choose from gym members';
+
+  @override
+  String get registrationGymSearchHint =>
+      'Search by surname, name or member no.';
+
+  @override
+  String get registrationGymMinChars => 'Type at least 2 characters';
+
+  @override
+  String get registrationGymNoResults => 'No active member found';
+
+  @override
+  String get registrationGymNotConfigured =>
+      'Gym integration not configured: the GYM_SOCI_* secrets of the soci-palestra function are missing.';
+
+  @override
+  String get registrationGymForbidden =>
+      'You are not allowed to search gym members (soci.palestra.read).';
+
+  @override
+  String get registrationGymError =>
+      'The gym did not answer or refused the request: check the integration id and secret.';
+
+  @override
+  String get registrationGymNetwork =>
+      'Search failed: check the connection and try again.';
+
+  @override
+  String get registrationGymNoEmail => 'no email';
+
+  @override
+  String registrationGymMemberNr(String nr) {
+    return 'Member no. $nr';
+  }
+
+  @override
+  String registrationGymLinked(String socio) {
+    return 'Details copied from gym member $socio';
+  }
+
+  @override
+  String get registrationGymMissingEmail =>
+      'The member has no email at the gym: enter it before saving.';
+
+  @override
+  String get registrationGymUnlink => 'Unlink from gym member';
+
+  @override
+  String get registrationGymAlreadyRegistered =>
+      'This gym member is already registered for the competition.';
+
+  @override
+  String get registrationGymPrivacyNote =>
+      'Active members only. The gym logs every search with your user.';
+
+  @override
   String get registrationMessageCustom41 => 'Create';
 
   @override

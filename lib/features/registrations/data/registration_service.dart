@@ -132,6 +132,7 @@ class RegistrationService {
     bool isFirstTurn = false,
     bool isSecondTurn = false,
     String ownerRegistration = 'admin',
+    String? socioPalestraId,
   }) async {
     final autoPettorale =
         pettorale ??
@@ -157,6 +158,7 @@ class RegistrationService {
       'is_first_turn': isFirstTurn,
       'is_second_turn': isSecondTurn,
       'owner_registration': ownerRegistration,
+      'socio_palestra_id': ?socioPalestraId,
     }).select('id').single();
     return row['id'] as String;
   }

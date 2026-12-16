@@ -536,11 +536,11 @@
   "@registrationMessageCustom28": {
     "description": "Label for sex field"
   },
-  "registrationMessageCustom29": "M",
+  "registrationMessageCustom29": "Male",
   "@registrationMessageCustom29": {
     "description": "Sex option: male (registration)"
   },
-  "registrationMessageCustom30": "F",
+  "registrationMessageCustom30": "Female",
   "@registrationMessageCustom30": {
     "description": "Sex option: female (registration)"
   },
@@ -584,6 +584,36 @@
   "@registrationMessageCustom40": {
     "description": "Button text to update the registration"
   },
+  "registrationGymPick": "Choose from gym members",
+  "@registrationGymPick": {"description": "Pulsante della nuova iscrizione: sceglie il socio da gym_administrator"},
+  "registrationGymSearchHint": "Search by surname, name or member no.",
+  "@registrationGymSearchHint": {"description": "Campo di ricerca soci palestra"},
+  "registrationGymMinChars": "Type at least 2 characters",
+  "@registrationGymMinChars": {"description": "Ricerca soci palestra: testo troppo corto"},
+  "registrationGymNoResults": "No active member found",
+  "@registrationGymNoResults": {"description": "Ricerca soci palestra senza risultati"},
+  "registrationGymNotConfigured": "Gym integration not configured: the GYM_SOCI_* secrets of the soci-palestra function are missing.",
+  "@registrationGymNotConfigured": {"description": "Ricerca soci palestra: integrazione non configurata"},
+  "registrationGymForbidden": "You are not allowed to search gym members (soci.palestra.read).",
+  "@registrationGymForbidden": {"description": "Ricerca soci palestra: permesso mancante"},
+  "registrationGymError": "The gym did not answer or refused the request: check the integration id and secret.",
+  "@registrationGymError": {"description": "Ricerca soci palestra: errore lato palestra"},
+  "registrationGymNetwork": "Search failed: check the connection and try again.",
+  "@registrationGymNetwork": {"description": "Ricerca soci palestra: errore di rete"},
+  "registrationGymNoEmail": "no email",
+  "@registrationGymNoEmail": {"description": "Socio palestra senza email"},
+  "registrationGymMemberNr": "Member no. {nr}",
+  "@registrationGymMemberNr": {"description": "Numero del socio della palestra", "placeholders": {"nr": {"type": "String"}}},
+  "registrationGymLinked": "Details copied from gym member {socio}",
+  "@registrationGymLinked": {"description": "Iscrizione collegata a un socio della palestra", "placeholders": {"socio": {"type": "String"}}},
+  "registrationGymMissingEmail": "The member has no email at the gym: enter it before saving.",
+  "@registrationGymMissingEmail": {"description": "Socio palestra senza email"},
+  "registrationGymUnlink": "Unlink from gym member",
+  "@registrationGymUnlink": {"description": "Tooltip per togliere il collegamento al socio"},
+  "registrationGymAlreadyRegistered": "This gym member is already registered for the competition.",
+  "@registrationGymAlreadyRegistered": {"description": "Socio palestra già iscritto"},
+  "registrationGymPrivacyNote": "Active members only. The gym logs every search with your user.",
+  "@registrationGymPrivacyNote": {"description": "Nota privacy nella ricerca soci palestra"},
   "registrationMessageCustom41": "Create",
   "@registrationMessageCustom41": {
     "description": "Button text to create the registration"

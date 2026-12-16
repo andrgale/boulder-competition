@@ -7,6 +7,9 @@ import '../models/registration_model.dart';
 import '../data/registration_service.dart';
 import 'package:boulder_competition/l10n/app_localizations.dart';
 import '../../../shared/help/help_button.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
+import '../data/soci_palestra_service.dart';
+import '../widgets/soci_palestra_picker_dialog.dart';
 
 class RegistrationFormPage extends StatefulWidget {
   final String competitionId;
@@ -54,6 +57,13 @@ class _RegistrationFormPageState
   String? sesso;
 
   DateTime? dataNascita;
+
+  // Soci della palestra (gym_administrator): il pulsante compare solo nelle
+  // nuove iscrizioni, con il permesso soci.palestra.read e l'integrazione
+  // configurata (secret GYM_SOCI_* della Edge Function soci-palestra).
+  final _sociPalestra = SociPalestraService();
+  bool _sociPalestraDisponibile = false;
+  SocioPalestra? _socioPalestra;
 
   bool flPresente = false;
   bool flPagato = false;
@@ -121,6 +131,33 @@ class _RegistrationFormPageState
     pettoraleCtrl = TextEditingController();
 
     _initPettorale();
+    if (!isEdit) _initSociPalestra();
+  }
+
+  Future<void> _initSociPalestra() async {
+    final available = await _sociPalestra.isAvailable();
+    if (!mounted || !available) return;
+    setState(() => _sociPalestraDisponibile = true);
+  }
+
+  /// Sceglie un socio della palestra e ne riporta i dati nel modulo.
+  /// I campi restano modificabili; i dati mancanti (es. email) vanno
+  /// completati a mano prima di salvare.
+  Future<void> _scegliSocioPalestra() async {
+    final socio = await showSociPalestraPicker(context, service: _sociPalestra);
+    if (socio == null || !mounted) return;
+    setState(() {
+      _socioPalestra = socio;
+      cognomeCtrl.text = socio.cognome;
+      nomeCtrl.text = socio.nome;
+      emailCtrl.text = socio.email ?? '';
+      if (socio.sesso != null) sesso = socio.sesso;
+      if (socio.dataNascita != null) {
+        dataNascita = socio.dataNascita;
+        dataNascitaController.text = formatDate(socio.dataNascita);
+      }
+    });
+    formKey.currentState?.validate();
   }
 
   Future<void> _initPettorale() async {
@@ -356,6 +393,7 @@ class _RegistrationFormPageState
           isFirstTurn: isFirstTurn,
           isSecondTurn: isSecondTurn,
           ownerRegistration: 'admin',
+          socioPalestraId: _socioPalestra?.id,
         );
 
         // Mail configurate in Parametri › Mail (non bloccano il salvataggio).
@@ -377,6 +415,14 @@ class _RegistrationFormPageState
         );
       }
     } 
+    on PostgrestException catch (e) {
+      if (!mounted) return;
+      // Indice univoco gara + socio della palestra: socio già iscritto.
+      final message = e.code == '23505' && _socioPalestra != null
+          ? AppLocalizations.of(context)!.registrationGymAlreadyRegistered
+          : 'Error: ${e.message}';
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+    }
     catch (e) {
      if (!mounted) return;
 
@@ -439,6 +485,36 @@ class _RegistrationFormPageState
           key: formKey,
           child: ListView(
             children: [
+              if (_sociPalestraDisponibile) ...[
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: OutlinedButton.icon(
+                    onPressed: loading ? null : _scegliSocioPalestra,
+                    icon: const Icon(Icons.groups_outlined),
+                    label: Text(l10n.registrationGymPick),
+                  ),
+                ),
+                if (_socioPalestra != null)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.link),
+                    title: Text(l10n.registrationGymLinked(
+                      '${_socioPalestra!.cognome} ${_socioPalestra!.nome}'.trim(),
+                    )),
+                    subtitle: _socioPalestra!.email == null
+                        ? Text(
+                            l10n.registrationGymMissingEmail,
+                            style: TextStyle(color: Theme.of(context).colorScheme.error),
+                          )
+                        : null,
+                    trailing: IconButton(
+                      tooltip: l10n.registrationGymUnlink,
+                      icon: const Icon(Icons.link_off),
+                      onPressed: () => setState(() => _socioPalestra = null),
+                    ),
+                  ),
+                const SizedBox(height: 8),
+              ],
               TextFormField(
                 controller: cognomeCtrl,
                 decoration: InputDecoration(
@@ -505,8 +581,8 @@ class _RegistrationFormPageState
               DropdownButtonFormField<String>(
                 initialValue: sesso,
                 items: [
-                  DropdownMenuItem(value: 'M', child: Text(l10n.registrationMessageCustom29)), // 'M'
-                  DropdownMenuItem(value: 'F', child: Text(l10n.registrationMessageCustom30)), // 'F'
+                  DropdownMenuItem(value: 'M', child: Text(l10n.registrationMessageCustom29)), // 'Maschio'
+                  DropdownMenuItem(value: 'F', child: Text(l10n.registrationMessageCustom30)), // 'Femmina'
                 ],
                 onChanged: (v) => setState(() => sesso = v),
                 decoration: InputDecoration(

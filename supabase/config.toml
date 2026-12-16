@@ -73,6 +73,13 @@ verify_jwt = false
 import_map = "./functions/reset-athlete-password/deno.json"
 entrypoint = "./functions/reset-athlete-password/index.ts"
 
+[functions.soci-palestra]
+enabled = true
+# JWT verificato nella funzione (getUser + permesso soci.palestra.read)
+verify_jwt = false
+import_map = "./functions/soci-palestra/deno.json"
+entrypoint = "./functions/soci-palestra/index.ts"
+
 [functions.send-push-notification]
 enabled = true
 verify_jwt = false

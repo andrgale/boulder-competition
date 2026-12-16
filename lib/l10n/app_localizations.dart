@@ -914,6 +914,96 @@ abstract class AppLocalizations {
   /// **'Update'**
   String get registrationMessageCustom40;
 
+  /// Pulsante della nuova iscrizione: sceglie il socio da gym_administrator
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gym members'**
+  String get registrationGymPick;
+
+  /// Campo di ricerca soci palestra
+  ///
+  /// In en, this message translates to:
+  /// **'Search by surname, name or member no.'**
+  String get registrationGymSearchHint;
+
+  /// Ricerca soci palestra: testo troppo corto
+  ///
+  /// In en, this message translates to:
+  /// **'Type at least 2 characters'**
+  String get registrationGymMinChars;
+
+  /// Ricerca soci palestra senza risultati
+  ///
+  /// In en, this message translates to:
+  /// **'No active member found'**
+  String get registrationGymNoResults;
+
+  /// Ricerca soci palestra: integrazione non configurata
+  ///
+  /// In en, this message translates to:
+  /// **'Gym integration not configured: the GYM_SOCI_* secrets of the soci-palestra function are missing.'**
+  String get registrationGymNotConfigured;
+
+  /// Ricerca soci palestra: permesso mancante
+  ///
+  /// In en, this message translates to:
+  /// **'You are not allowed to search gym members (soci.palestra.read).'**
+  String get registrationGymForbidden;
+
+  /// Ricerca soci palestra: errore lato palestra
+  ///
+  /// In en, this message translates to:
+  /// **'The gym did not answer or refused the request: check the integration id and secret.'**
+  String get registrationGymError;
+
+  /// Ricerca soci palestra: errore di rete
+  ///
+  /// In en, this message translates to:
+  /// **'Search failed: check the connection and try again.'**
+  String get registrationGymNetwork;
+
+  /// Socio palestra senza email
+  ///
+  /// In en, this message translates to:
+  /// **'no email'**
+  String get registrationGymNoEmail;
+
+  /// Numero del socio della palestra
+  ///
+  /// In en, this message translates to:
+  /// **'Member no. {nr}'**
+  String registrationGymMemberNr(String nr);
+
+  /// Iscrizione collegata a un socio della palestra
+  ///
+  /// In en, this message translates to:
+  /// **'Details copied from gym member {socio}'**
+  String registrationGymLinked(String socio);
+
+  /// Socio palestra senza email
+  ///
+  /// In en, this message translates to:
+  /// **'The member has no email at the gym: enter it before saving.'**
+  String get registrationGymMissingEmail;
+
+  /// Tooltip per togliere il collegamento al socio
+  ///
+  /// In en, this message translates to:
+  /// **'Unlink from gym member'**
+  String get registrationGymUnlink;
+
+  /// Socio palestra già iscritto
+  ///
+  /// In en, this message translates to:
+  /// **'This gym member is already registered for the competition.'**
+  String get registrationGymAlreadyRegistered;
+
+  /// Nota privacy nella ricerca soci palestra
+  ///
+  /// In en, this message translates to:
+  /// **'Active members only. The gym logs every search with your user.'**
+  String get registrationGymPrivacyNote;
+
   /// Button text to create the registration
   ///
   /// In en, this message translates to:
