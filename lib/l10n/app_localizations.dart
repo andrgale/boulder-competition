@@ -8184,6 +8184,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Error loading devices: {error}'**
   String devicesMessageCustom8(Object error);
+
+  /// Sicurezza, dispositivi: totalizzatore complessivo
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get devicesMessageCustom9;
 }
 
 class _AppLocalizationsDelegate

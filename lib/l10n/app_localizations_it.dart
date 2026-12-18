@@ -4572,4 +4572,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String devicesMessageCustom8(Object error) {
     return 'Errore durante il caricamento dei dispositivi: $error';
   }
+
+  @override
+  String get devicesMessageCustom9 => 'Totale';
 }

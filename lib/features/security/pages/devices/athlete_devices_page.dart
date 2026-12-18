@@ -70,6 +70,13 @@ class _AthleteDevicesPageState extends State<AthleteDevicesPage> {
     AthleteDeviceType.web => Icons.language,
   };
 
+  Color _typeColor(AthleteDeviceType type) => switch (type) {
+    AthleteDeviceType.ios => Colors.blue.shade600,
+    AthleteDeviceType.android => Colors.green.shade600,
+    AthleteDeviceType.iosAndroid => Colors.purple.shade400,
+    AthleteDeviceType.web => Colors.orange.shade800,
+  };
+
   @override
   Widget build(BuildContext context) {
     return BasePage(
@@ -80,7 +87,44 @@ class _AthleteDevicesPageState extends State<AthleteDevicesPage> {
       loading: _loading,
       empty: _devices.isEmpty,
       emptyMessage: l10n.devicesMessageCustom7,
-      child: context.responsive.isMobile ? _buildMobileList() : _buildTable(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _buildTotals(),
+          const SizedBox(height: 16),
+          Expanded(
+            child: context.responsive.isMobile
+                ? _buildMobileList()
+                : _buildTable(),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Numero di atleti in totale e per tipo di telefono. Ogni riga dell'elenco è
+  /// contata una volta sola: la somma dei tipi è uguale al totale.
+  Widget _buildTotals() {
+    int count(AthleteDeviceType type) =>
+        _devices.where((d) => d.type == type).length;
+    return Wrap(
+      spacing: 12,
+      runSpacing: 12,
+      children: [
+        _TotalCard(
+          icon: Icons.people_outline,
+          color: Colors.blueGrey,
+          label: l10n.devicesMessageCustom9, // Totale
+          value: _devices.length,
+        ),
+        for (final type in AthleteDeviceType.values)
+          _TotalCard(
+            icon: _typeIcon(type),
+            color: _typeColor(type),
+            label: _typeLabel(type),
+            value: count(type),
+          ),
+      ],
     );
   }
 
@@ -92,7 +136,7 @@ class _AthleteDevicesPageState extends State<AthleteDevicesPage> {
         final d = _devices[i];
         return Card(
           child: ListTile(
-            leading: Icon(_typeIcon(d.type)),
+            leading: Icon(_typeIcon(d.type), color: _typeColor(d.type)),
             title: Text(
               '${d.cognome} ${d.nome}',
               style: const TextStyle(fontWeight: FontWeight.bold),
@@ -134,7 +178,11 @@ class _AthleteDevicesPageState extends State<AthleteDevicesPage> {
                     Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(_typeIcon(d.type), size: 20),
+                        Icon(
+                          _typeIcon(d.type),
+                          size: 20,
+                          color: _typeColor(d.type),
+                        ),
                         const SizedBox(width: 8),
                         Text(_typeLabel(d.type)),
                       ],
@@ -145,6 +193,54 @@ class _AthleteDevicesPageState extends State<AthleteDevicesPage> {
               ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Totalizzatore colorato in alto nella pagina.
+class _TotalCard extends StatelessWidget {
+  const _TotalCard({
+    required this.icon,
+    required this.color,
+    required this.label,
+    required this.value,
+  });
+
+  final IconData icon;
+  final Color color;
+  final String label;
+  final int value;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: color.withValues(alpha: 0.4)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, color: color),
+          const SizedBox(width: 12),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '$value',
+                style: textTheme.titleLarge?.copyWith(
+                  color: color,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              Text(label, style: textTheme.bodySmall),
+            ],
+          ),
+        ],
       ),
     );
   }

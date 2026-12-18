@@ -4558,4 +4558,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String devicesMessageCustom8(Object error) {
     return 'Error loading devices: $error';
   }
+
+  @override
+  String get devicesMessageCustom9 => 'Total';
 }

@@ -5921,5 +5921,7 @@
   "devicesMessageCustom7": "Nessun dispositivo registrato",
   "@devicesMessageCustom7": {"description": "Sicurezza, dispositivi: elenco vuoto"},
   "devicesMessageCustom8": "Errore durante il caricamento dei dispositivi: {error}",
-  "@devicesMessageCustom8": {"description": "Sicurezza, dispositivi: errore di caricamento", "placeholders": {"error": {"type": "Object"}}}
+  "@devicesMessageCustom8": {"description": "Sicurezza, dispositivi: errore di caricamento", "placeholders": {"error": {"type": "Object"}}},
+  "devicesMessageCustom9": "Totale",
+  "@devicesMessageCustom9": {"description": "Sicurezza, dispositivi: totalizzatore complessivo"}
 }
