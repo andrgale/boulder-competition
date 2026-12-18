@@ -104,6 +104,12 @@ serve(async (req) => {
           email,
           nome,
           cognome,
+          // NON TOGLIERE: password provvisoria monouso (cambio obbligatorio
+          // al primo accesso). Gli amministratori la leggono da qui se
+          // l'utente perde la mail. Si salva qui, con la service role,
+          // perché chi si auto-registra non è autenticato e la RLS di
+          // profiles blocca l'update fatto dall'app (errore PGRST116).
+          psw_first_time: generatedPassword,
         })
         .select()
         .single()
@@ -220,6 +226,7 @@ serve(async (req) => {
         registration_tokens: registrationTokens,
         // compatibilità con client non aggiornati: primo token, se presente
         registration_token: registrationTokens[0]?.token ?? null,
+        // NON TOGLIERE: l'app la richiede. null = l'utente esisteva già.
         temp_password: generatedPassword,
         sender_name: senderName,
       }),

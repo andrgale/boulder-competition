@@ -8130,6 +8130,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Upload a profile photo: it helps the organisers recognise you'**
   String get athleteHomePhotoReminder;
+
+  /// Popup creazione utenza: l'email appartiene a un utente esistente
+  ///
+  /// In en, this message translates to:
+  /// **'User already added'**
+  String get userExistsMessageCustom1;
 }
 
 class _AppLocalizationsDelegate

@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../../shared/app_snackbar.dart';
 import '../../data/security_profile_service.dart';
+import '../../widgets/user_already_exists_dialog.dart';
 import 'package:boulder_competition/l10n/app_localizations.dart';
 
 class ProfileFormPage extends StatefulWidget {
@@ -93,6 +94,9 @@ class _ProfileFormPageState extends State<ProfileFormPage> {
       if (!mounted) return;
 
       Navigator.pop(context, true);
+    } on UserAlreadyExistsException {
+      if (!mounted) return;
+      await showUserAlreadyExistsDialog(context);
     } catch (e) {
       if (!mounted) return;
       AppSnackbar.error(

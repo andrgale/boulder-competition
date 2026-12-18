@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:boulder_competition/core/services/email_service.dart';
 import 'package:flutter/foundation.dart' show debugPrint;
-import 'package:boulder_competition/features/security/models/security_profile_model.dart';
 //import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -73,10 +72,9 @@ class AthleteRegistrationService {
       );
     }
 
-    await updatePswFirstTime(
-      profileId: profileId,
-      pswFirstTime: tempPassword,
-    );
+    // La password provvisoria la salva create-athlete-user in
+    // profiles.psw_first_time: qui l'utente non è autenticato e la RLS di
+    // profiles non gli permette l'update.
 
     unawaited(() async {
       for (final item in registrationTokens) {
@@ -88,6 +86,8 @@ class AthleteRegistrationService {
             toName: '$nome $cognome'.trim(),
             templateCode: item.templateCode,
             context: {'profile_id': profileId},
+            // Password provvisoria: la fornisce sempre il chiamante.
+            variables: {'PASSWORD': tempPassword},
             registrationToken: item.token,
           );
         } catch (error) {
@@ -99,20 +99,6 @@ class AthleteRegistrationService {
     return profileId;
   }
 
-
-  Future<SecurityProfileModel> updatePswFirstTime({
-    required String profileId,
-    required String? pswFirstTime,
-  }) async {
-    final row = await _supabase
-        .from('profiles')
-        .update({'psw_first_time': pswFirstTime})
-        .eq('id', profileId)
-        .select()
-        .single();
-
-    return SecurityProfileModel.fromMap(row);
-  }
 
   // Future<void> sendTemplateEmail({
   //   required String email,

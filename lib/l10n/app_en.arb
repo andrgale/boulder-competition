@@ -5903,5 +5903,7 @@
   "athleteHomePhotoReminder": "Upload a profile photo: it helps the organisers recognise you",
   "@athleteHomePhotoReminder": {
     "description": "Boulder Competition"
-  }
+  },
+  "userExistsMessageCustom1": "User already added",
+  "@userExistsMessageCustom1": {"description": "Popup creazione utenza: l'email appartiene a un utente esistente"}
 }

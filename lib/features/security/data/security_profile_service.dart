@@ -11,6 +11,17 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../shared/profile_photo/profile_photo_ref.dart';
 import '../models/security_profile_model.dart';
 
+/// Creazione utenza: l'email è già presente in Authentication, quindi
+/// create-athlete-user non genera una nuova password (temp_password = null).
+class UserAlreadyExistsException implements Exception {
+  const UserAlreadyExistsException(this.email);
+
+  final String email;
+
+  @override
+  String toString() => 'Utente già inserito: $email';
+}
+
 class SecurityProfileService {
   SecurityProfileService(this._supabase, this._emailService);
 
@@ -231,6 +242,11 @@ class SecurityProfileService {
 
     if (profileId == null) {
       throw StateError('create-athlete-user non ha restituito profile_id');
+    }
+
+    // temp_password presente ma null: l'utente esisteva già.
+    if (data.containsKey('temp_password') && tempPassword == null) {
+      throw UserAlreadyExistsException(email);
     }
 
     if (tempPassword == null || tempPassword.isEmpty) {

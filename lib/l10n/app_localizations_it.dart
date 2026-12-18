@@ -4542,4 +4542,7 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get athleteHomePhotoReminder =>
       'Carica una foto profilo: aiuta gli organizzatori a riconoscerti';
+
+  @override
+  String get userExistsMessageCustom1 => 'Utente già inserito';
 }
