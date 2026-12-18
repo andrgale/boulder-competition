@@ -83,6 +83,13 @@ class SecurityDashboardPage extends StatelessWidget {
         route: '/security/log',
         color: Colors.blueGrey,
       ),
+      _SecurityCard(
+        icon: Icons.devices,
+        title: l10n.devicesMessageCustom1, // Dispositivi
+        description: l10n.devicesMessageCustom2,
+        route: '/security/dispositivi',
+        color: Colors.cyan.shade700,
+      ),
     ];
 
     return BasePage(

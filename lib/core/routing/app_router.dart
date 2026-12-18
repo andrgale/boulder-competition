@@ -12,6 +12,7 @@ import '../../features/notifiche/pages/notification_form_page.dart';
 import '../../features/notifiche/pages/notification_translations_list_page.dart';
 import '../../features/notifiche/pages/notification_translation_form_page.dart';
 import '../../features/cancellazione_account/pages/account_deletion_requests_page.dart';
+import '../../features/security/pages/devices/athlete_devices_page.dart';
 import '../../features/security/pages/log/security_log_page.dart';
 import 'package:boulder_competition/features/athlete/pages/athlete_check_in_scan_page.dart';
 import 'package:boulder_competition/features/athlete/pages/athlete_statistics_form_page.dart';
@@ -788,6 +789,10 @@ final GoRouter appRouter = GoRouter(
         GoRoute(
           path: '/security/log',
           builder: (context, state) => const SecurityLogPage(),
+        ),
+        GoRoute(
+          path: '/security/dispositivi',
+          builder: (context, state) => const AthleteDevicesPage(),
         ),
         GoRoute(
           path: '/security/notifiche/new',

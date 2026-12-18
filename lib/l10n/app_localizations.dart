@@ -8136,6 +8136,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'User already added'**
   String get userExistsMessageCustom1;
+
+  /// Sicurezza: titolo card e pagina dispositivi degli atleti
+  ///
+  /// In en, this message translates to:
+  /// **'Devices'**
+  String get devicesMessageCustom1;
+
+  /// Sicurezza, dispositivi: descrizione
+  ///
+  /// In en, this message translates to:
+  /// **'Phones used by athletes to access the app'**
+  String get devicesMessageCustom2;
+
+  /// Sicurezza, dispositivi: colonna tipo di telefono
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get devicesMessageCustom3;
+
+  /// Sicurezza, dispositivi: colonna ultimo accesso
+  ///
+  /// In en, this message translates to:
+  /// **'Last access'**
+  String get devicesMessageCustom4;
+
+  /// Sicurezza, dispositivi: atleta con entrambi i tipi
+  ///
+  /// In en, this message translates to:
+  /// **'iPhone/iPad and Android'**
+  String get devicesMessageCustom5;
+
+  /// Sicurezza, dispositivi: atleta che usa solo la versione web
+  ///
+  /// In en, this message translates to:
+  /// **'Browser only'**
+  String get devicesMessageCustom6;
+
+  /// Sicurezza, dispositivi: elenco vuoto
+  ///
+  /// In en, this message translates to:
+  /// **'No registered devices'**
+  String get devicesMessageCustom7;
+
+  /// Sicurezza, dispositivi: errore di caricamento
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading devices: {error}'**
+  String devicesMessageCustom8(Object error);
 }
 
 class _AppLocalizationsDelegate

@@ -5905,5 +5905,21 @@
     "description": "Boulder Competition"
   },
   "userExistsMessageCustom1": "Utente già inserito",
-  "@userExistsMessageCustom1": {"description": "Popup creazione utenza: l'email appartiene a un utente esistente"}
+  "@userExistsMessageCustom1": {"description": "Popup creazione utenza: l'email appartiene a un utente esistente"},
+  "devicesMessageCustom1": "Dispositivi",
+  "@devicesMessageCustom1": {"description": "Sicurezza: titolo card e pagina dispositivi degli atleti"},
+  "devicesMessageCustom2": "Telefoni usati dagli atleti per accedere all'app",
+  "@devicesMessageCustom2": {"description": "Sicurezza, dispositivi: descrizione"},
+  "devicesMessageCustom3": "Telefono",
+  "@devicesMessageCustom3": {"description": "Sicurezza, dispositivi: colonna tipo di telefono"},
+  "devicesMessageCustom4": "Ultimo accesso",
+  "@devicesMessageCustom4": {"description": "Sicurezza, dispositivi: colonna ultimo accesso"},
+  "devicesMessageCustom5": "iPhone/iPad e Android",
+  "@devicesMessageCustom5": {"description": "Sicurezza, dispositivi: atleta con entrambi i tipi"},
+  "devicesMessageCustom6": "Solo browser",
+  "@devicesMessageCustom6": {"description": "Sicurezza, dispositivi: atleta che usa solo la versione web"},
+  "devicesMessageCustom7": "Nessun dispositivo registrato",
+  "@devicesMessageCustom7": {"description": "Sicurezza, dispositivi: elenco vuoto"},
+  "devicesMessageCustom8": "Errore durante il caricamento dei dispositivi: {error}",
+  "@devicesMessageCustom8": {"description": "Sicurezza, dispositivi: errore di caricamento", "placeholders": {"error": {"type": "Object"}}}
 }

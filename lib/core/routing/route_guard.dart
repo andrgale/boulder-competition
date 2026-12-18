@@ -125,6 +125,7 @@ class RouteGuard {
     '/security/notifiche-translation/edit':'security.admin',
     '/security/cancellazioni':      'security.admin',
     '/security/log':                'security.log.read',
+    '/security/dispositivi':        'security.admin',
     '/security/doc':                'security.admin',
     '/security/doc/new':            'security.admin',
     '/security/doc/edit':           'security.admin',

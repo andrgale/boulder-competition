@@ -4545,4 +4545,31 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get userExistsMessageCustom1 => 'Utente già inserito';
+
+  @override
+  String get devicesMessageCustom1 => 'Dispositivi';
+
+  @override
+  String get devicesMessageCustom2 =>
+      'Telefoni usati dagli atleti per accedere all\'app';
+
+  @override
+  String get devicesMessageCustom3 => 'Telefono';
+
+  @override
+  String get devicesMessageCustom4 => 'Ultimo accesso';
+
+  @override
+  String get devicesMessageCustom5 => 'iPhone/iPad e Android';
+
+  @override
+  String get devicesMessageCustom6 => 'Solo browser';
+
+  @override
+  String get devicesMessageCustom7 => 'Nessun dispositivo registrato';
+
+  @override
+  String devicesMessageCustom8(Object error) {
+    return 'Errore durante il caricamento dei dispositivi: $error';
+  }
 }

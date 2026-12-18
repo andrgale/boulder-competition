@@ -4531,4 +4531,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get userExistsMessageCustom1 => 'User already added';
+
+  @override
+  String get devicesMessageCustom1 => 'Devices';
+
+  @override
+  String get devicesMessageCustom2 =>
+      'Phones used by athletes to access the app';
+
+  @override
+  String get devicesMessageCustom3 => 'Phone';
+
+  @override
+  String get devicesMessageCustom4 => 'Last access';
+
+  @override
+  String get devicesMessageCustom5 => 'iPhone/iPad and Android';
+
+  @override
+  String get devicesMessageCustom6 => 'Browser only';
+
+  @override
+  String get devicesMessageCustom7 => 'No registered devices';
+
+  @override
+  String devicesMessageCustom8(Object error) {
+    return 'Error loading devices: $error';
+  }
 }
