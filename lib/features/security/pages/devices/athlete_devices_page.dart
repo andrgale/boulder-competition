@@ -5,6 +5,8 @@ import '../../../../core/ui/responsive.dart';
 import '../../../../core/ui/responsive_table.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/app_snackbar.dart';
+import '../../../../shared/pdf/list_pdf_report.dart';
+import '../../../../shared/pdf/pdf_export_button.dart';
 import '../../../../shared/widgets/base_page.dart';
 import '../../data/athlete_device_service.dart';
 import '../../models/athlete_device_model.dart';
@@ -77,6 +79,59 @@ class _AthleteDevicesPageState extends State<AthleteDevicesPage> {
     AthleteDeviceType.web => Colors.orange.shade800,
   };
 
+  int _countByType(AthleteDeviceType type) =>
+      _devices.where((d) => d.type == type).length;
+
+  /// Sfondo chiaro dei chip nel PDF (colore pieno, senza trasparenza).
+  Color _pdfBackground(Color color) =>
+      Color.alphaBlend(color.withValues(alpha: 0.12), Colors.white);
+
+  /// PDF dell'elenco a video, con gli stessi totalizzatori e colori.
+  ListPdfReport? _buildPdfReport() {
+    if (_loading) return null;
+    return ListPdfReport(
+      title: l10n.devicesMessageCustom1, // Dispositivi
+      subtitle: l10n.devicesMessageCustom2,
+      fileBaseName: 'dispositivi_atleti',
+      emptyMessage: l10n.devicesMessageCustom7,
+      counters: [
+        ListPdfSummary(
+          l10n.devicesMessageCustom9, // Totale
+          _devices.length.toString(),
+          background: _pdfBackground(Colors.blueGrey),
+          foreground: Colors.blueGrey,
+        ),
+        for (final type in AthleteDeviceType.values)
+          ListPdfSummary(
+            _typeLabel(type),
+            _countByType(type).toString(),
+            background: _pdfBackground(_typeColor(type)),
+            foreground: _typeColor(type),
+          ),
+      ],
+      columns: [
+        ListPdfColumn(l10n.administrationMessageCustom110, flex: 2), // Cognome
+        ListPdfColumn(l10n.administrationMessageCustom112, flex: 2), // Nome
+        ListPdfColumn(l10n.devicesMessageCustom3, flex: 2), // Telefono
+        ListPdfColumn(l10n.devicesMessageCustom4, flex: 2), // Ultimo accesso
+      ],
+      rows: [
+        for (final d in _devices)
+          ListPdfRow(accent: _typeColor(d.type), [
+            ListPdfCell(d.cognome),
+            ListPdfCell(d.nome),
+            ListPdfCell(
+              _typeLabel(d.type),
+              background: _pdfBackground(_typeColor(d.type)),
+              color: _typeColor(d.type),
+              bold: true,
+            ),
+            ListPdfCell(_dateFormat.format(d.lastSeenAt)),
+          ]),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return BasePage(
@@ -87,6 +142,8 @@ class _AthleteDevicesPageState extends State<AthleteDevicesPage> {
       loading: _loading,
       empty: _devices.isEmpty,
       emptyMessage: l10n.devicesMessageCustom7,
+      // PDF dell'elenco (solo desktop, gestito dal pulsante)
+      actions: [ListPdfButton(onBuild: _buildPdfReport)],
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -105,8 +162,6 @@ class _AthleteDevicesPageState extends State<AthleteDevicesPage> {
   /// Numero di atleti in totale e per tipo di telefono. Ogni riga dell'elenco è
   /// contata una volta sola: la somma dei tipi è uguale al totale.
   Widget _buildTotals() {
-    int count(AthleteDeviceType type) =>
-        _devices.where((d) => d.type == type).length;
     return Wrap(
       spacing: 12,
       runSpacing: 12,
@@ -122,7 +177,7 @@ class _AthleteDevicesPageState extends State<AthleteDevicesPage> {
             icon: _typeIcon(type),
             color: _typeColor(type),
             label: _typeLabel(type),
-            value: count(type),
+            value: _countByType(type),
           ),
       ],
     );
