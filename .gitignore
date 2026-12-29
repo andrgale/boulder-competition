@@ -50,9 +50,11 @@ app.*.map.json
 # FVM Version Cache
 .fvm/
 
+/Claude outputs
 SupaBase_db.txt
 SupaBase_db.sql
 Installazione_Flutter.txt
+installazione_test.txt
 Abilitazioni_Home_Page.txt
 test_import.csv
 struttura.txt

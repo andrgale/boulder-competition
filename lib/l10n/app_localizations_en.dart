@@ -418,10 +418,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get registrationMessageCustom28 => 'Sex';
 
   @override
-  String get registrationMessageCustom29 => 'M';
+  String get registrationMessageCustom29 => 'Male';
 
   @override
-  String get registrationMessageCustom30 => 'F';
+  String get registrationMessageCustom30 => 'Female';
 
   @override
   String get registrationMessageCustom31 => 'Birth date';

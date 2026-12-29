@@ -845,13 +845,13 @@ abstract class AppLocalizations {
   /// Sex option: male (registration)
   ///
   /// In en, this message translates to:
-  /// **'M'**
+  /// **'Male'**
   String get registrationMessageCustom29;
 
   /// Sex option: female (registration)
   ///
   /// In en, this message translates to:
-  /// **'F'**
+  /// **'Female'**
   String get registrationMessageCustom30;
 
   /// Label for birth date field
